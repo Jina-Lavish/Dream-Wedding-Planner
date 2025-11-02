@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/jpeg" href="sade.jpg">
+    <meta charset="UTF-8">
+    <title>SAINT WEDDING SERVICES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Booking Summary Modal */
+        .booking-modal-bg {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.18);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .booking-modal-bg.active {
+            display: flex;
+        }
+        .booking-modal {
+            background: #fffbe9;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px #d4af3733;
+            padding: 2.2rem 2.5rem 1.5rem 2.5rem;
+            min-width: 340px;
+            max-width: 95vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .booking-modal h2 {
+            color: #d4af37;
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        .booking-modal .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 1.5rem;
+            color: #bfa133;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .booking-summary-list {
+            margin-bottom: 1.2rem;
+        }
+        .booking-summary-list li {
+            margin-bottom: 0.7rem;
+            font-size: 1.08rem;
+            color: #7a5c2e;
+        }
+        .booking-summary-total {
+            font-weight: bold;
+            color: #d4af37;
+            font-size: 1.15rem;
+            text-align: right;
+            margin-top: 1.2rem;
+        }
+        /* Floating Book Icon */
+        .book-float-btn {
+            position: fixed;
+            top: 90px;
+            right: 38px;
+            z-index: 999;
+            background: #fffbe9cc;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px #d4af3733;
+            padding: 10px;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .book-float-btn:hover {
+            box-shadow: 0 8px 32px #d4af3733;
+            transform: scale(1.08);
+        }
+        :root {
+            --primary: #d4af37;
+            --primary-dark: #bfa133;
+            --card: #fffbe9;
+            --bg: #fffbe9;
+            --shadow: 0 4px 24px rgba(212,175,55,0.13);
+            --radius: 16px;
+            --accent: #f9e7b3;
+            --text: #7a5c2e;
+            --muted: #bfa133;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        header {
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1px 50px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            text-decoration: none;
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            position: center;
+            text-align: center;
+            text-decoration: none;
+        }
+        h1 a {
+            text-decoration: none !important;
+            color: var(--primary);
+        }
+
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        nav a {
+           
+            color:#7a5c2e;
+            font-weight: bold;
+            transition: color .3s ease;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: var(--primary)
+        }
+
+        .dropdown {
+            position: relative;
+            margin-left: 10px
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform .2s ease
+        }
+
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: #fff
+        }
+        /* Golden button styles */
+        .btn-primary, .btn-ghost, button {
+            background: linear-gradient(90deg, var(--primary) 60%, var(--primary-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            box-shadow: 0 4px 16px var(--primary-dark);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .btn-primary:hover, .btn-ghost:hover, button:hover {
+            background: linear-gradient(90deg, var(--primary-dark) 60%, var(--primary) 100%);
+            color: #fffbe9;
+            transform: translateY(-2px) scale(1.03);
+        }
+        
+
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: #fff
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 1.7rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            margin: 0 1rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .btn-primary, .btn-ghost, button {
+            background: linear-gradient(90deg, var(--primary) 60%, var(--primary-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            box-shadow: 0 4px 16px var(--primary-dark);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .btn-primary:hover, .btn-ghost:hover, button:hover {
+            background: linear-gradient(90deg, var(--primary-dark) 60%, var(--primary) 100%);
+            color: #fffbe9;
+            transform: translateY(-2px) scale(1.03);
+        }
+        
+        .hero {
+            height: 320px;
+            background: url('https://via.placeholder.com/1200x400?text=Fashion+Banner') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-text {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 2rem 3rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-text h1 {
+            margin: 0;
+            color: var(--primary-dark);
+            font-size: 2.2rem;
+            font-family: Georgia, serif;
+        }
+
+        .hero-text p {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        /* Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 28px;
+            justify-content: center;
+            padding: 2.2rem 2rem 1.2rem 2rem;
+        }
+
+        .category {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            text-align: center;
+            padding: 1.2rem 1rem 1rem 1rem;
+            transition: transform .18s, box-shadow .18s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .category:hover {
+            transform: translateY(-6px) scale(1.04);
+            box-shadow: 0 8px 32px rgba(215, 38, 96, 0.13);
+            border-color: var(--primary);
+        }
+
+        /* Make categories images bigger */
+        .category img {
+            max-width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.7rem;
+            box-shadow: 0 2px 8px rgba(215, 38, 96, 0.07);
+        }
+
+        .category h3 {
+            margin: 0;
+            font-size: 1.08rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Section Titles */
+        h1 {
+            text-align: left;
+            margin: 40px 0 18px 32px;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            font-family: Georgia, serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* Product Grids */
+        .items-grid,
+        .jewelry-container,
+        .Flowers-container,
+        .Accessories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            padding: 0 2.5rem 2.5rem 2.5rem;
+        }
+
+        .item {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            padding: 1.1rem 1rem 1.2rem 1rem;
+            transition: transform .18s, box-shadow .18s;
+            position: relative;
+        }
+
+        .item:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 8px 32px rgba(215, 38, 96, 0.13);
+        }
+
+        .item img,
+        .img-box img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.7rem;
+        }
+
+        .item h3 {
+            margin: 0 0 7px 0;
+            font-size: 1.08rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .item .Price,
+        .item .price {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .item button {
+            margin-top: 8px;
+            padding: 8px 18px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-size: 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(215, 38, 96, 0.07);
+            transition: background .2s, transform .2s;
+        }
+
+        .item button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Shoes Horizontal Scroll */
+        .container {
+            overflow-x: auto;
+            padding: 0 2.5rem 2.5rem 2.5rem;
+        }
+
+        .items-wrapper {
+            display: flex;
+            gap: 28px;
+        }
+
+        .container .item {
+            min-width: 220px;
+            max-width: 220px;
+        }
+
+        /* Makeup & Hair - 4 columns */
+        .makeup-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            padding: 0 2.5rem 2.5rem 2.5rem;
+        }
+
+        .item-box {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.1rem 1rem 1.2rem 1rem;
+            text-align: center;
+            transition: transform .18s, box-shadow .18s;
+        }
+
+        .item-box img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.7rem;
+        }
+
+        .item-box .info {
+            padding: 0;
+        }
+
+        .item-box .price {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .item-box button {
+            margin-top: 8px;
+            padding: 8px 18px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-size: 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(215, 38, 96, 0.07);
+            transition: background .2s, transform .2s;
+        }
+
+        .item-box button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Summary Paper */
+        .summary-paper {
+            max-width: 480px;
+            margin: 40px auto 32px auto;
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(215, 38, 96, 0.13);
+            padding: 32px 28px 28px 28px;
+            font-size: 1.08rem;
+        }
+
+        .summary-paper h2 {
+            margin-top: 0;
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            font-family: Georgia, serif;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .summary-list {
+            margin-bottom: 18px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.05rem;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.13rem;
+            text-align: right;
+            margin-top: 12px;
+        }
+
+        /* Make all images bigger */
+        .category img,
+        .item img,
+        .img-box img,
+        .item-box img {
+            max-width: 180px;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .items-grid .item img,
+        .jewelry-container .item img,
+        .Flowers-container .item img,
+        .Accessories-container .item img {
+            max-width: 220px;
+            height: 220px;
+        }
+
+        .makeup-container .item-box img {
+            max-width: 260px;
+            height: 260px;
+        }
+
+        /* Girl Clothing & Man Clothing: 6 columns */
+        .items-grid {
+            grid-template-columns: repeat(6, 1fr);
+        }
+
+        /* Jewelry: 6 columns (already correct) */
+        .jewelry-container {
+            grid-template-columns: repeat(6, 1fr);
+        }
+
+        /* Shoes: scroll, bigger */
+        .items-wrapper .item {
+            min-width: 260px;
+            max-width: 260px;
+        }
+
+        .items-wrapper .img-box img {
+            max-width: 220px;
+            height: 220px;
+        }
+
+        /* Flowers: 5 columns */
+        .Flowers-container {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        /* Makeup & Hair: 2 columns */
+        .makeup-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* Accessories: 5 columns */
+        .Accessories-container {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        /* Responsive for mobile */
+        @media (max-width: 900px) {
+
+            .items-grid,
+            .jewelry-container,
+            .Flowers-container,
+            .Accessories-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .makeup-container {
+                grid-template-columns: 1fr;
+            }
+
+            .items-wrapper .item {
+                min-width: 180px;
+                max-width: 180px;
+            }
+
+            .category img,
+            .item img,
+            .img-box img,
+            .item-box img {
+                max-width: 120px;
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 1rem 0.5rem;
+            }
+
+            .hero-text {
+                padding: 1rem;
+            }
+
+            h1 {
+                margin-left: 12px;
+                font-size: 1.1rem;
+            }
+        }
+        .sticky-caption {
+        position: fixed;
+        top: 160px;
+        right: 10px;
+        background: #fffbe9cc;
+        color: #c0392b;
+        font-size: 1.08em;
+        font-weight: bold;
+        padding: 6px 30px;
+        border-radius: 18px;
+        box-shadow: 0 2px 8px #d4af3733;
+        z-index: 998;
+        text-align: center;
+        pointer-events: none;
+    }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Book Icon Button -->
+    <button class="book-float-btn" id="openBookingSummary" title="Go to Booking Page">
+        <img src="../image/book-icon.svg" alt="Book" width="38" height="38" style="display:block;" />
+    </button>
+     <div class="sticky-caption">See Your Booking here!!</div>
+    <!-- Booking Summary Modal -->
+    <div class="booking-modal-bg" id="bookingModalBg">
+        <div class="booking-modal">
+            <button class="close-btn" id="closeBookingModal" title="Close">&times;</button>
+            <h2>SAINT WEDDING PLANNER</h2>
+            <ul class="booking-summary-list" id="bookingSummaryList"></ul>
+            <div class="booking-summary-total" id="bookingSummaryTotal"></div>
+        </div>
+    </div>
+
+
+    <header>
+        <h1><a href="index.html">
+            SAINT WEDDING SERVICES</a></h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="auth-required">About</a>
+            <a href="services.html" class="auth-required">Services</a>
+            <a href="packages.html" class="auth-required">Packages</a>
+            <a href="choose.html" class="auth-required">Shop</a>
+            <a href="contact.html" class="auth-required">Contact</a>
+            <div class="dropdown">
+                <button id="menuBtn" title="Account Options" class="menu-btn">
+                    <span id="accountIcon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                            <path d="M20 10.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0-4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 8H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5" />
+                        </svg>
+                    </span>
+                </button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <a href="login.html" id="loginOption">Log In</a>
+                    <a href="index.html" id="signoutOption">Sign Out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div id="accountInfoBar" style="display:none;background:linear-gradient(90deg,#fffbe9 60%,#f9e7b3 100%);color:#bfa133;padding:10px 0 8px 0;text-align:center;font-size:1.13em;font-weight:600;letter-spacing:0.5px;"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Welcome to Our Fashion Store</h1>
+            <p>Discover your style with our curated collections</p>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="category"><img src="../image/image/eclothing.jpg" alt="Clothing">
+            <h3>Clothing</h3>
+        </div>
+        <div class="category"><img src="../image/image/jwerlywedding.jpg" alt="Jewelry">
+            <h3>Jewelry</h3>
+        </div>
+        <div class="category"><img src="../image/image/weddingshoe.jpg" alt="Shoes">
+            <h3>Shoes</h3>
+        </div>
+        <div class="category"><img src="../image/image/Flowerwedding.jpg" alt="Flowers">
+            <h3>Flowers</h3>
+        </div>
+        <div class="category"><img src="../image/image/makeuplook.jpg" alt="Makeup & Hair">
+            <h3>Makeup & Hair</h3>
+        </div>
+        <div class="category"><img src="../image/image/Accessories.jpg" alt="Accessories">
+            <h3>Accessories</h3>
+        </div>
+    </section>
+
+    <!-- Girl Clothing -->
+    <h1>Girl Clothing</h1>
+    <div class="items-grid" id="girl-clothing">
+        <div class="item">
+            <img src="../image/image/edress3.jpg" alt="Clothing 1">
+            <h3>Clothing Item 1</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress4.jpg" alt="Clothing 2">
+            <h3>Clothing Item 2</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress1.jpg" alt="Clothing 3">
+            <h3>Clothing Item 3</h3>
+            <p class="Price">Price: 400000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress2.jpg" alt="Clothing 4">
+            <h3>Clothing Item 4</h3>
+            <p class="Price">Price: 500000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress5.jpg" alt="Clothing 5">
+            <h3>Clothing Item 5</h3>
+            <p class="Price">Price: 700000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress6.jpg" alt="Clothing 6">
+            <h3>Clothing Item 6</h3>
+            <p class="Price">Price: 800000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress7.jpg" alt="Clothing 7">
+            <h3>Clothing Item 7</h3>
+            <p class="Price">Price: 280000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress8.jpg" alt="Clothing 8">
+            <h3>Clothing Item 8</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress9.jpg" alt="Clothing 9">
+            <h3>Clothing Item 9</h3>
+            <p class="Price">Price: 600000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress10.jpg" alt="Clothing 10">
+            <h3>Clothing Item 10</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress11.jpg" alt="Clothing 11">
+            <h3>Clothing Item 11</h3>
+            <p class="Price">Price: 400000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress12.jpg" alt="Clothing 12">
+            <h3>Clothing Item 12</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress13.jpg" alt="Clothing 13">
+            <h3>Clothing Item 13</h3>
+            <p class="Price">Price: 700000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress14.jpg" alt="Clothing 14">
+            <h3>Clothing Item 14</h3>
+            <p class="Price">Price: 800000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress15.jpg" alt="Clothing 15">
+            <h3>Clothing Item 15</h3>
+            <p class="Price">Price: 100000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress16.jpg" alt="Clothing 16">
+            <h3>Clothing Item 16</h3>
+            <p class="Price">Price: 500000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress17.jpg" alt="Clothing 17">
+            <h3>Clothing Item 17</h3>
+            <p class="Price">Price: 600000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress18.jpg" alt="Clothing 18">
+            <h3>Clothing Item 18</h3>
+            <p class="Price">Price: 700000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress19.jpg" alt="Clothing 19">
+            <h3>Clothing Item 19</h3>
+            <p class="Price">Price: 800000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/edress20.jpg" alt="Clothing 20">
+            <h3>Clothing Item 20</h3>
+            <p class="Price">Price: 900000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Man Clothing -->
+    <h1>Man Clothing</h1>
+    <div class="items-grid" id="man-clothing">
+        <div class="item">
+            <img src="../image/image/man9.jpg" alt="Clothing 1">
+            <h3>Clothing Item 1</h3>
+            <p class="Price">Price: 100000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/man1.jpg" alt="Clothing 1">
+            <h3>Clothing Item 2</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/man2.jpg" alt="Clothing 2">
+            <h3>Clothing Item 3</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/man3.jpg" alt="Clothing 4">
+            <h3>Clothing Item 4</h3>
+            <p class="Price">Price: 400000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/man4.jpg" alt="Clothing 5">
+            <h3>Clothing Item 5</h3>
+            <p class="Price">Price: 700000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/man5.jpg" alt="Clothing 6">
+            <h3>Clothing Item 6</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/man6.jpg" alt="Clothing 7">
+            <h3>Clothing Item 7</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/man7.jpg" alt="Clothing 8">
+
+            <h3>Clothing Item 8</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/man8.jpg" alt="Clothing 9">
+            <h3>Clothing Item 9</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/man10.jpg" alt="Clothing 11">
+            <h3>Clothing Item 10</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+
+    </div>
+
+    <!-- Jewelry -->
+    <h1>Jewelry</h1>
+    <div class="jewelry-container" id="jewelry">
+        <div class="item">
+            <img src="../image/image/jw1.jpg" alt="jw1">
+            <h3>Jwerly1</h3>
+            <p class="Price">Price: 280000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/jw2.jpg" alt="jw2">
+            <h3>Jwerly2</h3>
+            <p class="Price">Price: 340000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/jw3.jpg" alt="jw3">
+            <h3>Jwerly3</h3>
+            <p class="Price">Price: 750000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw4.jpg" alt="jw4">
+            <h3>Jwerly4</h3>
+            <p class="Price">Price: 430000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw5.jpg" alt="jw5">
+            <h3>Jwerly5</h3>
+            <p class="Price">Price: 990000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw6.jpg" alt="jw6">
+            <h3>Jwerly6</h3>
+            <p class="Price">Price: 860000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw7.jpg" alt="jw7">
+            <h3>Jwerly7</h3>
+            <p class="Price">Price: 540000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw8.jpg" alt="jw8">
+            <h3>Jwerly8</h3>
+            <p class="Price">Price: 600000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw9.jpg" alt="jw9">
+            <h3>jwerly9</h3>
+            <p class="Price">Price: 630000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw10.jpg" alt="jw10">
+            <h3>Jwerly10</h3>
+            <p class="Price">Price: 130000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw11.jpg" alt="jw11">
+            <h3>Jwerly11</h3>
+            <p class="Price">Price: 3200000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw12.jpg" alt="jw12">
+            <h3>Jwerly12</h3>
+            <p class="Price">Price: 900000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw13.jpg" alt="jw13">
+            <h3>Jwerly13</h3>
+            <p class="Price">Price: 860000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw14.jpg" alt="jw14">
+            <h3>Jwerly14</h3>
+            <p class="Price">Price: 350000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw15.jpg" alt="jw15">
+            <h3>Jwerly15</h3>
+            <p class="Price">Price: 800000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw16.jpg" alt="jw16">
+            <h3>Jwerly16</h3>
+            <p class="Price">Price: 7600000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw17.jpg" alt="jw17">
+            <h3>Jwerly17</h3>
+            <p class="Price">Price: 450000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw18.jpg" alt="jw18">
+            <h3>Jwerly18</h3>
+            <p class="Price">Price: 740000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw20.jpg" alt="jw19">
+            <h3>Jwerly19</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw21.jpg" alt="jw20">
+            <h3>Jwerly20</h3>
+            <p class="Price">Price: 400000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw22.jpg" alt="jw21">
+            <h3>Jwerly21</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw24.jpg" alt="jw22">
+            <h3>Jwerly22</h3>
+            <p class="Price">Price: 600000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw25.jpg" alt="jw23">
+            <h3>Jwerly23</h3>
+            <p class="Price">Price: 100000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw26.jpg" alt="jw24">
+            <h3>Jwerly24</h3>
+            <p class="Price">Price: 720000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw27.jpg" alt="jw25">
+            <h3>Jwerly25</h3>
+            <p class="Price">Price: 400000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw27.jpg" alt="jw26">
+            <h3>Jwerly26</h3>
+            <p class="Price">Price: 240000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw28.jpg" alt="jw27">
+            <h3>Jwerly27</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw29.jpg" alt="jw28">
+            <h3>Jwerly28</h3>
+            <p class="Price">Price: 330000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/jw30.jpg" alt="jw29">
+            <h3>Jwerly29</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/jw23.jpg" alt="jw30">
+            <h3>Jwerly30</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to cart</button>
+        </div>
+    </div>
+
+    <!-- Shoes -->
+    <h1>Shoes</h1>
+    <div class="container">
+        <div class="items-wrapper" id="shoes">
+            <div class="item">
+                <h3>Shoe1(size-30-40)</h3>
+                <div class="img-box"><img src="../image/image/myg1.jpg" alt="shoe1"></div>
+                <p class="Price">Price: 330000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>Shoe2(size-30-40)</h3>
+                <div class="img-box"><img src="../image/image/myg2.jpg" alt="shoe2"></div>
+                <p class="price">Price: 150000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe3(size-30-40)</h3>
+                <div class="img-box"><img src="../image/image/myg3.jpg" alt="shoe3"></div>
+                <p class="price">Price: 180000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe4(size-30-40)</h3>
+
+                <div class="img-box"><img src="../image/image/myg4.jpg" alt="shoe4"></div>
+                <p class="price">Price: 20000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe5(size-30-40)</h3>
+
+                <div class="img-box"><img src="../image/image/myg5.jpg" alt="shoe5"></div>
+                <p class="price">Price: 160000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe6(size-30-40)</h3>
+
+                <div class="img-box"><img src="../image/image/myg6.jpg" alt="shoe6"></div>
+                <p class="price">Price: 220000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe7(size-30-40)</h3>
+
+                <div class="img-box"><img src="../image/image/gheel1.jpg" alt="shoe7"></div>
+                <p class="price">Price: 200000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe8(size-30-45)</h3>
+
+                <div class="img-box"><img src="../image/image/gheel2.jpg" alt="shoe8"></div>
+                <p class="price">Price: 230000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe9(size-30-45)</h3>
+
+                <div class="img-box"><img src="../image/image/gheel3.jpg" alt="shoe9"></div>
+                <p class="price">Price: 250000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe10(size-30-45)</h3>
+
+                <div class="img-box"><img src="../image/image/gheel4.jpg" alt="shoe10">
+                </div>
+                <p class="price">Price: 200000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe11(size-30-45)</h3>
+
+                <div class="img-box"><img src="../image/image/gheel5.jpg" alt="shoe11"></div>
+                <p class="price">Price: 210000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe12(size-30-45)</h3>
+
+                <div class="img-box"><img src="../image/image/gheel6.jpg" alt="shoe12"></div>
+                <p class="price">Price: 10000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe13(size-30-45)</h3>
+
+                <div class="img-box"><img src="../image/image/gheel7.jpg" alt="shoe13"></div>
+                <p class="price">Price: 15000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe14(size-30-45)</h3>
+
+                <div class="img-box"><img src="../image/image/gheel8.jpg" alt="shoe14"></div>
+                <p class="price">Price: 20000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe15(size-30-45)</h3>
+
+                <div class="img-box"><img src="../image/image/gheel9.jpg" alt="shoe15"></div>
+                <p class="price">Price: 10000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe16(size-30-45)</h3>
+                <div class="img-box"><img src="../image/image/gheel10.jpg" alt="shoe16"></div>
+                <p class="price">Price: 200000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <!-- Repeat 18 more times (total 20) -->
+        </div>
+    </div>
+
+    <!-- Flowers -->
+    <h1>Flowers</h1>
+    <div class="Flowers-container" id="flowers">
+        <div class="item">
+            <img src="../image/image/f1.jpg" alt="flower1">
+            <h3>flower1</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/f2.jpg" alt="flower2">
+            <h3>flower2</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/f3.jpg" alt="flower3">
+            <h3>flower3</h3>
+            <p class="price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f4.jpg" alt="flower4">
+            <h3>flower4</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f5.jpg" alt="flower5">
+            <h3>flower5</h3>
+            <p class="price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f6.jpg" alt="flower6">
+            <h3>flower6</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f7.jpg" alt="flower7">
+            <h3>flower7</h3>
+            <p class="price">Price: 15000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f18.jpg" alt="flower8">
+            <h3>flower8</h3>
+            <p class="price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f9.jpg" alt="flower9">
+            <h3>flower9</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f10.jpg" alt="flower10">
+            <h3>flower10</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f11.jpg" alt="flower11">
+            <h3>flower11</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f12.jpg" alt="flower12">
+            <h3>flower12</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f13.jpg" alt="flower13">
+            <h3>flower13</h3>
+            <p class="price">Price: 32000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f19.jpg" alt="flower14">
+            <h3>flower14</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f14.jpg" alt="flower15">
+            <h3>flower15</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f15.jpg" alt="flower16">
+            <h3>flower16</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f16.jpg" alt="flower17">
+            <h3>flower17</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f17.jpg" alt="flower18">
+            <h3>flower18</h3>
+            <p class="price">Price: 25000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f18.jpg" alt="flower19">
+            <h3>flower19</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/f20.jpg" alt="flower20">
+            <h3>flower20</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+    </div>
+
+    <!-- Makeup & Hair -->
+    <h1>Makeup & Hair</h1>
+    <div class="makeup-container" id="makeup">
+        <div class="item-box">
+            <img src="../image/image/sora.jpg" alt="makeup1">
+
+            <div class="info">
+                <h1></h1>
+                <p>Professional bridal makeup package with hairstyling services.</p>
+                <p class="price">Price: 2000000MMK</p>
+
+                <button>Add to Cart</button>
+            </div>
+        </div>
+        <div class="item-box">
+            <img src="../image/image/htet.jpg" alt="makeup2">
+            <div class="info">
+                <p>Elegant hair styling for weddings with professional techniques.</p>
+                <p class="price">Price: 2000000MMK</p>
+
+                <button>Add to Cart</button>
+            </div>
+        </div>
+        <div class="item-box">
+            <img src="../image/image/linlin.jpg" alt="makeup3">
+            <div class="info">
+                <p>Professional bridal makeup package with hairstyling services.</p>
+                <p class="price">Price: 2000000MMK</p>
+
+                <button>Add to Cart</button>
+            </div>
+        </div>
+        <div class="item-box">
+            <img src="../image/image/yamin.jpg" alt="makeup4">
+            <div class="info">
+                <p>Professional bridal makeup package with hairstyling services.</p>
+                <p class="price">Price: 2000000MMK</p>
+
+                <button>Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Accessories -->
+    <h1>Accessories</h1>
+    <div class="Accessories-container" id="accessories">
+        <div class="item">
+            <img src="../image/image/veil9.jpg" alt="Accessories1">
+            <h3>Accessories1</h3>
+            <p class="Price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/veil10.jpg" alt="Accessories2">
+            <h3>Accessories2</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+
+
+        <div class="item">
+            <img src="../image/image/veil2.jpg" alt="Accessories4">
+            <h3>Accessories3</h3>
+            <p class="Price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/veil3.jpg" alt="Accessories5">
+            <h3>Accessories4</h3>
+            <p class="Price">Price: 70000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/veil4.jpg" alt="Accessories6">
+            <h3>Accessories5</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/veil5.jpg" alt="Accessories7">
+            <h3>Accessories6</h3>
+            <p class="Price">Price: 60000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/veil6.jpg" alt="Accessories8">
+            <h3>Accessories6</h3>
+            <p class="Price">Price: 80000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/veil7.jpg" alt="Accessories9">
+            <h3>Accessories7</h3>
+            <p class="Price">Price: 90000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/veil8.jpg" alt="Accessories10">
+            <h3>Accessories8</h3>
+            <p class="Price">Price: 80000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/hand2.jpg" alt="Accessories12">
+            <h3>Accessories10</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/hand3.jpg" alt="Accessories13">
+            <h3>Accessories11</h3>
+            <p class="Price">Price: 80000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/hand4.jpg" alt="Accessories14">
+            <h3>Accessories12</h3>
+            <p class="Price">Price: 80000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/hand5.jpg" alt="Accessories15">
+            <h3>Accessories13</h3>
+            <p class="Price">Price: 80000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/hand6.jpg" alt="Accessories16">
+            <h3>Accessories14</h3>
+            <p class="Price">Price: 70000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/hand7.jpg" alt="Accessories17">
+            <h3>Accessories15</h3>
+            <p class="Price">Price: 90000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/hand8.jpg" alt="Accessories18">
+            <h3>Accessories16</h3>
+            <p class="Price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/hand9.jpg" alt="Accessories19">
+            <h3>Accessories17</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/hand10.jpg" alt="Accessories20">
+            <h3>Accessories18</h3>
+            <p class="Price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="../image/image/hand1.jpg" alt="Accessories21">
+            <h3>Accessories19</h3>
+            <p class="Price">Price: 60000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/flower2.jpg" alt="Accessories22">
+            <h3>Accessories20</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/flower3.jpg" alt="Accessories23">
+            <h3>Accessories21</h3>
+            <p class="Price">Price: 50000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/flower4.jpg" alt="Accessories24">
+            <h3>Accessories22</h3>
+            <p class="Price">Price: 50000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/flower5.jpg" alt="Accessories25">
+            <h3>Accessories23</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/flower6.jpg" alt="Accessories26">
+            <h3>Accessories24</h3>
+            <p class="Price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/flower7.jpg" alt="Accessories26">
+            <h3>Accessories25</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/flower8.jpg" alt="Accessories27">
+            <h3>Accessories26</h3>
+            <p class="Price">Price: 2500MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/flower9.jpg" alt="Accessories28">
+            <h3>Accessories27</h3>
+            <p class="Price">Price: 50000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/flower10.jpg" alt="Accessories28">
+            <h3>Accessories28</h3>
+            <p class="Price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="../image/image/flower1.jpg" alt="Accessories29">
+            <h3>Accessories28</h3>
+            <p class="Price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+    </div>
+
+    <!-- Summary Paper -->
+    <div class="summary-paper" id="summaryPaper">
+        <h2>Your Selected Items</h2>
+        <div class="summary-list" id="summaryList"></div>
+        <div class="summary-total" id="summaryTotal"></div>
+        <button id="goBooking"
+            style="width:100%;margin-top:18px;padding:12px 0;font-size:1.1rem;background:var(--primary);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;">Go
+            to
+            Booking</button>
+    </div>
+
+    <script>
+
+        // Booking Summary Modal Logic
+        const openBookingSummary = document.getElementById('openBookingSummary');
+        const bookingModalBg = document.getElementById('bookingModalBg');
+        const closeBookingModal = document.getElementById('closeBookingModal');
+        const bookingSummaryList = document.getElementById('bookingSummaryList');
+        const bookingSummaryTotal = document.getElementById('bookingSummaryTotal');
+
+        openBookingSummary.addEventListener('click', function() {
+            window.location.href = 'booking.html';
+        });
+        closeBookingModal.addEventListener('click', function() {
+            bookingModalBg.classList.remove('active');
+        });
+        bookingModalBg.addEventListener('click', function(e) {
+            if (e.target === bookingModalBg) bookingModalBg.classList.remove('active');
+        });
+
+        function renderBookingSummary() {
+            // Example: get selections from localStorage
+            let summary = [];
+            let total = 0;
+
+            // Example: Package
+            const selectedPackage = localStorage.getItem('selectedPackage');
+            if (selectedPackage) {
+                const pkg = JSON.parse(selectedPackage);
+                summary.push(`Package: <b>${pkg.name}</b> - $${pkg.price}`);
+                total += Number(pkg.price);
+            }
+            // Example: Honeymoon
+            const honeymoon = localStorage.getItem('honeymoon');
+            if (honeymoon) {
+                const h = JSON.parse(honeymoon);
+                summary.push(`Honeymoon: <b>${h.name}</b> - $${h.price}`);
+                total += Number(h.price);
+            }
+            // Example: Photographer
+            const photographer = localStorage.getItem('photographer');
+            if (photographer) {
+                const p = JSON.parse(photographer);
+                summary.push(`Photographer: <b>${p.name}</b> - $${p.price}`);
+                total += Number(p.price);
+            }
+            // Example: Shop Cart
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart.length > 0) {
+                cart.forEach(item => {
+                    summary.push(`Shop: <b>${item.name}</b> x${item.qty} - $${item.price * item.qty}`);
+                    total += Number(item.price) * Number(item.qty);
+                });
+            }
+            // Example: Accessories Style
+            const accessoriesStyle = localStorage.getItem('accessoriesStyle');
+            if (accessoriesStyle) {
+                summary.push(`Accessories Style: <b>${accessoriesStyle.charAt(0).toUpperCase() + accessoriesStyle.slice(1)}</b>`);
+            }
+            // Example: Food & Guest
+            const foodGuest = localStorage.getItem('foodGuest');
+            if (foodGuest) {
+                const fg = JSON.parse(foodGuest);
+                summary.push(`Food & Guest: <b>${fg.menu}</b> - $${fg.price}`);
+                total += Number(fg.price);
+            }
+
+            if (summary.length === 0) {
+                bookingSummaryList.innerHTML = '<li>No selections yet.</li>';
+                bookingSummaryTotal.textContent = '';
+            } else {
+                bookingSummaryList.innerHTML = summary.map(s => `<li>${s}</li>`).join('');
+                bookingSummaryTotal.textContent = 'Total: $' + total;
+            }
+        }
+        // --- Cart Logic ---
+        function getPriceFromText(text) {
+            let m = text.match(/(\d+)/);
+            return m ? parseInt(m[1], 10) : 0;
+        }
+
+        function getAllCartButtons() {
+            return Array.from(document.querySelectorAll('.item button, .item-box button'));
+        }
+
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem('paperCart');
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCart(items) {
+            localStorage.setItem('paperCart', JSON.stringify(items));
+        }
+
+        // Only allow one item per product
+        function addToCart(name, price) {
+            let cart = loadCart();
+            let found = cart.find(it => it.name === name && it.price === price);
+            if (found) {
+                // Already in cart, do nothing
+                return;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            saveCart(cart);
+            renderSummary();
+        }
+
+        function removeFromCart(name, price) {
+            let cart = loadCart();
+            cart = cart.filter(it => !(it.name === name && it.price === price));
+            saveCart(cart);
+            renderSummary();
+        }
+
+        function renderSummary() {
+            let cart = loadCart();
+            const summaryList = document.getElementById('summaryList');
+            const summaryTotal = document.getElementById('summaryTotal');
+            summaryList.innerHTML = '';
+            let total = 0;
+            if (cart.length === 0) {
+                summaryList.innerHTML = '<div style="color:#888;text-align:center;">No items selected yet.</div>';
+                summaryTotal.textContent = '';
+                return;
+            }
+            cart.forEach(it => {
+                let row = document.createElement('div');
+                row.className = 'summary-item';
+                row.innerHTML = `<span>${it.name}</span>
+                <span>${it.price.toLocaleString()} MMK <button style="margin-left:10px;background:none;border:none;color:#d72660;cursor:pointer;font-size:1em;" title="Remove" onclick="removeFromCart('${it.name}',${it.price})">&times;</button></span>`;
+                summaryList.appendChild(row);
+                total += it.price;
+            });
+            summaryTotal.textContent = `Total: ${total.toLocaleString()} MMK`;
+        }
+
+        // Attach add-to-cart events
+        // Category mapping for each section
+        function getCategoryFromParent(parent) {
+            if (parent.closest('#girl-clothing')) return 'Clothing';
+            if (parent.closest('#jewelry')) return 'Jewelry';
+            if (parent.closest('#shoes')) return 'Shoes';
+            if (parent.closest('#flowers')) return 'Flowers';
+            if (parent.closest('#makeup')) return 'Makeup & Hair';
+            if (parent.closest('#accessories')) return 'Accessories';
+            return 'Other';
+        }
+
+        getAllCartButtons().forEach(btn => {
+            // Remove any existing cancel button to avoid duplicates
+            let parent = btn.closest('.item, .item-box');
+            let existingCancel = parent.querySelector('.cancel-btn');
+            if (existingCancel) existingCancel.remove();
+
+            btn.addEventListener('click', function () {
+                // Check if user is logged in
+                const loggedIn = localStorage.getItem('loggedIn');
+                if (!loggedIn) {
+                    window.location.href = 'login.html?redirectAfterLogin=shop.html';
+                    return;
+                }
+                let parent = btn.closest('.item, .item-box');
+                let name = parent.querySelector('h3') ? parent.querySelector('h3').textContent : 'Makeup & Hair';
+                let priceText = parent.querySelector('.Price, .price') ? parent.querySelector('.Price, .price').textContent : '';
+                let price = getPriceFromText(priceText);
+                let category = getCategoryFromParent(parent);
+                let cart = loadCart();
+                // Only allow one per category
+                let already = cart.find(it => it.category === category);
+                if (already) {
+                    alert('You have already selected a ' + category + ' item: ' + already.name + '. Remove it first to select another.');
+                    return;
+                }
+                // Set selected state immediately
+                btn.classList.add('selected');
+                btn.textContent = 'Selected';
+                btn.disabled = true;
+                addCancelButton(parent, name, price, category, btn);
+                // Update cart and summary
+                cart.push({ name, price, qty: 1, category });
+                saveCart(cart);
+                renderSummary();
+                alert('You have selected: ' + name + ' (' + category + ')');
+            });
+        });
+
+        function addCancelButton(parent, name, price, category, btn) {
+            // Remove existing cancel button if any
+            let existing = parent.querySelector('.cancel-btn');
+            if (existing) existing.remove();
+            let cancelBtn = document.createElement('button');
+            cancelBtn.textContent = 'Cancel';
+            cancelBtn.className = 'cancel-btn';
+            cancelBtn.style.marginLeft = '10px';
+            cancelBtn.style.background = '#fff';
+            cancelBtn.style.color = '#d72660';
+            cancelBtn.style.border = '1px solid #d72660';
+            cancelBtn.style.cursor = 'pointer';
+            cancelBtn.onclick = function(e) {
+                e.stopPropagation();
+                // Update button state immediately
+                btn.classList.remove('selected');
+                btn.textContent = 'Add to Cart';
+                btn.disabled = false;
+                cancelBtn.remove();
+                // Remove from cart and update summary
+                removeFromCart(name, price);
+            };
+            btn.insertAdjacentElement('afterend', cancelBtn);
+        }
+
+        // On page load, set selected state for items already in cart
+        function setSelectedCartButtons() {
+            let cart = loadCart();
+            getAllCartButtons().forEach(btn => {
+                let parent = btn.closest('.item, .item-box');
+                let name = parent.querySelector('h3') ? parent.querySelector('h3').textContent : 'Makeup & Hair';
+                let priceText = parent.querySelector('.Price, .price') ? parent.querySelector('.Price, .price').textContent : '';
+                let price = getPriceFromText(priceText);
+                let category = getCategoryFromParent(parent);
+                let already = cart.find(it => it.category === category && it.name === name && it.price === price);
+                // Remove any existing cancel button
+                let existingCancel = parent.querySelector('.cancel-btn');
+                if (existingCancel) existingCancel.remove();
+                if (already) {
+                    btn.classList.add('selected');
+                    btn.textContent = 'Selected';
+                    btn.disabled = true;
+                    addCancelButton(parent, name, price, category, btn);
+                } else {
+                    btn.classList.remove('selected');
+                    btn.textContent = 'Add to Cart';
+                    btn.disabled = false;
+                }
+            });
+        }
+        setSelectedCartButtons();
+        // Also call after renderSummary in case of cart changes
+        const origRenderSummary = renderSummary;
+        renderSummary = function() {
+            origRenderSummary();
+            setSelectedCartButtons();
+        }
+
+        // Go to Booking button
+        document.getElementById('goBooking').addEventListener('click', function () {
+            window.location.href = 'booking.html';
+        });
+
+        // Initial render
+        renderSummary();
+        window.removeFromCart = removeFromCart;
+
+        // --- Category click scroll ---
+        document.querySelectorAll('.category').forEach((cat, idx) => {
+            cat.addEventListener('click', function () {
+                let sectionId = [
+                    'girl-clothing', // Clothing
+                    'jewelry',       // Jewelry
+                    'shoes',         // Shoes
+                    'flowers',       // Flowers
+                    'makeup',        // Makeup & Hair
+                    'accessories'    // Accessories
+                ][idx];
+                let section = document.getElementById(sectionId);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+    <style>
+        .item button.selected, .item-box button.selected {
+            background: #d4af37;
+            color: #fff;
+            border: 2px solid #bfa133;
+            cursor: default;
+            opacity: 0.85;
+        }
+    .cancel-btn {
+        font-size: 0.95em;
+        padding: 0.3em 0.8em;
+        border-radius: 4px;
+        margin-left: 10px;
+        transition: background 0.2s, color 0.2s;
+    }
+    .cancel-btn:hover {
+        background: #99610e;
+        color: #fff;
+    }
+    </style>
+</body>
+  <footer style="background:#181818c0;color:#fff;padding:38px 0 0 0;margin-top:40px;">
+        <div
+            style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;padding:0 24px 24px 24px;">
+            <div style="min-width:180px;">
+                <div style="font-size:1.3em;font-weight:bold;letter-spacing:1px;">Saint Wedding Services</div>
+                <div style="margin:8px 0 0 0;font-size:1em;color:#bbb;">Crafting Beautiful Moments</div>
+            </div>
+            <div style="display:flex;gap:48px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Quick Links</div>
+                    <div><a href="index.html" style="color:#fff;text-decoration:none;">Home</a></div>
+                    <div><a href="about.html" style="color:#fff;text-decoration:none;">About Us</a></div>
+                    <div><a href="services.html" style="color:#fff;text-decoration:none;">Services</a></div>
+                    <div><a href="packages.html" style="color:#fff;text-decoration:none;">Packages</a></div>
+                    <div><a href="choose.html" style="color:#fff;text-decoration:none;">Shop</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Support</div>
+                    <div><a href="contact.html" style="color:#fff;text-decoration:none;">Contact Us</a></div>
+                    <div><a href="booking.html" style="color:#fff;text-decoration:none;">Book Now</a></div>
+                    <div><a href="login.html" style="color:#fff;text-decoration:none;">Log In</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Resources</div>
+                    <div><a href="https://github.com/" target="_blank"
+                            style="color:#fff;text-decoration:none;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div style="min-width:180px;text-align:right;">
+                <div style="font-weight:700;margin-bottom:8px;">Follow Us</div>
+                <div style="display:flex;gap:14px;justify-content:flex-end;">
+                    <a href="https://t.me/jina_lavish" target="_blank" title="Telegram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M9.04 16.71l-.39 3.49c.56 0 .8-.24 1.09-.53l2.62-2.5 5.44 3.97c1 .55 1.72.26 1.97-.92l3.58-16.79c.33-1.54-.56-2.14-1.53-1.81L1.36 9.3c-1.5.58-1.48 1.41-.26 1.78l4.38 1.37 10.18-6.41c.48-.31.92-.14.56.2" />
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com/Yjinleo" target="_blank" title="Facebook" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M22.675 0h-21.35C.595 0 0 .595 0 1.326v21.348C0 23.405.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.405 24 24 23.405 24 22.674V1.326C24 .595 23.405 0 22.675 0" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Jina-Lavish" target="_blank" title="GitHub" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.304.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" title="Instagram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.981-.982 2.093-1.247 3.374-1.306C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.131 4.659.396 3.678 1.378c-.982.982-1.247 2.093-1.306 3.374C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.612.059 1.281.324 2.392 1.306 3.374.981.982 2.093 1.247 3.374 1.306C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.059 2.392-.324 3.374-1.306.982-.982 1.247-2.093 1.306-3.374.059-1.28.072-1.689.072-7.612 0-5.923-.013-6.332-.072-7.612-.059-1.281-.324-2.392-1.306-3.374-.981-.982-2.093-1.247-3.374-1.306C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr style="border:none;border-top:1px solid #333;margin:32px 0 18px 0;">
+        <div style="text-align:center;color:#bbb;font-size:15px;padding-bottom:18px;">
+            &copy; 2025 Saint Wedding Services. All rights reserved.
+        </div>
+    </footer>
+</html>

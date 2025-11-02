@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/jpeg" href="sade.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAINT WEDDING PLANNER</title>
+    <style>
+        /* Floating Book Icon */
+        .book-float-btn {
+            position: fixed;
+            top: 90px;
+            right: 38px;
+            z-index: 999;
+            background: #fffbe9cc;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px #d4af3733;
+            padding: 10px;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .book-float-btn:hover {
+            box-shadow: 0 8px 32px #d4af3733;
+            transform: scale(1.08);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            text-decoration: none;
+        }
+
+        body {
+            background: linear-gradient(120deg, #fffbe9 70%, #f9e7b3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #7a5c2e;
+        }
+
+        .container {
+            background: linear-gradient(120deg, #fffbe9 60%, #ffe9a9 90%, #f9e7b3 100%);
+            border-radius: 18px;
+            box-shadow: 0 14px 28px #d4af3733, 0 10px 10px #f9e7b3;
+            position: relative;
+            overflow: hidden;
+            width: 900px;
+            max-width: 100%;
+            min-height: 500px;
+        }
+
+        .form-container {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            transition: all 0.6s ease-in-out;
+        }
+
+        .sign-in-container {
+            left: 0;
+            width: 50%;
+            z-index: 2;
+        }
+
+        .sign-up-container {
+            left: 0;
+            width: 50%;
+            opacity: 0;
+            z-index: 1;
+            background: linear-gradient(120deg, #fffbe9 80%, #ffe9a9 100%);
+            box-shadow: 0 0 40px 0 #fffbe9cc;
+        }
+
+        form {
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            padding: 0 50px;
+            height: 100%;
+            justify-content: center;
+            text-align: center;
+        }
+
+        form h1 {
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1.2px;
+            text-shadow: 0 2px 8px #f9e7b3, 0 1px 0 #fffbe9;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        input {
+            background-color: #fffbe9;
+            border: 1.5px solid #d4af37;
+            padding: 12px 45px 12px 15px;
+            margin: 8px 0;
+            width: 100%;
+            border-radius: 8px;
+            color: #7a5c2e;
+            font-size: 1.05rem;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 16px;
+            color: #bfa133;
+        }
+
+        .error-message {
+            color: #b71c1c;
+            font-size: 12px;
+            height: 14px;
+            margin-bottom: 5px;
+            text-align: left;
+            padding-left: 5px;
+            display: block;
+        }
+
+        .success-message {
+            color: #bfa133;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        button {
+            border-radius: 20px;
+            border: 1.5px solid #d4af37;
+            background: linear-gradient(90deg, #d4af37 60%, #bfa133 100%);
+            color: #fffbe9;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 12px 45px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background 0.2s, box-shadow 0.2s, transform 80ms ease-in;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 16px #d4af3733;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #bfa133 60%, #d4af37 100%);
+            color: #fffbe9;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        a {
+            color: #ff0000;
+            font-size: 14px;
+            text-decoration: none;
+            margin: 15px 0;
+            display: inline-block;
+        }
+
+        .overlay-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            transition: transform 0.6s ease-in-out;
+            z-index: 100;
+        }
+
+        /* Wave effect */
+        .overlay {
+            background: linear-gradient(270deg, #d4af37, #bfa133, #fffbe9, #d4af37);
+            background-size: 800% 800%;
+            color: #fffbe9;
+            position: relative;
+            left: -100%;
+            height: 100%;
+            width: 200%;
+            transform: translateX(0);
+            animation: waveGradientGold 8s ease infinite;
+        }
+
+        @keyframes waveGradientGold {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .overlay-panel {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+            text-align: center;
+            top: 0;
+            height: 100%;
+            width: 50%;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .overlay-left {
+            transform: translateX(-20%);
+            left: 0;
+        }
+
+        .overlay-right {
+            right: 0;
+            transform: translateX(0);
+        }
+
+        .overlay-text {
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+
+        .ghost {
+            background-color: transparent;
+            border-color: #fff;
+            margin-top: 20px;
+        }
+
+        .container.right-panel-active .sign-in-container {
+            transform: translateX(100%);
+        }
+
+        .container.right-panel-active .sign-up-container {
+            transform: translateX(100%);
+            opacity: 1;
+            z-index: 5;
+        }
+
+        .container.right-panel-active .overlay-container {
+            transform: translateX(-100%);
+        }
+
+        .container.right-panel-active .overlay {
+            transform: translateX(50%);
+        }
+
+        .container.right-panel-active .overlay-left {
+            transform: translateX(0);
+        }
+
+        .container.right-panel-active .overlay-right {
+            transform: translateX(20%);
+        }
+
+        .forgot-form {
+            background: #fffbe9;
+            padding: 30px 40px;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px #d4af3733;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 200;
+            min-width: 320px;
+            display: none;
+        }
+
+        .forgot-form h2 {
+            color: #d4af37;
+            margin-bottom: 12px;
+            font-family: 'Georgia', serif;
+        }
+
+        .close-forgot {
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 18px;
+            color: #bfa133;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+    
+    <!-- Floating Book Icon Button removed -->
+    <div class="container" id="container">
+        <div class="form-container sign-up-container">
+            <form id="createAccountForm" autocomplete="off" style="display: flex; flex-direction: column; gap: 18px; align-items: center; background: transparent; box-shadow: none;">
+                <h1 style="margin-bottom: 10px; font-size: 2rem; color: #bfa046; letter-spacing: 1px;">Create Account</h1>
+                <input type="text" id="fullName" placeholder="Full Name" required style="width: 100%; max-width: 320px; padding: 12px; border-radius: 6px; border: 1px solid #e0c97f;">
+                <span class="error-message" id="fullNameError" style="align-self: flex-start; color: #d72660;"></span>
+                <input type="email" id="signupEmail" placeholder="Email" required style="width: 100%; max-width: 320px; padding: 12px; border-radius: 6px; border: 1px solid #e0c97f;">
+                <span class="error-message" id="emailError" style="align-self: flex-start; color: #d72660;"></span>
+                <div class="input-wrapper" style="width: 100%; max-width: 320px; position: relative;">
+                    <input type="password" id="signupPassword" placeholder="Password" required style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #e0c97f;">
+                    <span class="toggle-password" data-target="signupPassword" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer;">👁</span>
+                </div>
+                <span class="error-message" id="passwordError" style="align-self: flex-start; color: #d72660;"></span>
+                <button type="submit" style="width: 100%; max-width: 320px; padding: 14px 0; background: linear-gradient(90deg, #bfa046 60%, #e0c97f 100%); color: #fff; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: bold; letter-spacing: 1px; margin-top: 10px; box-shadow: 0 2px 8px #e0c97f33; transition: background 0.2s, box-shadow 0.2s, transform 80ms ease-in;">SIGN UP</button>
+                <span class="success-message" id="signupSuccess" style="color: #2ecc71;"></span>
+            </form>
+        </div>
+        <div class="form-container sign-in-container">
+            <form id="loginForm" autocomplete="off">
+                <h1>Sign in</h1>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <span class="error-message" id="loginEmailError"></span>
+                <div class="input-wrapper">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <span class="toggle-password" data-target="loginPassword">👁</span>
+                </div>
+                <span class="error-message" id="loginError"></span>
+                <a href="#" id="forgotPass">Forgot your password? Touch Me!</a>
+                <button type="submit">Sign In</button>
+            </form>
+        </div>
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1>Welcome Back!</h1>
+                    <p class="overlay-text">To keep connected with us please login with your personal info</p>
+                    <button class="ghost" id="signIn">Sign In</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h1>Hello, Friend!</h1>
+                    <p class="overlay-text">Enter your details and start your journey with us</p>
+                    <button class="ghost" id="signUp">Create Account</button>
+                </div>
+            </div>
+        </div>
+        <!-- Forgot Password Modal -->
+        <div class="forgot-form" id="forgotForm">
+            <span class="close-forgot" id="closeForgot">&times;</span>
+            <h2>Reset Password</h2>
+            <input type="email" id="forgotEmail" placeholder="Enter your registered email" required>
+            <span class="error-message" id="forgotEmailError"></span>
+            <div class="input-wrapper">
+                <input type="password" id="newPassword" placeholder="New Password" required>
+                <span class="toggle-password" data-target="newPassword">👁</span>
+            </div>
+            <span class="error-message" id="newPasswordError"></span>
+            <button id="resetBtn">Reset Password</button>
+            <span class="success-message" id="resetSuccess"></span>
+        </div>
+    </div>
+    <script>
+        const signUpButton = document.getElementById('signUp');
+        const signInButton = document.getElementById('signIn');
+        const container = document.getElementById('container');
+        signUpButton.addEventListener('click', () => { container.classList.add("right-panel-active"); });
+        signInButton.addEventListener('click', () => { container.classList.remove("right-panel-active"); });
+
+        // Password toggle
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', () => {
+                const target = document.getElementById(icon.getAttribute('data-target'));
+                if (target.type === "password") {
+                    target.type = "text";
+                    icon.textContent = "🙈";
+                } else {
+                    target.type = "password";
+                    icon.textContent = "👁";
+                }
+            });
+        });
+
+        // Validation rules
+        const fullNameRule = /^[A-Z][a-zA-Z\s]*$/;
+        const emailRule = /^(?=[a-z0-9@.]*\d{4,})([a-z0-9._%+-]+)@([a-z0-9.-]+\.[a-z]{2,})$/;
+        const pwRule = /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[!#$%&\-_]).{6,}$/;
+
+        // Blur validation
+        document.getElementById('fullName').addEventListener('blur', () => {
+            const val = document.getElementById('fullName').value.trim();
+            document.getElementById('fullNameError').textContent = fullNameRule.test(val) ? '' : 'First letter must be uppercase';
+        });
+        document.getElementById('signupEmail').addEventListener('blur', () => {
+            const val = document.getElementById('signupEmail').value.trim();
+            document.getElementById('emailError').textContent = emailRule.test(val) ? '' : 'Email must be lowercase and contain at least 4 digits';
+        });
+        document.getElementById('signupPassword').addEventListener('blur', () => {
+            const val = document.getElementById('signupPassword').value.trim();
+            document.getElementById('passwordError').textContent = pwRule.test(val) ? '' : 'Password must contain letter, at least 3 digits & (!#$%&-_)';
+        });
+
+        // Sign Up Submit
+        document.getElementById('createAccountForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+            let valid = true;
+
+            if (!fullNameRule.test(name)) { document.getElementById('fullNameError').textContent = 'First letter must be uppercase'; valid = false; }
+            if (!emailRule.test(email)) { document.getElementById('emailError').textContent = 'Email must be lowercase and contain at least 4 digits'; valid = false; }
+            else if (localStorage.getItem(email)) { document.getElementById('emailError').textContent = 'This email is already registered'; valid = false; }
+            if (!pwRule.test(password)) { document.getElementById('passwordError').textContent = 'Password must contain letter, at least 3 digits & (!#$%&-_)'; valid = false; }
+
+            if (!valid) return;
+            localStorage.setItem(email, JSON.stringify({ name, email, password }));
+            localStorage.setItem('loggedIn', 'true');
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userName', name);
+
+            window.location.href = "index.html";
+        });
+
+        // Sign In
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const loginError = document.getElementById('loginError');
+            const loginEmailError = document.getElementById('loginEmailError');
+            loginError.textContent = ''; loginEmailError.textContent = '';
+
+            if (!localStorage.getItem(email)) { loginError.textContent = "No account found with this email."; return; }
+            const userData = JSON.parse(localStorage.getItem(email));
+            if (userData.password !== password) { loginError.textContent = "Incorrect password"; return; }
+
+            localStorage.setItem('loggedIn', 'true');
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userName', userData.name);
+            window.location.href = "index.html";
+        });
+
+        // Forgot Password
+        const forgotForm = document.getElementById('forgotForm');
+        document.getElementById('forgotPass').addEventListener('click', function (e) {
+            e.preventDefault(); forgotForm.style.display = 'block';
+        });
+        document.getElementById('closeForgot').addEventListener('click', function () {
+            forgotForm.style.display = 'none';
+            document.getElementById('forgotEmail').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('forgotEmailError').textContent = '';
+            document.getElementById('newPasswordError').textContent = '';
+            document.getElementById('resetSuccess').textContent = '';
+        });
+        document.getElementById('resetBtn').addEventListener('click', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value.trim();
+            const newPw = document.getElementById('newPassword').value.trim();
+            let valid = true;
+            if (!localStorage.getItem(email)) { document.getElementById('forgotEmailError').textContent = "No account found with this email."; valid = false; }
+            else { document.getElementById('forgotEmailError').textContent = ''; }
+            if (!pwRule.test(newPw)) { document.getElementById('newPasswordError').textContent = "Password must contain letter, digit & (!#$%&-_)"; valid = false; }
+            else { document.getElementById('newPasswordError').textContent = ''; }
+            if (!valid) return;
+            const userData = JSON.parse(localStorage.getItem(email));
+            userData.password = newPw;
+            localStorage.setItem(email, JSON.stringify(userData));
+            document.getElementById('resetSuccess').textContent = "Password reset successful!";
+            setTimeout(() => {
+                forgotForm.style.display = 'none';
+                document.getElementById('forgotEmail').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('resetSuccess').textContent = '';
+            }, 1800);
+        });
+
+        window.addEventListener('DOMContentLoaded', function () {
+            if (localStorage.getItem('loggedIn') === 'true') { window.location.href = "index.html"; }
+        });
+    </script>
+</body>
+
+</html>

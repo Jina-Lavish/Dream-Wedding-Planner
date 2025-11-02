@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/jpeg" href="sade.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAINT WEDDING SERVICES</title>
+    <style>
+        /* Floating Book Icon */
+        .book-float-btn {
+            position: fixed;
+            top: 90px;
+            right: 38px;
+            z-index: 999;
+            background: #fffbe9cc;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px #d4af3733;
+            padding: 10px;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .book-float-btn:hover {
+            box-shadow: 0 8px 32px #d4af3733;
+            transform: scale(1.08);
+        }
+        :root {
+            --color-gold: #d4af37;
+            --color-gold-light: #f9e7b3;
+            --color-bg: #fffbe9;
+            --color-text: #7a5c2e;
+            --color-card-shadow: rgba(212, 175, 55, 0.10);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--color-gold) 60%, var(--color-gold-light) 100%);
+            color: #7a5c2e;
+            padding: 2.5rem 0 2rem 0;
+            text-align: center;
+            letter-spacing: 2.5px;
+            box-shadow: 0 2px 18px var(--color-card-shadow);
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 2.2rem;
+            top: 2.2rem;
+            background: var(--color-gold);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            box-shadow: 0 2px 12px #d4af3755;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.18s, box-shadow 0.18s, transform 0.13s;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .back-btn:hover {
+            background: #bfa133;
+            box-shadow: 0 4px 18px #bfa13399;
+            transform: scale(1.07);
+        }
+
+        .back-btn svg {
+            width: 28px;
+            height: 28px;
+            display: block;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            color: var(--color-gold);
+            text-shadow: 0 2px 8px #f9e7b3, 0 1px 0 #fffbe9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .photographers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+        }
+
+        .photographer-card {
+            background: linear-gradient(135deg, #fffbe9 60%, #f9e7b3 100%);
+            border-radius: 28px;
+            box-shadow: 0 8px 36px 0 rgba(212, 175, 55, 0.13), 0 2px 16px var(--color-card-shadow);
+            padding: 2.5rem 1.5rem 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid var(--color-gold);
+            position: relative;
+            overflow: hidden;
+            min-height: 340px;
+        }
+
+        .photographer-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-gold);
+            margin-bottom: 1.2rem;
+            box-shadow: 0 2px 12px var(--color-gold-light);
+        }
+
+        .photographer-name {
+            font-size: 1.25rem;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            color: var(--color-gold);
+            margin-bottom: 0.7rem;
+        }
+
+        .photographer-desc {
+            font-size: 1.05rem;
+            color: #7a5c2e;
+            text-align: center;
+            margin-bottom: 1.1rem;
+        }
+
+        .stars {
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 0 1px;
+            filter: drop-shadow(0 1px 2px #d4af37cc);
+        }
+
+        .photographer-card .service-btn {
+            width: 90%;
+            margin: 0.3rem auto 0.5rem auto;
+            background: linear-gradient(90deg, var(--color-gold) 60%, var(--color-gold-light) 100%);
+            color: #6b4c13;
+            border: 1.5px solid var(--color-gold);
+            border-radius: 12px;
+            font-size: 1.08rem;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            box-shadow: 0 2px 8px var(--color-gold-light);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            letter-spacing: 1.2px;
+            padding: 0.85rem 0;
+            cursor: pointer;
+        }
+
+        .photographer-card .service-btn:hover {
+            background: linear-gradient(90deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
+            color: #d4af37;
+            box-shadow: 0 4px 16px var(--color-gold);
+            transform: scale(1.04);
+        }
+
+        .photographer-card .service-btn:last-of-type {
+            background: linear-gradient(90deg, #bfa133 60%, #f9e7b3 100%);
+            color: #fffbe9;
+            border: 1.5px solid #bfa133;
+            box-shadow: 0 2px 12px #bfa13355;
+            transition: background 0.18s, color 0.18s, box-shadow 0.18s, transform 0.13s;
+        }
+
+        .photographer-card .service-btn:last-of-type:hover,
+        .photographer-card .service-btn:last-of-type:focus {
+            background: linear-gradient(90deg, #f9e7b3 0%, #bfa133 100%);
+            color: #bfa133;
+            box-shadow: 0 4px 18px #bfa13399;
+            transform: scale(1.05);
+        }
+
+        .photographer-card .service-btn:last-of-type:active {
+            background: #bfa133;
+            color: #fffbe9;
+            box-shadow: 0 2px 8px #bfa13399;
+            transform: scale(0.98);
+        }
+
+        .photographer-details {
+            background: linear-gradient(120deg, #fffbe9 80%, #f9e7b3 100%);
+            border: 2px solid var(--color-gold);
+            border-radius: 16px;
+            box-shadow: 0 4px 18px #d4af3722, 0 2px 8px #d4af371a;
+            color: #7a5c2e;
+            font-size: 1.12rem;
+            margin-top: 1.1rem;
+            padding: 1.25rem 1.1rem 1.25rem 1.1rem;
+            text-align: left;
+            font-family: 'Georgia', serif;
+        }
+         .btn-primary {
+  background-color: #d4af37; /* A classic gold */
+  color: #fff;
+  border: 1px solid #c59b2f; /* A slightly darker gold for the border */
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #e68a00; /* A brighter gold on hover */
+  border-color: #d4af37;
+}
+
+.btn-primary:active {
+  background-color: #b8860b; /* A more subdued, antique gold on click */
+  border-color: #a67c00;
+}
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 0 0.2rem;
+            }
+
+            .photographers {
+                grid-template-columns: 1fr;
+            }
+        }
+        .sticky-caption {
+        position: fixed;
+        top: 160px;
+        right: 10px;
+        background: #fffbe9cc;
+        color: #c0392b;
+        font-size: 1.08em;
+        font-weight: bold;
+        padding: 6px 30px;
+        border-radius: 18px;
+        box-shadow: 0 2px 8px #d4af3733;
+        z-index: 998;
+        text-align: center;
+        pointer-events: none;
+    }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Book Icon Button -->
+    <a href="booking.html" class="book-float-btn" title="Go to Booking Page">
+        <img src="../image/book-icon.svg" alt="Book" width="38" height="38" style="display:block;" />
+    </a>
+     <div class="sticky-caption">See Your Booking here!!</div>
+<div id="selectedPhotographerBox" style="position:fixed;top:240px;right:38px;z-index:998;background:#fffbe9e6;padding:12px 16px;border-radius:14px;box-shadow:0 2px 8px #d4af3733;min-width:180px;max-width:260px;text-align:left;font-size:1em;display:none;">
+    <div style="font-weight:600;color:#bfa133;margin-bottom:8px;">Selected Photographer</div>
+    <div id="selectedPhotographerContent"></div>
+</div>
+    <header>
+        <button class="back-btn" onclick="window.location.href='services.html'" title="Back"
+            aria-label="Back to Services">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="16" fill="#fffbe9" />
+                <path d="M19.5 8L12 16L19.5 24" stroke="#7a5c2e" stroke-width="2.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <h1>SAINT WEDDING SERVICES</h1>
+        <div style="font-size:1.1rem; margin-top:0.7rem; color:#7a5c2e;">Choose from our top-rated professionals for
+            your special day</div>
+    </header>
+    <div class="container">
+        <div class="photographers" id="photographersList"></div>
+    </div>
+    <script>
+// Render selected photographer under sticky caption
+function renderSelectedPhotographerBox() {
+    const box = document.getElementById('selectedPhotographerBox');
+    const content = document.getElementById('selectedPhotographerContent');
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('paperCart') || '[]'); } catch (e) {}
+    const photographer = cart.find(item => item && item.type === 'photographer');
+    if (photographer) {
+        box.style.display = '';
+        content.innerHTML = `<span style='color:#684e24;font-weight:500;'>${photographer.name}</span> <span style='color:#bfa133;font-weight:700;'>${photographer.price ? photographer.price.toLocaleString() + ' MMK' : ''}</span> <button id='removePhotographerBtn' style='background:#c0392b;color:#fff;border:none;border-radius:6px;padding:2px 10px;font-size:0.95em;cursor:pointer;margin-left:8px;'>Remove</button>`;
+        document.getElementById('removePhotographerBtn').onclick = function() {
+            cart = cart.filter(item => !(item && item.type === 'photographer'));
+            localStorage.setItem('paperCart', JSON.stringify(cart));
+            renderPhotographers && renderPhotographers();
+            renderSelectedPhotographerBox();
+        };
+    } else {
+        box.style.display = 'none';
+        content.innerHTML = '';
+    }
+}
+document.addEventListener('DOMContentLoaded', renderSelectedPhotographerBox);
+window.addEventListener('storage', renderSelectedPhotographerBox);
+        const photographers = [
+            {
+                name: "Steven",
+                img: "https://randomuser.me/api/portraits/men/32.jpg",
+                desc: "Award-winning wedding photographer with a cinematic style.",
+                details: "Over 10 years of experience. Specializes in cinematic wedding stories, destination weddings, and luxury events. Portfolio includes over 200 weddings.",
+                price: 350000,
+                rating: 5
+            },
+            {
+                name: "Emily",
+                img: "https://randomuser.me/api/portraits/women/44.jpg",
+                desc: "Captures candid moments and natural emotions beautifully.",
+                details: "Expert in candid and documentary-style photography. Known for making couples feel at ease. 8+ years in the industry.",
+                price: 280000,
+                rating: 4
+            },
+            {
+                name: "Myo Zaw",
+                img: "https://randomuser.me/api/portraits/men/65.jpg",
+                desc: "Expert in both photography and videography for grand events.",
+                details: "Full wedding coverage including drone and cinematic video. Highly rated for large-scale events. 12 years of experience.",
+                price: 400000,
+                rating: 5
+            },
+            {
+                name: "Suzi Aug",
+                img: "https://randomuser.me/api/portraits/women/68.jpg",
+                desc: "Creates timeless wedding albums with a touch of elegance.",
+                details: "Elegant, timeless albums and creative editing. Focuses on storytelling and emotional moments. 9 years of experience.",
+                price: 320000,
+                rating: 4
+            },
+            {
+                name: "Kyaw Zin Phyo",
+                img: "https://randomuser.me/api/portraits/men/77.jpg",
+                desc: "Specializes in creative pre-wedding and outdoor shoots.",
+                details: "Creative pre-wedding, outdoor, and themed shoots. Known for unique concepts and vibrant colors. 7 years of experience.",
+                price: 300000,
+                rating: 5
+            },
+            {
+                name: "Hnin Pwint Phyu",
+                img: "https://randomuser.me/api/portraits/women/12.jpg",
+                desc: "Known for vibrant, colorful, and joyful wedding captures.",
+                details: "Joyful, colorful style. Great with large families and group shots. 6 years of experience.",
+                price: 270000,
+                rating: 4
+            }
+        ];
+        function renderStars(rating) {
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                stars += `<span class="star">${i < rating ? '★' : '☆'}</span>`;
+            }
+            return stars;
+        }
+        function renderPhotographers() {
+            const list = document.getElementById('photographersList');
+            list.innerHTML = '';
+            let selectedName = null;
+            try {
+                const cart = JSON.parse(localStorage.getItem('paperCart') || '[]');
+                const selected = cart.find(it => it.type === 'photographer');
+                if (selected) selectedName = selected.name;
+            } catch (e) { }
+            photographers.forEach((p, idx) => {
+                const card = document.createElement('div');
+                card.className = 'photographer-card';
+                card.innerHTML = `
+                    <img class="photographer-img" src="${p.img}" alt="${p.name}">
+                    <div class="photographer-name">${p.name}</div>
+                    <div class="photographer-desc">${p.desc}</div>
+                    <div class="stars">${renderStars(p.rating)}</div>
+                    <div class="photographer-price" style="margin-bottom:0.7rem;font-size:1.08rem;color:#7a5c2e;">Price: <b>${p.price.toLocaleString()} MMK</b></div>
+                    <button class="service-btn" style="margin-bottom:0.5rem;" onclick="showPhotographerDetails(${idx})">Details</button>
+                    <button class="service-btn select-btn" data-idx="${idx}" style="background:#bfa133;">${selectedName === p.name ? 'Selected' : 'Select'}</button>
+                    <div class="photographer-details" id="details-${idx}" style="display:none;margin-top:1rem;font-size:1.02rem;color:#7a5c2e;background:#fffbe9;border-radius:10px;padding:1rem 0.7rem;box-shadow:0 2px 8px #d4af371a;"></div>
+                `;
+                list.appendChild(card);
+            });
+            // Disable select buttons for already selected, add logic for replacement
+            document.querySelectorAll('.select-btn').forEach(btn => {
+                const idx = parseInt(btn.getAttribute('data-idx'));
+                const p = photographers[idx];
+                if (selectedName === p.name) {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.7';
+                    btn.style.cursor = 'not-allowed';
+                } else {
+                    btn.onclick = function () {
+                        if (!localStorage.getItem('loggedIn')) {
+                            localStorage.setItem('redirectAfterLogin', window.location.pathname + '#photographer-' + idx);
+                            window.location.href = 'login.html';
+                            return;
+                        }
+                        let cart = [];
+                        try {
+                            cart = JSON.parse(localStorage.getItem('paperCart') || '[]');
+                        } catch (e) { cart = []; }
+                        const prev = cart.find(it => it.type === 'photographer');
+                        if (prev) {
+                            if (!confirm('You have already selected ' + prev.name + '. Selecting this will replace your previous choice. Continue?')) return;
+                        }
+                        // Only allow one photographer in cart at a time
+                        cart = cart.filter(it => it.type !== 'photographer');
+                        cart.push({ type: 'photographer', name: p.name, price: p.price });
+                        localStorage.setItem('paperCart', JSON.stringify(cart));
+                        renderPhotographers();
+                        alert('Photographer selected! You can review and book in the booking page.');
+                    };
+                }
+            });
+    }
+    renderSelectedPhotographerBox && renderSelectedPhotographerBox();
+
+        function showPhotographerDetails(idx) {
+            // Hide all details first
+            photographers.forEach((_, i) => {
+                const el = document.getElementById('details-' + i);
+                if (el) el.style.display = 'none';
+            });
+            // Show selected
+            const detailsDiv = document.getElementById('details-' + idx);
+            if (detailsDiv) {
+                detailsDiv.innerHTML = photographers[idx].details;
+                detailsDiv.style.display = 'block';
+            }
+        }
+
+        function selectPhotographer(idx) {
+            const p = photographers[idx];
+            // Save to localStorage for booking page
+            const item = {
+                type: 'photographer',
+                name: p.name,
+                price: p.price
+            };
+            let cart = [];
+            try {
+                cart = JSON.parse(localStorage.getItem('paperCart') || '[]');
+            } catch (e) { cart = []; }
+            // Only allow one photographer in cart at a time
+            cart = cart.filter(it => it.type !== 'photographer');
+            cart.push(item);
+            localStorage.setItem('paperCart', JSON.stringify(cart));
+            renderPhotographers && renderPhotographers();
+            renderSelectedPhotographerBox && renderSelectedPhotographerBox();
+            alert('Photographer selected! You can review and book in the booking page.');
+        }
+
+        renderPhotographers();
+          function saveAndGoToBooking() {
+    // Save logic here (e.g., store data in localStorage or send to server)
+    // Redirect to booking page
+    window.location.href = "booking.html"; // Change to your actual booking URL
+  }
+    </script>
+    <div style="text-align:center;margin-bottom:2.5rem;">
+     <button class="btn-primary" onclick="saveAndGoToBooking()">See Your Booking</button>
+</div>
+
+</body>
+  <footer style="background:#181818c0;color:#fff;padding:38px 0 0 0;margin-top:40px;">
+        <div
+            style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;padding:0 24px 24px 24px;">
+            <div style="min-width:180px;">
+                <div style="font-size:1.3em;font-weight:bold;letter-spacing:1px;">Saint Wedding Services</div>
+                <div style="margin:8px 0 0 0;font-size:1em;color:#bbb;">Crafting Beautiful Moments</div>
+            </div>
+            <div style="display:flex;gap:48px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Quick Links</div>
+                    <div><a href="index.html" style="color:#fff;text-decoration:none;">Home</a></div>
+                    <div><a href="about.html" style="color:#fff;text-decoration:none;">About Us</a></div>
+                    <div><a href="services.html" style="color:#fff;text-decoration:none;">Services</a></div>
+                    <div><a href="packages.html" style="color:#fff;text-decoration:none;">Packages</a></div>
+                    <div><a href="choose.html" style="color:#fff;text-decoration:none;">Shop</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Support</div>
+                    <div><a href="contact.html" style="color:#fff;text-decoration:none;">Contact Us</a></div>
+                    <div><a href="booking.html" style="color:#fff;text-decoration:none;">Book Now</a></div>
+                    <div><a href="login.html" style="color:#fff;text-decoration:none;">Log In</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Resources</div>
+                    <div><a href="https://github.com/" target="_blank"
+                            style="color:#fff;text-decoration:none;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div style="min-width:180px;text-align:right;">
+                <div style="font-weight:700;margin-bottom:8px;">Follow Us</div>
+                <div style="display:flex;gap:14px;justify-content:flex-end;">
+                    <a href="https://t.me/jina_lavish" target="_blank" title="Telegram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M9.04 16.71l-.39 3.49c.56 0 .8-.24 1.09-.53l2.62-2.5 5.44 3.97c1 .55 1.72.26 1.97-.92l3.58-16.79c.33-1.54-.56-2.14-1.53-1.81L1.36 9.3c-1.5.58-1.48 1.41-.26 1.78l4.38 1.37 10.18-6.41c.48-.31.92-.14.56.2" />
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com/Yjinleo" target="_blank" title="Facebook" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M22.675 0h-21.35C.595 0 0 .595 0 1.326v21.348C0 23.405.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.405 24 24 23.405 24 22.674V1.326C24 .595 23.405 0 22.675 0" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Jina-Lavish" target="_blank" title="GitHub" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.304.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" title="Instagram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.981-.982 2.093-1.247 3.374-1.306C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.131 4.659.396 3.678 1.378c-.982.982-1.247 2.093-1.306 3.374C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.612.059 1.281.324 2.392 1.306 3.374.981.982 2.093 1.247 3.374 1.306C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.059 2.392-.324 3.374-1.306.982-.982 1.247-2.093 1.306-3.374.059-1.28.072-1.689.072-7.612 0-5.923-.013-6.332-.072-7.612-.059-1.281-.324-2.392-1.306-3.374-.981-.982-2.093-1.247-3.374-1.306C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr style="border:none;border-top:1px solid #333;margin:32px 0 18px 0;">
+        <div style="text-align:center;color:#bbb;font-size:15px;padding-bottom:18px;">
+            &copy; 2025 Dream Wedding Planner. All rights reserved.
+        </div>
+    </footer>
+</html>

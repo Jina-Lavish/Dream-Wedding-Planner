@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dream Wedding Planner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            list-style-type: none;
+        }
+
+        :root {
+            --primary: #d72661;
+            --primary-dark: #a81d4c;
+            --ink: #000;
+            --text: #555;
+            --card: #fff;
+            --line: #f0e0d6;
+            --bg: #f8f8f8;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink)
+        }
+
+        header {
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            transition: color .3s ease
+        }
+
+        nav a:hover {
+            color: var(--primary)
+        }
+
+        .dropdown {
+            position: relative;
+            margin-left: 10px
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform .2s ease
+        }
+
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: #fff
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 50px 50px 30px
+        }
+
+        .hero-text {
+            flex: 1;
+            font-size: 26px;
+            font-weight: bold;
+            line-height: 1.6;
+            color: var(--text)
+        }
+
+        .hero-gallery {
+            flex: 2;
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 10px
+        }
+
+        .hero-gallery::-webkit-scrollbar {
+            height: 10px
+        }
+
+        .hero-gallery::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 10px
+        }
+
+        .hero-gallery img {
+            width: 500px;
+            height: 500px;
+            object-fit: cover;
+            scroll-snap-align: start;
+            border-radius: 14px
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 40px 0 10px;
+            font-size: 28px;
+            font-weight: bold
+        }
+
+        /* ✨ Modern Feature Cards */
+        .features {
+            max-width: 1200px;
+            margin: 10px auto 30px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px
+        }
+
+        .feature-card {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px;
+            overflow: hidden;
+            isolation: isolate;
+            transition: transform .25s ease, box-shadow .25s ease
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            z-index: -1;
+            border-radius: 20px;
+            background: conic-gradient(from 180deg at 50% 50%, var(--primary), var(--primary-dark), var(--primary));
+            filter: blur(14px);
+            opacity: .14
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, .12)
+        }
+
+        .feature-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark))
+        }
+
+        .feature-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #222
+        }
+
+        .feature-desc {
+            color: var(--text);
+            margin-bottom: 16px;
+            line-height: 1.5
+        }
+
+        .feature-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 28px;
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid var(--line);
+            transition: .25s ease
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            box-shadow: 0 8px 18px rgba(215, 38, 96, .25)
+        }
+
+        .btn.primary:hover {
+            transform: translateY(-2px)
+        }
+
+        .btn.ghost {
+            color: #333;
+            background: #fff
+        }
+
+        .btn.ghost:hover {
+            border-color: var(--primary);
+            color: var(--primary)
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 20px
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px
+        }
+
+        /* Book now block */
+        .book-wrap {
+            background-color: #fff;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid var(--line)
+        }
+
+        .book-title {
+            font-size: 28px;
+            font-family: 'Georgia', serif;
+            color: var(--primary);
+            margin-bottom: 15px
+        }
+
+        .book-sub {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 25px
+        }
+
+        .book-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+            transition: .3s
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px)
+        }
+
+        footer {
+            background-color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid var(--line);
+            font-size: 14px;
+            color: #888
+        }
+
+        @media (max-width:900px) {
+            .hero {
+                flex-direction: column
+            }
+
+            .hero-gallery img {
+                width: 100%;
+                height: 380px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html">
+            <h1>Dream Wedding Planner</h1>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="auth-required">About</a>
+            <a href="services.html" class="auth-required">Services</a>
+            <a href="packages.html" class="auth-required">Packages</a>
+            <a href="shop.html" class="auth-required">Shop</a>
+            <a href="contact.html" class="auth-required">Contact</a>
+            <div class="dropdown">
+                <button id="menuBtn" title="Account Options" class="menu-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                        <path
+                            d="M20 10.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0-4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 8H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5" />
+                    </svg>
+                </button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <a href="login.html" id="loginOption">Log In</a>
+                    <a href="index.html" id="signoutOption">Sign Out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            DESIGNING<br />DREAM CELEBRATIONS,<br />CRAFTING<br />BEAUTIFUL MOMENTS,<br />AND TURNING<br />LOVE
+            STORIES<br />INTO ART
+        </div>
+        <div class="hero-gallery">
+            <img src="../image/preview4.jpg" alt="Wedding 1">
+            <img src="../image/preview2.jpg" alt="Wedding 2">
+            <img src="../image/preview5.jpg" alt="Wedding 3">
+            <img src="../image/preview1.jpg" alt="Wedding 1">
+            <img src="../image/preview3.jpg" alt="Wedding 2">
+            <img src="../image/preview6.jpg" alt="Wedding 3">
+            <img src="../image/preview7.jpg" alt="Wedding 1">
+            <img src="../image/preview8.jpg" alt="Wedding 2">
+            <img src="../image/preview9.jpg" alt="Wedding 3">
+            <img src="../image/40.jpg" alt="Wedding 3">
+        </div>
+    </section>
+
+    <!-- ✨  Modern Cards: Services / Packages / Shop -->
+    <h2 class="section-title">Plan Your Wedding, Your Way</h2>
+    <section class="features">
+        <!-- Services -->
+        <article class="feature-card">
+            <div class="feature-head">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2a5 5 0 0 1 5 5v2h1a2 2 0 0 1 2 2v6h-2v5h-2v-5H8v5H6v-5H4v-6a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3v2h6V7a3 3 0 0 0-3-3Z" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">Services</h3>
+            </div>
+            <p class="feature-desc">Full planning, day-of coordination, décor styling, vendor management — we cover
+                every detail.</p>
+            <div class="feature-actions">
+                <a href="services.html" class="btn primary auth-required">View Services</a>
+            </div>
+        </article>
+
+        <!-- Packages -->
+        <article class="feature-card">
+            <div class="feature-head">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.54 5.23 12 1 3.46 5.23 12 9.47l8.54-4.24M12 22l8-4V9l-8 4-8-4v9l8 4Z" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">Packages</h3>
+            </div>
+            <p class="feature-desc">Classic, Premium, and Signature collections designed to fit your vision and budget.
+            </p>
+            <div class="feature-actions">
+                <a href="packages.html" class="btn primary auth-required">View Packages</a>
+            </div>
+        </article>
+
+        <!-- Shop -->
+        <article class="feature-card">
+            <div class="feature-head">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 4h3l2 9h8l2-6H9" />
+                        <circle cx="9" cy="20" r="2" />
+                        <circle cx="17" cy="20" r="2" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">Shop</h3>
+            </div>
+            <p class="feature-desc">Invitations, favors, décor rentals, and more — handpicked to elevate your
+                celebration.</p>
+            <div class="feature-actions">
+                <a href="choose.html" class="btn primary auth-required">Go to Shop</a>
+            </div>
+        </article>
+    </section>
+
+    <h2 class="section-title">SHOWCASING OUR WEDDING CREATIONS</h2>
+    <p style="text-align:center;margin-bottom:20px;">A Glimpse Onto Our Wedding Planning Masterpiece</p>
+
+    <section class="gallery">
+        <img src="../image/1.jpg" alt="Gallery 1">
+        <img src="../image/2.jpg" alt="Gallery 2">
+        <img src="../image/3.jpg" alt="Gallery 3">
+        <img src="../image/32.jpg" alt="Gallery 4">
+        <img src="../image/5.jpg" alt="Gallery 5">
+        <img src="../image/6.jpg" alt="Gallery 6">
+        <img src="../image/39.jpg" alt="Gallery 7">
+        <img src="../image/8.jpg" alt="Gallery 8">
+        <img src="../image/35.jpg" alt="Gallery 9">
+        <img src="../image/10.jpg" alt="Gallery 10">
+        <img src="../image/31.jpg" alt="Gallery 11">
+        <img src="../image/12.jpg" alt="Gallery 12">
+        <img src="../image/13.jpg" alt="Gallery 13">
+        <img src="../image/37.jpg" alt="Gallery 14">
+        <img src="../image/15.jpg" alt="Gallery 15">
+        <img src="../image/16.jpg" alt="Gallery 16">
+        <img src="../image/17.jpg" alt="Gallery 17">
+        <img src="../image/18.jpg" alt="Gallery 18">
+        <img src="../image/19.jpg" alt="Gallery 19">
+        <img src="../image/20.jpg" alt="Gallery 20">
+        <img src="../image/21.jpg" alt="Gallery 21">
+        <img src="../image/22.jpg" alt="Gallery 22">
+        <img src="../image/23.jpg" alt="Gallery 23">
+        <img src="../image/24.jpg" alt="Gallery 24">
+        <img src="../image/25.jpg" alt="Gallery 25">
+        <img src="../image/40.jpg" alt="Gallery 26">
+        <img src="../image/27.jpg" alt="Gallery 27">
+        <img src="../image/28.jpg" alt="Gallery 28">
+        <img src="../image/29.jpg" alt="Gallery 29">
+        <img src="../image/33.jpg" alt="Gallery 30">
+    </section>
+
+    <section class="book-wrap">
+        <h2 class="book-title">Book Your Dream Wedding Today</h2>
+        <p class="book-sub">Secure your special date with elegance and style. Let us craft your unforgettable
+            celebration.</p>
+        <a href="#" id="bookNowBtn" class="book-btn">Book Now</a>
+    </section>
+
+    <a href="https://maps.app.goo.gl/TxndDtPe7RiakeU77" target="_blank">
+        <img src="../image/map-screenshot.jpg" alt="Wedding Planner Map"
+            style="width:100%;height:auto;border:0;display:block;">
+    </a>
+
+    <!-- ...existing code... -->
+    <footer style="background:#181818c0;color:#fff;padding:38px 0 0 0;margin-top:40px;">
+        <div
+            style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;padding:0 24px 24px 24px;">
+            <div style="min-width:180px;">
+                <div style="font-size:1.3em;font-weight:bold;letter-spacing:1px;">Dream Wedding Planner</div>
+                <div style="margin:8px 0 0 0;font-size:1em;color:#bbb;">Crafting Beautiful Moments</div>
+            </div>
+            <div style="display:flex;gap:48px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Quick Links</div>
+                    <div><a href="index.html" style="color:#fff;text-decoration:none;">Home</a></div>
+                    <div><a href="about.html" style="color:#fff;text-decoration:none;">About Us</a></div>
+                    <div><a href="services.html" style="color:#fff;text-decoration:none;">Services</a></div>
+                    <div><a href="packages.html" style="color:#fff;text-decoration:none;">Packages</a></div>
+                    <div><a href="shop.html" style="color:#fff;text-decoration:none;">Shop</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Support</div>
+                    <div><a href="contact.html" style="color:#fff;text-decoration:none;">Contact Us</a></div>
+                    <div><a href="booking.html" style="color:#fff;text-decoration:none;">Book Now</a></div>
+                    <div><a href="login.html" style="color:#fff;text-decoration:none;">Log In</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Resources</div>
+                    <div><a href="https://maps.app.goo.gl/TxndDtPe7RiakeU77" target="_blank"
+                            style="color:#fff;text-decoration:none;">Location</a></div>
+                    <div><a href="https://github.com/" target="_blank"
+                            style="color:#fff;text-decoration:none;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div style="min-width:180px;text-align:right;">
+                <div style="font-weight:700;margin-bottom:8px;">Follow Us</div>
+                <div style="display:flex;gap:14px;justify-content:flex-end;">
+                    <a href="https://t.me/jina_lavish" target="_blank" title="Telegram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M9.04 16.71l-.39 3.49c.56 0 .8-.24 1.09-.53l2.62-2.5 5.44 3.97c1 .55 1.72.26 1.97-.92l3.58-16.79c.33-1.54-.56-2.14-1.53-1.81L1.36 9.3c-1.5.58-1.48 1.41-.26 1.78l4.38 1.37 10.18-6.41c.48-.31.92-.14.56.2" />
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com/Yjinleo" target="_blank" title="Facebook" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M22.675 0h-21.35C.595 0 0 .595 0 1.326v21.348C0 23.405.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.405 24 24 23.405 24 22.674V1.326C24 .595 23.405 0 22.675 0" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Jina-Lavish" target="_blank" title="GitHub" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.304.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" title="Instagram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.981-.982 2.093-1.247 3.374-1.306C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.131 4.659.396 3.678 1.378c-.982.982-1.247 2.093-1.306 3.374C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.612.059 1.281.324 2.392 1.306 3.374.981.982 2.093 1.247 3.374 1.306C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.059 2.392-.324 3.374-1.306.982-.982 1.247-2.093 1.306-3.374.059-1.28.072-1.689.072-7.612 0-5.923-.013-6.332-.072-7.612-.059-1.281-.324-2.392-1.306-3.374-.981-.982-2.093-1.247-3.374-1.306C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr style="border:none;border-top:1px solid #333;margin:32px 0 18px 0;">
+        <div style="text-align:center;color:#bbb;font-size:15px;padding-bottom:18px;">
+            &copy; 2025 Dream Wedding Planner. All rights reserved.
+        </div>
+    </footer>
+    <script>
+        // Dropdown
+        document.getElementById("menuBtn").addEventListener("click", function () {
+            const menu = document.getElementById("dropdownMenu");
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+        });
+        window.addEventListener("click", function (e) {
+            if (!e.target.closest(".dropdown")) {
+                document.getElementById("dropdownMenu").style.display = "none";
+            }
+        });
+
+        // ✅ Auth gate for protected links
+        function attachAuthGuards() {
+            document.querySelectorAll(".auth-required").forEach(link => {
+                const href = link.getAttribute("href");
+                const isHomeLink = href === "index.html" || href === "#home";
+
+                if (!isHomeLink) {
+                    link.addEventListener("click", function (e) {
+                        if (localStorage.getItem("loggedIn") !== "true") {
+                            e.preventDefault();
+                            localStorage.setItem("redirectAfterLogin", href);
+                            window.location.href = "login.html";
+                        }
+                    });
+                }
+            });
+        }
+        attachAuthGuards();
+
+        // ✅ Book now button
+        document.addEventListener("DOMContentLoaded", function () {
+            const bookBtn = document.getElementById("bookNowBtn");
+            if (bookBtn) {
+                bookBtn.addEventListener("click", function (e) {
+                    if (localStorage.getItem("loggedIn") !== "true") {
+                        e.preventDefault();
+                        localStorage.setItem("redirectAfterLogin", "booking.html");
+                        window.location.href = "login.html";
+                    } else {
+                        window.location.href = "booking.html";
+                    }
+                });
+            }
+
+            // ✅ Force sign out if not logged in (on fresh load)
+            if (localStorage.getItem("loggedIn") !== "true") {
+                localStorage.removeItem("userEmail");
+                localStorage.removeItem("userName");
+                localStorage.removeItem("redirectAfterLogin");
+            }
+        });
+
+        // ✅ Sign out logic
+        document.getElementById("signoutOption").addEventListener("click", function () {
+            localStorage.removeItem("loggedIn");
+            localStorage.removeItem("userEmail");
+            localStorage.removeItem("userName");
+            localStorage.removeItem("redirectAfterLogin");
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+
+</html>

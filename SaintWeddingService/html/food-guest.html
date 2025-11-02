@@ -1,0 +1,998 @@
+
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/jpeg" href="sade.jpg">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SAINT WEDDING SERVICES</title>
+    <style>
+        .section-message {
+            grid-column: 1/-1;
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            border-radius: 8px;
+            padding: 8px 0;
+            margin-bottom: 8px;
+            text-align: center;
+            font-size: 15px;
+            transition: opacity 0.3s;
+        }
+        .select-btn.selected {
+            background: #d9b44a;
+            color: #fff;
+            cursor: default;
+        }
+        .select-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        /* Floating Book Icon */
+        .book-float-btn {
+            position: fixed;
+            top: 90px;
+            right: 38px;
+            z-index: 999;
+            background: #fffbe9cc;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px #d4af3733;
+            padding: 10px;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .book-float-btn:hover {
+            box-shadow: 0 8px 32px #d4af3733;
+            transform: scale(1.08);
+        }
+        body {
+            margin: 0;
+            font-family: Segoe UI, Arial, sans-serif;
+            background: #fff9e9;
+            color: #4e3e18
+        }
+ header {
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+            transition: color .3s ease
+        }
+
+        nav a:hover {
+            color: var(--primary)
+        }
+
+        .dropdown {
+            position: relative;
+            margin-left: 10px
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform .2s ease;
+        }
+        /* Golden button styles */
+        .btn-primary, .btn-ghost, button {
+            background: linear-gradient(90deg, var(--primary) 60%, var(--primary-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            box-shadow: 0 4px 16px var(--primary-dark);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .btn-primary:hover, .btn-ghost:hover, button:hover {
+            background: linear-gradient(90deg, var(--primary-dark) 60%, var(--primary) 100%);
+            color: #fffbe9;
+            transform: translateY(-2px) scale(1.03);
+        }
+        
+
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: #fff
+        }
+
+        .sheet {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: #fff7e7;
+            padding: 20px;
+            border-radius: 15px
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px 0 10px;
+            color: #5a461a
+        }
+
+        .subhead {
+            font-weight: 600;
+            color: #8a6f2a;
+            margin: 15px 0 8px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px
+        }
+
+        .card {
+            background: #fff;
+            border: 2px solid #f3e6bf;
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .card:hover {
+            border-color: #d9b44a;
+            box-shadow: 0 5px 15px rgba(170, 140, 60, .2)
+        }
+
+        .card.selected {
+            border-color: #d9b44a;
+            box-shadow: 0 8px 20px rgba(170, 140, 60, .3)
+        }
+
+        .img-box {
+            width: 130px;
+            height: 100px;
+            margin: 0 auto 8px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fffaf0;
+            border: 2px solid #ecd9a6
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .seating-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* 4 per row */
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .seat-card {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            text-align: center;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .seat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .seat-icon {
+            font-size: 80px;
+            /* make emoji big like img-box */
+            margin-bottom: 10px;
+        }
+
+        .seat-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #5a461a
+        }
+
+        .price {
+            font-size: 13px;
+            font-weight: 700;
+            color: #a27b19
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #caa329, #e4c868);
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            font-size: 15px
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #9b7a2e;
+            font-size: 13px
+        }
+
+        @media(max-width:800px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+        .sticky-caption {
+        position: fixed;
+        top: 160px;
+        right: 10px;
+        background: #fffbe9cc;
+        color: #c0392b;
+        font-size: 1.08em;
+        font-weight: bold;
+        padding: 6px 30px;
+        border-radius: 18px;
+        box-shadow: 0 2px 8px #d4af3733;
+        z-index: 998;
+        text-align: center;
+        pointer-events: none;
+    }
+    </style>
+</head>
+
+<body>
+<form class="sticky-guest-form" style="position:fixed;top:200px;right:38px;z-index:997;background:#fffbe9cc;padding:16px 18px 12px 18px;border-radius:18px;box-shadow:0 2px 8px #d4af3733;text-align:center;display:flex;flex-direction:column;gap:10px;min-width:180px;">
+    <label for="guestAmountSticky" style="font-weight:600;color:#bfa133;margin-bottom:4px;">Guest Amount</label>
+
+    <input type="number" id="guestAmountSticky" value="1" min="1" max="1000" style="width:100%;padding:8px 10px;font-size:1.1em;border-radius:8px;border:1.5px solid #e5c97b;">
+</form>
+<div id="selectedFoodBox" style="position:fixed;top:320px;right:38px;z-index:996;background:#fffbe9e6;padding:12px 16px;border-radius:14px;box-shadow:0 2px 8px #d4af3733;min-width:180px;max-width:260px;text-align:left;font-size:1em;">
+    <div style="font-weight:600;color:#bfa133;margin-bottom:8px;">Selected Food</div>
+    <ul id="selectedFoodList" style="list-style:none;padding:0;margin:0;"></ul>
+    <div id="selectedFoodTotal" style="margin-top:10px;font-weight:600;color:#684e24;font-size:1.05em;"></div>
+</div>
+<button id="goToBookingSticky" style="position:fixed;top:650px;right:38px;z-index:995;background:#bfa133;color:#fff;font-weight:600;border:none;border-radius:10px;padding:10px 18px;font-size:1em;box-shadow:0 2px 8px #d4af3733;cursor:pointer;min-width:180px;max-width:260px;">Go to Booking</button>
+        <!-- Booking Summary Modal -->
+        <div id="bookingModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#0008;z-index:2000;align-items:center;justify-content:center;">
+            <div style="background:#fff7e7;padding:32px 24px 24px 24px;border-radius:18px;max-width:400px;width:90vw;box-shadow:0 8px 32px #d4af3733;position:relative;">
+                <button id="closeBookingModal" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:22px;cursor:pointer;color:#b89b3c;">&times;</button>
+                <h3 style="margin-top:0;color:#b89b3c;text-align:center;">Booking Summary</h3>
+                <div id="bookingSummary"></div>
+            </div>
+        </div>
+
+    <header>
+        <a href="index.html" style="text-decoration: none; color: #d4af37; font-family: 'Georgia', 'serif'; font-size: 24px; font-weight: bold;"  >SAINT WEDDING SERVICES</a>
+         <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="auth-required">About</a>
+            <a href="services.html" class="auth-required">Services</a>
+            <a href="packages.html" class="auth-required">Packages</a>
+            <a href="choose.html" class="auth-required">Shop</a>
+            <a href="contact.html" class="auth-required">Contact</a>
+            <div class="dropdown">
+                <button id="menuBtn" title="Account Options" class="menu-btn">
+                    <span id="accountIcon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                            <path d="M20 10.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0-4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 8H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5" />
+                        </svg>
+                    </span>
+                </button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <a href="login.html" id="loginOption">Log In</a>
+                    <a href="index.html" id="signoutOption">Sign Out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="sheet">
+        <h2 class="section-title">Wedding Food Options(One Meal is allowed to select.)</h2>
+
+        <!-- Main Dish -->
+        <div class="subhead">Main Dish</div>
+        <div class="grid" data-section="Main Dish">
+            <div class="card" data-name="Mohinga" data-price="5000">
+                <div class="img-box"><img src="../image/food/md1.jpg" alt="Mohinga"></div>
+                <div class="name">Mohinga</div>
+                <div class="price">5,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Dan-Pauk" data-price="18000">
+                <div class="img-box"><img src="../image/food/md2.jpg" alt="Dan-Pauk"></div>
+                <div class="name">Dan-Pauk</div>
+                <div class="price">18,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Grilled Salmon" data-price="22000">
+                <div class="img-box"><img src="../image/food/md3.jpg" alt="Grilled Salmon"></div>
+                <div class="name">Grilled Salmon</div>
+                <div class="price">22,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Lamb Chops" data-price="24000">
+                <div class="img-box"><img src="../image/food/md4.jpg" alt="Lamb Chops"></div>
+                <div class="name">Lamb Chops</div>
+                <div class="price">24,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Vegetarian Lasagna" data-price="16000">
+                <div class="img-box"><img src="../image/food/md5.jpg" alt="Vegetarian Lasagna"></div>
+                <div class="name">Vegetarian Lasagna</div>
+                <div class="price">16,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Duck Confit" data-price="23000">
+                <div class="img-box"><img src="../image/food/md6.jpg" alt="Duck Confit"></div>
+                <div class="name">Duck Confit</div>
+                <div class="price">23,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Seafood Paella" data-price="21000">
+                <div class="img-box"><img src="../image/food/md7.jpg" alt="Seafood Paella"></div>
+                <div class="name">Seafood Paella</div>
+                <div class="price">21,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Prime Rib" data-price="26000">
+                <div class="img-box"><img src="../image/food/md8.jpg" alt="Prime Rib"></div>
+                <div class="name">Prime Rib</div>
+                <div class="price">26,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+        </div>
+
+        <!-- Starter -->
+        <div class="subhead">Starter</div>
+        <div class="grid" data-section="Starter">
+            <div class="card" data-name="Caesar Salad" data-price="8000">
+                <div class="img-box"><img src="../image/food/s1.jpg" alt="Caesar Salad"></div>
+                <div class="name">Caesar Salad</div>
+                <div class="price">8,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Shrimp Cocktail" data-price="9000">
+                <div class="img-box"><img src="../image/food/s2.jpg" alt="Shrimp Cocktail"></div>
+                <div class="name">Shrimp Cocktail</div>
+                <div class="price">9,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Bruschetta" data-price="7000">
+                <div class="img-box"><img src="../image/food/s3.jpg" alt="Bruschetta"></div>
+                <div class="name">Bruschetta</div>
+                <div class="price">7,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Pumpkin Soup" data-price="7500">
+                <div class="img-box"><img src="../image/food/s4.jpg" alt="Pumpkin Soup"></div>
+                <div class="name">Pumpkin Soup</div>
+                <div class="price">7,500 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Goat Cheese Tart" data-price="8500">
+                <div class="img-box"><img src="../image/food/s5.jpg" alt="Goat Cheese Tart"></div>
+                <div class="name">Goat Cheese Tart</div>
+                <div class="price">8,500 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Smoked Salmon Blinis" data-price="9500">
+                <div class="img-box"><img src="../image/food/s6.jpg" alt="Smoked Salmon Blinis"></div>
+                <div class="name">Smoked Salmon Blinis</div>
+                <div class="price">9,500 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Prosciutto Melon" data-price="9000">
+                <div class="img-box"><img src="../image/food/s7.jpg" alt="Prosciutto Melon"></div>
+                <div class="name">Prosciutto Melon</div>
+                <div class="price">9,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Caprese Salad" data-price="8000">
+                <div class="img-box"><img src="../image/food/s8.jpg" alt="Caprese Salad"></div>
+                <div class="name">Caprese Salad</div>
+                <div class="price">8,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+        </div>
+
+        <!-- Dessert -->
+        <div class="subhead">Dessert</div>
+        <div class="grid" data-section="Dessert">
+            <div class="card" data-name="Cheesecake" data-price="8500">
+                <div class="img-box"><img src="../image/food/d1.jpg" alt="Cheesecake"></div>
+                <div class="name">Cheesecake</div>
+                <div class="price">8,500 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Titamisu" data-price="9000">
+                <div class="img-box"><img src="../image/food/d2.jpg" alt="Titamisu"></div>
+                <div class="name">Titamisu</div>
+                <div class="price">9,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Chocolate Mousse" data-price="8000">
+                <div class="img-box"><img src="../image/food/d3.jpg" alt="Chocolate Mousse"></div>
+                <div class="name">Chocolate Mousse</div>
+                <div class="price">8,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Paviova" data-price="8500">
+                <div class="img-box"><img src="../image/food/d4.jpg" alt="Paviova"></div>
+                <div class="name">Paviova</div>
+                <div class="price">8,500 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="creme-brulee" data-price="9500">
+                <div class="img-box"><img src="../image/food/d5.jpg" alt="creme-brulee"></div>
+                <div class="name">creme-brulee</div>
+                <div class="price">9,500 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Apple Pie" data-price="7500">
+                <div class="img-box"><img src="../image/food/d6.jpg" alt="Apple Pie"></div>
+                <div class="name">Apple Pie</div>
+                <div class="price">8,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Lemon Tart" data-price="8500">
+                <div class="img-box"><img src="../image/food/d7.jpg" alt="Lemon Tart"></div>
+                <div class="name">Lemon Tart</div>
+                <div class="price">8,500 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Strawberry Shortcake" data-price="9000">
+                <div class="img-box"><img src="../image/food/d8.jpg" alt="Strawberry Shortcake"></div>
+                <div class="name">Strawberry Shortcake</div>
+                <div class="price">9,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+        </div>
+
+        <!-- Drinks -->
+        <div class="subhead">Drinks</div>
+        <div class="grid" data-section="Drinks">
+            <div class="card" data-name="Wine & Champagne" data-price="12000">
+                <div class="img-box"><img src="../image/food/dr1.jpg" alt="Wine & Champagne"></div>
+                <div class="name">Wine & Champagne</div>
+                <div class="price">12,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Cocktail Bar" data-price="15000">
+                <div class="img-box"><img src="../image/food/dr2.jpg" alt="Cocktail Bar"></div>
+                <div class="name">Cocktail Bar</div>
+                <div class="price">15,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Craft Beer" data-price="10000">
+                <div class="img-box"><img src="../image/food/dr3.jpg" alt="Craft Beer"></div>
+                <div class="name">Craft Beer</div>
+                <div class="price">10,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Mocktails" data-price="8000">
+                <div class="img-box"><img src="../image/food/dr4.jpg" alt="Mocktails"></div>
+                <div class="name">Mocktails</div>
+                <div class="price">8,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Soft Drinks" data-price="5000">
+                <div class="img-box"><img src="../image/food/dr5.jpg" alt="Soft Drinks"></div>
+                <div class="name">Soft Drinks</div>
+                <div class="price">5,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Coffee & Tea" data-price="6000">
+                <div class="img-box"><img src="../image/food/dr6.jpg" alt="Coffee & Tea"></div>
+                <div class="name">Coffee & Tea</div>
+                <div class="price">6,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Juice Bar" data-price="7000">
+                <div class="img-box"><img src="../image/food/dr7.jpg" alt="Juice Bar"></div>
+                <div class="name">Juice Bar</div>
+                <div class="price">7,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Open Bar" data-price="20000">
+                <div class="img-box"><img src="../image/food/dr8.jpg" alt="Open Bar"></div>
+                <div class="name">Open Bar</div>
+                <div class="price">20,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+
+        </div>
+
+     
+        <div class="subhead">Live Cooking Station</div>
+        <div class="grid" data-section="Live Cooking">
+            <div class="card" data-name="Pasta Station" data-price="12000">
+                <div class="img-box"><img src="../image/food/lc.jpg" alt="Pasta Station"></div>
+                <div class="name">Pasta Station</div>
+                <div class="price">12,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Carving Station" data-price="14000">
+                <div class="img-box"><img src="../image/food/lc2.jpg" alt="Carving Station"></div>
+                <div class="name">Carving Station</div>
+                <div class="price">14,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Seafood Grill" data-price="16000">
+                <div class="img-box"><img src="../image/food/lc3.jpg" alt="Seafood Grill"></div>
+                <div class="name">Seafood Grill</div>
+                <div class="price">16,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Crepe Station" data-price="10000">
+                <div class="img-box"><img src="../image/food/lc4.jpg" alt="Crepe Station"></div>
+                <div class="name">Crepe Station</div>
+                <div class="price">10,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Sushi Bar" data-price="15000">
+                <div class="img-box"><img src="../image/food/lc5.jpg" alt="Sushi Bar"></div>
+                <div class="name">Sushi Bar</div>
+                <div class="price">15,000 MMK</div>
+                 <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="BBQ Grill" data-price="13000">
+                <div class="img-box"><img src="../image/food/lc6.jpg" alt="BBQ Grill"></div>
+                <div class="name">BBQ Grill</div>
+                <div class="price">13,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+            <div class="card" data-name="Cheese & Charcuterie" data-price="11000">
+                <div class="img-box"><img src="../image/food/lc7.jpg" alt="Cheese & Charcuterie"></div>
+                <div class="name">Cheese & Charcuterie</div>
+                <div class="price">11,000 MMK</div>
+                <button class="select-btn">Select</button>
+            </div>
+        </div>
+
+        <!-- Guest Input -->
+    <!-- Removed duplicate guest input/button, now handled by sticky form above -->
+    </main>
+
+    <script>
+        // Go to Booking sticky button logic
+        document.getElementById('goToBookingSticky').addEventListener('click', function() {
+            let guestAmt = parseInt(document.getElementById('guestAmountSticky').value) || 1;
+            if (guestAmt > 1000) {
+                guestAmt = 1000;
+                document.getElementById('guestAmountSticky').value = 1000;
+                alert('Maximum guest amount is 1000.');
+                return;
+            }
+            const chosen = [];
+            Object.entries(selections).forEach(([section, card]) => {
+                if (section !== 'seating' && card) {
+                    const name = card.dataset.name;
+                    const price = parseInt(card.dataset.price);
+                    const total = price * guestAmt;
+                    chosen.push({ section, name, price, total });
+                }
+            });
+            if (chosen.length === 0) {
+                alert('Please select at least one food item before proceeding.');
+                return;
+            }
+            if (selections['seating']) {
+                const seatingCard = selections['seating'];
+                const seatingData = {
+                    name: seatingCard.dataset.name,
+                    amount: seatingCard.dataset.price
+                };
+                localStorage.setItem('selectedSeating', JSON.stringify(seatingData));
+            }
+            const weddingSelections = { guestAmt, chosen };
+            localStorage.setItem('weddingSelections', JSON.stringify(weddingSelections));
+            window.location.href = "booking.html";
+        });
+        // Update selected food box under guest amount
+        function updateSelectedFoodBox() {
+            const list = document.getElementById('selectedFoodList');
+            list.innerHTML = '';
+            let total = 0;
+            const guestAmt = parseInt(document.getElementById('guestAmountSticky').value) || 1;
+            Object.entries(selections).forEach(([section, card]) => {
+                if (section !== 'seating' && card) {
+                    const price = parseInt(card.dataset.price);
+                    total += price * guestAmt;
+                    const li = document.createElement('li');
+                    li.style.marginBottom = '6px';
+                    li.style.display = 'flex';
+                    li.style.alignItems = 'center';
+                    li.innerHTML = `<span style='font-weight:500;color:#684e24;'>${section}:</span> <span style='color:#bfa133;margin-right:8px;'>${card.dataset.name}</span>`;
+                    const removeBtn = document.createElement('button');
+                    removeBtn.textContent = 'Remove';
+                    removeBtn.style.background = '#c0392b';
+                    removeBtn.style.color = '#fff';
+                    removeBtn.style.border = 'none';
+                    removeBtn.style.borderRadius = '6px';
+                    removeBtn.style.padding = '2px 10px';
+                    removeBtn.style.fontSize = '0.95em';
+                    removeBtn.style.cursor = 'pointer';
+                    removeBtn.onclick = function() {
+                        delete selections[section];
+                        if (card) {
+                            card.classList.remove('selected');
+                            const btn = card.querySelector('.select-btn');
+                            if (btn) {
+                                btn.textContent = 'Select';
+                                btn.classList.remove('selected');
+                                btn.disabled = false;
+                            }
+                        }
+                        updateSelectedFoodBox();
+                        updateSaveBtnState && updateSaveBtnState();
+                    };
+                    li.appendChild(removeBtn);
+                    list.appendChild(li);
+                }
+            });
+            const totalDiv = document.getElementById('selectedFoodTotal');
+            if (total > 0) {
+                totalDiv.innerHTML = `<span>Total for ${guestAmt} guest${guestAmt>1?'s':''}: </span><span style='color:#bfa133;font-weight:700;'>${total.toLocaleString()} MMK</span>`;
+            } else {
+                totalDiv.innerHTML = '';
+            }
+        }
+        document.addEventListener('DOMContentLoaded', updateSelectedFoodBox);
+        // Patch selection logic to call updateSelectedFoodBox
+        document.querySelectorAll('.select-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                setTimeout(updateSelectedFoodBox, 50);
+            });
+        });
+        // Remove any previous meal selections on page load so booking page only shows meals after Save is clicked
+        window.addEventListener('DOMContentLoaded', function() {
+            localStorage.removeItem('weddingSelections');
+        });
+        // Allow selection if logged in
+        function isBooked() {
+            return !!localStorage.getItem('loggedIn');
+        }
+
+        function setSelectionEnabled(enabled) {
+            document.querySelectorAll('.select-btn').forEach(btn => {
+                btn.disabled = !enabled;
+                btn.title = enabled ? '' : 'Please book first to select meals.';
+            });
+            document.querySelectorAll('.card').forEach(card => {
+                if (!enabled) card.classList.add('disabled');
+                else card.classList.remove('disabled');
+            });
+            // Show a message if not enabled
+            let msg = document.getElementById('book-msg');
+            if (!msg) {
+                msg = document.createElement('div');
+                msg.id = 'book-msg';
+                msg.style = 'background:#fff3cd;color:#856404;border:1px solid #ffeeba;border-radius:8px;padding:10px 0;margin:10px 0;text-align:center;font-size:16px;';
+                document.body.insertBefore(msg, document.body.firstChild.nextSibling);
+            }
+            msg.style.display = enabled ? 'none' : '';
+            msg.textContent = enabled ? '' : 'Please book first to select your meals.';
+        }
+
+        // On load, check booking status
+        window.addEventListener('DOMContentLoaded', function() {
+            setSelectionEnabled(isBooked());
+        });
+        const selections = {};
+
+        document.querySelectorAll('.grid').forEach(grid => {
+            // Insert a message area for each section
+            let msg = document.createElement('div');
+            msg.className = 'section-message';
+            msg.style.display = 'none';
+            grid.parentNode.insertBefore(msg, grid);
+
+            let lastReplaced = false;
+
+            function updateButtonsAndMessage(replaced = false, newName = '') {
+                const section = grid.dataset.section;
+                const selectedCard = selections[section];
+                grid.querySelectorAll('.card').forEach(card => {
+                    const btn = card.querySelector('.select-btn');
+                    if (card === selectedCard) {
+                        btn.textContent = 'Selected';
+                        btn.classList.add('selected');
+                        btn.disabled = false;
+                    } else {
+                        btn.textContent = 'Select';
+                        btn.classList.remove('selected');
+                        btn.disabled = false;
+                    }
+                });
+                if (selectedCard) {
+                    if (replaced && newName) {
+                        msg.textContent = `Replaced with: ${newName}`;
+                        msg.style.display = '';
+                        msg.style.opacity = '1';
+                        setTimeout(() => {
+                            msg.textContent = `Selected: ${selectedCard.dataset.name}`;
+                        }, 1200);
+                    } else {
+                        msg.textContent = `Selected: ${selectedCard.dataset.name}`;
+                        msg.style.display = '';
+                        msg.style.opacity = '1';
+                    }
+                } else {
+                    msg.textContent = '';
+                    msg.style.display = 'none';
+                }
+            }
+
+            grid.querySelectorAll('.select-btn').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    const card = btn.closest('.card');
+                    const section = grid.dataset.section;
+                    if (selections[section] && selections[section] !== card) {
+                        // Replace selection visually, show message
+                        grid.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+                        card.classList.add('selected');
+                        selections[section] = card;
+                        updateButtonsAndMessage(true, card.dataset.name);
+                        return;
+                    }
+                    // toggle
+                    if (card.classList.contains('selected')) {
+                        card.classList.remove('selected');
+                        delete selections[section];
+                    } else {
+                        grid.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+                        card.classList.add('selected');
+                        selections[section] = card;
+                    }
+                    updateButtonsAndMessage();
+                });
+            });
+            // Initial state
+            updateButtonsAndMessage();
+        });
+
+        document.querySelectorAll('.seating-container .seat-card').forEach(card => {
+            card.addEventListener('click', function() {
+                if (selections['seating'] && selections['seating'] !== this) {
+                    alert('You can only select one seating option.');
+                    return;
+                }
+                if (this.classList.contains('selected')) {
+                    this.classList.remove('selected');
+                    delete selections['seating'];
+                } else {
+                    document.querySelectorAll('.seating-container .seat-card').forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selections['seating'] = this;
+                }
+            });
+        });
+
+        // Booking Modal logic
+        const bookingModal = document.getElementById('bookingModal');
+        const bookingSummary = document.getElementById('bookingSummary');
+        document.getElementById('openBookingModal').onclick = function() {
+            // Gather selections and redirect to booking page
+            const guestAmt = parseInt(document.getElementById('guestAmountSticky').value) || 1;
+            const chosen = [];
+            Object.entries(selections).forEach(([section, card]) => {
+                const name = card.dataset.name;
+                const price = parseInt(card.dataset.price);
+                const total = price * guestAmt;
+                chosen.push({ section, name, price, total });
+            });
+            if (chosen.length === 0) {
+                alert('Please select at least one food item before proceeding.');
+                return;
+            }
+            const weddingSelections = { guestAmt, chosen };
+            localStorage.setItem('weddingSelections', JSON.stringify(weddingSelections));
+            window.location.href = "booking.html";
+        };
+        document.getElementById('closeBookingModal').onclick = function() {
+            bookingModal.style.display = 'none';
+        };
+
+        // Save & Go to Booking button logic
+        document.getElementById('saveBtn').addEventListener('click', () => {
+            let guestAmt = parseInt(document.getElementById('guestAmountSticky').value) || 1;
+            if (guestAmt > 1000) {
+                guestAmt = 1000;
+                document.getElementById('guestAmountSticky').value = 1000;
+                alert('Maximum guest amount is 1000.');
+                return;
+            }
+            const chosen = [];
+            Object.entries(selections).forEach(([section, card]) => {
+                const name = card.dataset.name;
+                const price = parseInt(card.dataset.price);
+                const total = price * guestAmt;
+                chosen.push({ section, name, price, total });
+            });
+            if (chosen.length === 0) {
+                alert('Please select at least one food item before proceeding.');
+                return;
+            }
+            if (selections['seating']) {
+                const seatingCard = selections['seating'];
+                const seatingData = {
+                    name: seatingCard.dataset.name,
+                    amount: seatingCard.dataset.price
+                };
+                localStorage.setItem('selectedSeating', JSON.stringify(seatingData));
+            }
+            const weddingSelections = { guestAmt, chosen };
+            localStorage.setItem('weddingSelections', JSON.stringify(weddingSelections));
+            window.location.href = "booking.html";
+        // Disable 'See Your Booking' button if no food is selected
+        function updateSaveBtnState() {
+            const saveBtn = document.getElementById('saveBtn');
+            const hasFood = Object.keys(selections).some(section => section !== 'seating' && selections[section]);
+            saveBtn.disabled = !hasFood;
+            saveBtn.style.opacity = hasFood ? '1' : '0.6';
+            saveBtn.style.cursor = hasFood ? 'pointer' : 'not-allowed';
+        }
+        // Update button state on selection change
+        document.addEventListener('DOMContentLoaded', updateSaveBtnState);
+        // Patch selection logic to call updateSaveBtnState
+        const originalSelectHandler = document.querySelectorAll('.select-btn');
+        originalSelectHandler.forEach(btn => {
+            const oldHandler = btn.onclick;
+            btn.addEventListener('click', function(e) {
+                setTimeout(updateSaveBtnState, 50);
+                if (typeof oldHandler === 'function') oldHandler.call(this, e);
+            });
+        });
+        });
+    </script>
+</body>
+  <footer style="background:#181818c0;color:#fff;padding:38px 0 0 0;margin-top:40px;">
+        <div
+            style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;padding:0 24px 24px 24px;">
+            <div style="min-width:180px;">
+                <div style="font-size:1.3em;font-weight:bold;letter-spacing:1px;">Saint Wedding Services</div>
+                <div style="margin:8px 0 0 0;font-size:1em;color:#bbb;">Crafting Beautiful Moments</div>
+            </div>
+            <div style="display:flex;gap:48px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Quick Links</div>
+                    <div><a href="index.html" style="color:#fff;text-decoration:none;">Home</a></div>
+                    <div><a href="about.html" style="color:#fff;text-decoration:none;">About Us</a></div>
+                    <div><a href="services.html" style="color:#fff;text-decoration:none;">Services</a></div>
+                    <div><a href="packages.html" style="color:#fff;text-decoration:none;">Packages</a></div>
+                    <div><a href="choose.html" style="color:#fff;text-decoration:none;">Shop</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Support</div>
+                    <div><a href="contact.html" style="color:#fff;text-decoration:none;">Contact Us</a></div>
+                    <div><a href="booking.html" style="color:#fff;text-decoration:none;">Book Now</a></div>
+                    <div><a href="login.html" style="color:#fff;text-decoration:none;">Log In</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Resources</div>
+                    <div><a href="https://github.com/" target="_blank"
+                            style="color:#fff;text-decoration:none;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div style="min-width:180px;text-align:right;">
+                <div style="font-weight:700;margin-bottom:8px;">Follow Us</div>
+                <div style="display:flex;gap:14px;justify-content:flex-end;">
+                    <a href="https://t.me/jina_lavish" target="_blank" title="Telegram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M9.04 16.71l-.39 3.49c.56 0 .8-.24 1.09-.53l2.62-2.5 5.44 3.97c1 .55 1.72.26 1.97-.92l3.58-16.79c.33-1.54-.56-2.14-1.53-1.81L1.36 9.3c-1.5.58-1.48 1.41-.26 1.78l4.38 1.37 10.18-6.41c.48-.31.92-.14.56.2" />
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com/Yjinleo" target="_blank" title="Facebook" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M22.675 0h-21.35C.595 0 0 .595 0 1.326v21.348C0 23.405.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.405 24 24 23.405 24 22.674V1.326C24 .595 23.405 0 22.675 0" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Jina-Lavish" target="_blank" title="GitHub" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.304.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" title="Instagram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.981-.982 2.093-1.247 3.374-1.306C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.131 4.659.396 3.678 1.378c-.982.982-1.247 2.093-1.306 3.374C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.612.059 1.281.324 2.392 1.306 3.374.981.982 2.093 1.247 3.374 1.306C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.059 2.392-.324 3.374-1.306.982-.982 1.247-2.093 1.306-3.374.059-1.28.072-1.689.072-7.612 0-5.923-.013-6.332-.072-7.612-.059-1.281-.324-2.392-1.306-3.374-.981-.982-2.093-1.247-3.374-1.306C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr style="border:none;border-top:1px solid #333;margin:32px 0 18px 0;">
+        <div style="text-align:center;color:#bbb;font-size:15px;padding-bottom:18px;">
+            &copy; 2025 Saint Wedding Services. All rights reserved.
+        </div>
+    </footer>
+</html>

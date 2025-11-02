@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<!-- saved from url=(0031)http://127.0.0.1:5500/shop.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Modern Fashion Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head><body><header>
+        <h1>Dream Wedding Planner</h1>
+        <nav>
+            <a href="http://127.0.0.1:5500/index.html">Home</a>
+            <a href="http://127.0.0.1:5500/services.html" class="auth-required">Services</a>
+            <a href="http://127.0.0.1:5500/packages.html" class="auth-required">Packages</a>
+            <a href="http://127.0.0.1:5500/shop.html" class="auth-required">Shop</a>
+            <a href="http://127.0.0.1:5500/contact.html">Contact</a>
+            <div class="dropdown">
+                <button id="menuBtn" title="Account Options" class="menu-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                        <path d="M20 10.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0-4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 8H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5"></path>
+                    </svg>
+                </button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <a href="http://127.0.0.1:5500/login.html" id="loginOption">Log In</a>
+                    <a href="http://127.0.0.1:5500/shop.html#" id="signoutOption">Sign Out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <style>
+      header {
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            transition: color .3s ease
+        }
+
+        nav a:hover {
+            color: var(--primary)
+        }
+
+        .dropdown {
+            position: relative;
+            margin-left: 10px
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform .2s ease
+        }
+
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: #fff
+        }
+        :root {
+            --primary: #d72660;
+            --primary-dark: #a81d4c;
+            --card: #fff;
+            --bg: #f8f8f8;
+            --shadow: 0 4px 24px rgba(20, 20, 20, 0.10);
+            --radius: 16px;
+            --accent: #f3e6ef;
+            --text: #222;
+            --muted: #888;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--text);
+        }
+
+        .navbar {
+            background: var(--card);
+            box-shadow: var(--shadow);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 1.7rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            margin: 0 1rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            height: 320px;
+            background: url('https://via.placeholder.com/1200x400?text=Fashion+Banner') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-text {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 2rem 3rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-text h1 {
+            margin: 0;
+            color: var(--primary-dark);
+            font-size: 2.2rem;
+            font-family: Georgia, serif;
+        }
+
+        .hero-text p {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        /* Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 28px;
+            justify-content: center;
+            padding: 2.2rem 2rem 1.2rem 2rem;
+        }
+
+        .category {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            text-align: center;
+            padding: 1.2rem 1rem 1rem 1rem;
+            transition: transform .18s, box-shadow .18s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .category:hover {
+            transform: translateY(-6px) scale(1.04);
+            box-shadow: 0 8px 32px rgba(215, 38, 96, 0.13);
+            border-color: var(--primary);
+        }
+
+        /* Make categories images bigger */
+        .category img {
+            max-width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.7rem;
+            box-shadow: 0 2px 8px rgba(215, 38, 96, 0.07);
+        }
+
+        .category h3 {
+            margin: 0;
+            font-size: 1.08rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Section Titles */
+        h1 {
+            text-align: left;
+            margin: 40px 0 18px 32px;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            font-family: Georgia, serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* Product Grids */
+        .items-grid,
+        .jewelry-container,
+        .Flowers-container,
+        .Accessories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            padding: 0 2.5rem 2.5rem 2.5rem;
+        }
+
+        .item {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            padding: 1.1rem 1rem 1.2rem 1rem;
+            transition: transform .18s, box-shadow .18s;
+            position: relative;
+        }
+
+        .item:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 8px 32px rgba(215, 38, 96, 0.13);
+        }
+
+        .item img,
+        .img-box img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.7rem;
+        }
+
+        .item h3 {
+            margin: 0 0 7px 0;
+            font-size: 1.08rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .item .Price,
+        .item .price {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .item button {
+            margin-top: 8px;
+            padding: 8px 18px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-size: 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(215, 38, 96, 0.07);
+            transition: background .2s, transform .2s;
+        }
+
+        .item button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Shoes Horizontal Scroll */
+        .container {
+            overflow-x: auto;
+            padding: 0 2.5rem 2.5rem 2.5rem;
+        }
+
+        .items-wrapper {
+            display: flex;
+            gap: 28px;
+        }
+
+        .container .item {
+            min-width: 220px;
+            max-width: 220px;
+        }
+
+        /* Makeup & Hair - 4 columns */
+        .makeup-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            padding: 0 2.5rem 2.5rem 2.5rem;
+        }
+
+        .item-box {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.1rem 1rem 1.2rem 1rem;
+            text-align: center;
+            transition: transform .18s, box-shadow .18s;
+        }
+
+        .item-box img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 0.7rem;
+        }
+
+        .item-box .info {
+            padding: 0;
+        }
+
+        .item-box .price {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .item-box button {
+            margin-top: 8px;
+            padding: 8px 18px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-size: 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(215, 38, 96, 0.07);
+            transition: background .2s, transform .2s;
+        }
+
+        .item-box button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Summary Paper */
+        .summary-paper {
+            max-width: 480px;
+            margin: 40px auto 32px auto;
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(215, 38, 96, 0.13);
+            padding: 32px 28px 28px 28px;
+            font-size: 1.08rem;
+        }
+
+        .summary-paper h2 {
+            margin-top: 0;
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            font-family: Georgia, serif;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .summary-list {
+            margin-bottom: 18px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.05rem;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.13rem;
+            text-align: right;
+            margin-top: 12px;
+        }
+
+        /* Make all images bigger */
+        .category img,
+        .item img,
+        .img-box img,
+        .item-box img {
+            max-width: 180px;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .items-grid .item img,
+        .jewelry-container .item img,
+        .Flowers-container .item img,
+        .Accessories-container .item img {
+            max-width: 220px;
+            height: 220px;
+        }
+
+        .makeup-container .item-box img {
+            max-width: 260px;
+            height: 260px;
+        }
+
+        /* Girl Clothing & Man Clothing: 6 columns */
+        .items-grid {
+            grid-template-columns: repeat(6, 1fr);
+        }
+
+        /* Jewelry: 6 columns (already correct) */
+        .jewelry-container {
+            grid-template-columns: repeat(6, 1fr);
+        }
+
+        /* Shoes: scroll, bigger */
+        .items-wrapper .item {
+            min-width: 260px;
+            max-width: 260px;
+        }
+
+        .items-wrapper .img-box img {
+            max-width: 220px;
+            height: 220px;
+        }
+
+        /* Flowers: 5 columns */
+        .Flowers-container {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        /* Makeup & Hair: 2 columns */
+        .makeup-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* Accessories: 5 columns */
+        .Accessories-container {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        /* Responsive for mobile */
+        @media (max-width: 900px) {
+
+            .items-grid,
+            .jewelry-container,
+            .Flowers-container,
+            .Accessories-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .makeup-container {
+                grid-template-columns: 1fr;
+            }
+
+            .items-wrapper .item {
+                min-width: 180px;
+                max-width: 180px;
+            }
+
+            .category img,
+            .item img,
+            .img-box img,
+            .item-box img {
+                max-width: 120px;
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 1rem 0.5rem;
+            }
+
+            .hero-text {
+                padding: 1rem;
+            }
+
+            h1 {
+                margin-left: 12px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+
+
+
+    
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Welcome to Our Fashion Store</h1>
+            <p>Discover your style with our curated collections</p>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="category"><img src="./Modern Fashion Store_files/eclothing.jpg" alt="Clothing">
+            <h3>Clothing</h3>
+        </div>
+        <div class="category"><img src="./Modern Fashion Store_files/jwerlywedding.jpg" alt="Jewelry">
+            <h3>Jewelry</h3>
+        </div>
+        <div class="category"><img src="./Modern Fashion Store_files/weddingshoe.jpg" alt="Shoes">
+            <h3>Shoes</h3>
+        </div>
+        <div class="category"><img src="./Modern Fashion Store_files/Flowerwedding.jpg" alt="Flowers">
+            <h3>Flowers</h3>
+        </div>
+        <div class="category"><img src="./Modern Fashion Store_files/makeuplook.jpg" alt="Makeup &amp; Hair">
+            <h3>Makeup &amp; Hair</h3>
+        </div>
+        <div class="category"><img src="./Modern Fashion Store_files/Accessories.jpg" alt="Accessories">
+            <h3>Accessories</h3>
+        </div>
+    </section>
+
+    <!-- Girl Clothing -->
+    <h1>Girl Clothing</h1>
+    <div class="items-grid" id="girl-clothing">
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress3.jpg" alt="Clothing 1">
+            <h3>Clothing Item 1</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress4.jpg" alt="Clothing 2">
+            <h3>Clothing Item 2</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress1.jpg" alt="Clothing 3">
+            <h3>Clothing Item 3</h3>
+            <p class="Price">Price: 400000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress2.jpg" alt="Clothing 4">
+            <h3>Clothing Item 4</h3>
+            <p class="Price">Price: 500000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress5.jpg" alt="Clothing 5">
+            <h3>Clothing Item 5</h3>
+            <p class="Price">Price: 700000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress6.jpg" alt="Clothing 6">
+            <h3>Clothing Item 6</h3>
+            <p class="Price">Price: 800000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress7.jpg" alt="Clothing 7">
+            <h3>Clothing Item 7</h3>
+            <p class="Price">Price: 280000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress8.jpg" alt="Clothing 8">
+            <h3>Clothing Item 8</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress9.jpg" alt="Clothing 9">
+            <h3>Clothing Item 9</h3>
+            <p class="Price">Price: 600000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress10.jpg" alt="Clothing 10">
+            <h3>Clothing Item 10</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress11.jpg" alt="Clothing 11">
+            <h3>Clothing Item 11</h3>
+            <p class="Price">Price: 400000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress12.jpg" alt="Clothing 12">
+            <h3>Clothing Item 12</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress13.jpg" alt="Clothing 13">
+            <h3>Clothing Item 13</h3>
+            <p class="Price">Price: 700000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress14.jpg" alt="Clothing 14">
+            <h3>Clothing Item 14</h3>
+            <p class="Price">Price: 800000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress15.jpg" alt="Clothing 15">
+            <h3>Clothing Item 15</h3>
+            <p class="Price">Price: 100000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress16.jpg" alt="Clothing 16">
+            <h3>Clothing Item 16</h3>
+            <p class="Price">Price: 500000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress17.jpg" alt="Clothing 17">
+            <h3>Clothing Item 17</h3>
+            <p class="Price">Price: 600000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress18.jpg" alt="Clothing 18">
+            <h3>Clothing Item 18</h3>
+            <p class="Price">Price: 700000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress19.jpg" alt="Clothing 19">
+            <h3>Clothing Item 19</h3>
+            <p class="Price">Price: 800000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/edress20.jpg" alt="Clothing 20">
+            <h3>Clothing Item 20</h3>
+            <p class="Price">Price: 900000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Man Clothing -->
+    <h1>Man Clothing</h1>
+    <div class="items-grid" id="man-clothing">
+        <div class="item">
+            <img src="./Modern Fashion Store_files/man9.jpg" alt="Clothing 1">
+            <h3>Clothing Item 1</h3>
+            <p class="Price">Price: 100000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/man1.jpg" alt="Clothing 1">
+            <h3>Clothing Item 2</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/man2.jpg" alt="Clothing 2">
+            <h3>Clothing Item 3</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/man3.jpg" alt="Clothing 4">
+            <h3>Clothing Item 4</h3>
+            <p class="Price">Price: 400000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/man4.jpg" alt="Clothing 5">
+            <h3>Clothing Item 5</h3>
+            <p class="Price">Price: 700000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/man5.jpg" alt="Clothing 6">
+            <h3>Clothing Item 6</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/man6.jpg" alt="Clothing 7">
+            <h3>Clothing Item 7</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/man7.jpg" alt="Clothing 8">
+
+            <h3>Clothing Item 8</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/man8.jpg" alt="Clothing 9">
+            <h3>Clothing Item 9</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/man10.jpg" alt="Clothing 11">
+            <h3>Clothing Item 10</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to Cart</button>
+        </div>
+
+    </div>
+
+    <!-- Jewelry -->
+    <h1>Jewelry</h1>
+    <div class="jewelry-container" id="jewelry">
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw1.jpg" alt="jw1">
+            <h3>jewelry1</h3>
+            <p class="Price">Price: 280000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw2.jpg" alt="jw2">
+            <h3>jewelry2</h3>
+            <p class="Price">Price: 340000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw3.jpg" alt="jw3">
+            <h3>jewelry3</h3>
+            <p class="Price">Price: 750000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw4.jpg" alt="jw4">
+            <h3>jewelry4</h3>
+            <p class="Price">Price: 430000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw5.jpg" alt="jw5">
+            <h3>jewelry5</h3>
+            <p class="Price">Price: 990000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw6.jpg" alt="jw6">
+            <h3>jewelry6</h3>
+            <p class="Price">Price: 860000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw7.jpg" alt="jw7">
+            <h3>jewelry7</h3>
+            <p class="Price">Price: 540000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw8.jpg" alt="jw8">
+            <h3>jewelry8</h3>
+            <p class="Price">Price: 600000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw9.jpg" alt="jw9">
+            <h3>jewelry9</h3>
+            <p class="Price">Price: 630000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw10.jpg" alt="jw10">
+            <h3>jewelry10</h3>
+            <p class="Price">Price: 130000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw11.jpg" alt="jw11">
+            <h3>jewelryy11</h3>
+            <p class="Price">Price: 3200000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw12.jpg" alt="jw12">
+            <h3>jewelry12</h3>
+            <p class="Price">Price: 900000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw13.jpg" alt="jw13">
+            <h3>jewelry13</h3>
+            <p class="Price">Price: 860000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw14.jpg" alt="jw14">
+            <h3>jewelry14</h3>
+            <p class="Price">Price: 350000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw15.jpg" alt="jw15">
+            <h3>jewelry15</h3>
+            <p class="Price">Price: 800000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw16.jpg" alt="jw16">
+            <h3>jewelry16</h3>
+            <p class="Price">Price: 7600000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw17.jpg" alt="jw17">
+            <h3>jewelry17</h3>
+            <p class="Price">Price: 450000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw18.jpg" alt="jw18">
+            <h3>jewelry18</h3>
+            <p class="Price">Price: 740000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw20.jpg" alt="jw19">
+            <h3>jewelry19</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw21.jpg" alt="jw20">
+            <h3>jewelry20</h3>
+            <p class="Price">Price: 400000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw22.jpg" alt="jw21">
+            <h3>jewelry21</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw24.jpg" alt="jw22">
+            <h3>jewelry22</h3>
+            <p class="Price">Price: 600000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw25.jpg" alt="jw23">
+            <h3>jewelry23</h3>
+            <p class="Price">Price: 100000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw26.jpg" alt="jw24">
+            <h3>jewelry24</h3>
+            <p class="Price">Price: 720000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw27.jpg" alt="jw25">
+            <h3>jewelry25</h3>
+            <p class="Price">Price: 400000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw23.jpg" alt="jw26">
+            <h3>jewelry26</h3>
+            <p class="Price">Price: 240000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw28.jpg" alt="jw27">
+            <h3>jewelry27</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw29.jpg" alt="jw28">
+            <h3>jewelry28</h3>
+            <p class="Price">Price: 330000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw31.jpg" alt="jw29">
+            <h3>jewelry29</h3>
+            <p class="Price">Price: 200000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/jw30.jpg" alt="jw30">
+            <h3>jewelry30</h3>
+            <p class="Price">Price: 300000MMK</p>
+            <button>Add to cart</button>
+        </div>
+    </div>
+
+    <!-- Shoes -->
+    <h1>Shoes</h1>
+    <div class="container">
+        <div class="items-wrapper" id="shoes">
+            <div class="item">
+                <h3>Shoe1</h3>
+                
+                <div class="img-box"><img src="./Modern Fashion Store_files/myg1.jpg" alt="shoe1"></div>
+                <p class="Price">Price: 330000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>Shoe2</h3>
+                <div class="img-box"><img src="./Modern Fashion Store_files/myg2.jpg" alt="shoe2"></div>
+                <p class="price">Price: 150000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe3</h3>
+                <div class="img-box"><img src="./Modern Fashion Store_files/myg3.jpg" alt="shoe3"></div>
+                <p class="price">Price: 180000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe4</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/myg4.jpg" alt="shoe4"></div>
+                <p class="price">Price: 20000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe5</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/myg5.jpg" alt="shoe5"></div>
+                <p class="price">Price: 160000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe6</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/myg6.jpg" alt="shoe6"></div>
+                <p class="price">Price: 220000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe7</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/gheel1.jpg" alt="shoe7"></div>
+                <p class="price">Price: 200000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe8</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/gheel2.jpg" alt="shoe8"></div>
+                <p class="price">Price: 230000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe9</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/gheel3.jpg" alt="shoe9"></div>
+                <p class="price">Price: 250000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe10</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/gheel4.jpg" alt="shoe10">
+                </div>
+                <p class="price">Price: 200000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe11</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/gheel5.jpg" alt="shoe11"></div>
+                <p class="price">Price: 210000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe12</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/gheel6.jpg" alt="shoe12"></div>
+                <p class="price">Price: 10000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe13</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/gheel7.jpg" alt="shoe13"></div>
+                <p class="price">Price: 15000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe14</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/gheel8.jpg" alt="shoe14"></div>
+                <p class="price">Price: 20000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe15</h3>
+
+                <div class="img-box"><img src="./Modern Fashion Store_files/gheel9.jpg" alt="shoe15"></div>
+                <p class="price">Price: 10000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <div class="item">
+                <h3>shoe16</h3>
+                
+                <div class="img-box"><img src="./Modern Fashion Store_files/gheel10.jpg" alt="shoe16"></div>
+                <p class="price">Price: 200000MMK</p>
+                <button>Add to cart</button>
+            </div>
+            <!-- Repeat 18 more times (total 20) -->
+        </div>
+    </div>
+
+    <!-- Flowers -->
+    <h1>Flowers</h1>
+    <div class="Flowers-container" id="flowers">
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f1.jpg" alt="flower1">
+            <h3>flower1</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f2.jpg" alt="flower2">
+            <h3>flower2</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f3.jpg" alt="flower3">
+            <h3>flower3</h3>
+            <p class="price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f4.jpg" alt="flower4">
+            <h3>flower4</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f5.jpg" alt="flower5">
+            <h3>flower5</h3>
+            <p class="price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f6.jpg" alt="flower6">
+            <h3>flower6</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f7.jpg" alt="flower7">
+            <h3>flower7</h3>
+            <p class="price">Price: 15000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f18.jpg" alt="flower8">
+            <h3>flower8</h3>
+            <p class="price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f9.jpg" alt="flower9">
+            <h3>flower9</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f10.jpg" alt="flower10">
+            <h3>flower10</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f11.jpg" alt="flower11">
+            <h3>flower11</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f12.jpg" alt="flower12">
+            <h3>flower12</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f13.jpg" alt="flower13">
+            <h3>flower13</h3>
+            <p class="price">Price: 32000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f19.jpg" alt="flower14">
+            <h3>flower14</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f14.jpg" alt="flower15">
+            <h3>flower15</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f15.jpg" alt="flower16">
+            <h3>flower16</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f16.jpg" alt="flower17">
+            <h3>flower17</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f17.jpg" alt="flower18">
+            <h3>flower18</h3>
+            <p class="price">Price: 25000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f18.jpg" alt="flower19">
+            <h3>flower19</h3>
+            <p class="price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/f20.jpg" alt="flower20">
+            <h3>flower20</h3>
+            <p class="price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+    </div>
+
+    <!-- Makeup & Hair -->
+    <h1>Makeup &amp; Hair</h1>
+    <div class="makeup-container" id="makeup">
+        <div class="item-box">
+            <img src="./Modern Fashion Store_files/sora.jpg" alt="makeup1">
+
+            <div class="info">
+                <h3>Sora</h3>
+                <p>Professional bridal makeup package with hairstyling services.</p>
+                <p class="price">Price: 2000000MMK</p>
+
+                <button>Add to Cart</button>
+            </div>
+        </div>
+        <div class="item-box">
+            <img src="./Modern Fashion Store_files/htet.jpg" alt="makeup2">
+            <div class="info">
+              <h3>Htet Htet</h3>
+                <p>Elegant hair styling for weddings with professional techniques.</p>
+                <p class="price">Price: 2000000MMK</p>
+
+                <button>Add to Cart</button>
+            </div>
+        </div>
+        <div class="item-box">
+            <img src="./Modern Fashion Store_files/linlin.jpg" alt="makeup3">
+            <div class="info">
+              <h3>Lin Lin</h3>
+                <p>Professional bridal makeup package with hairstyling services.</p>
+                <p class="price">Price: 2000000MMK</p>
+
+                <button>Add to Cart</button>
+            </div>
+        </div>
+        <div class="item-box">
+            <img src="./Modern Fashion Store_files/yamin.jpg" alt="makeup4">
+            <div class="info">
+              <h3>Yamin</h3>
+                <p>Professional bridal makeup package with hairstyling services.</p>
+                <p class="price">Price: 2000000MMK</p>
+
+                <button>Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Accessories -->
+    <h1>Accessories</h1>
+    <div class="Accessories-container" id="accessories">
+        <div class="item">
+            <img src="./Modern Fashion Store_files/veil9.jpg" alt="Accessories1">
+            <h3>Accessories1</h3>
+            <p class="Price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/veil10.jpg" alt="Accessories2">
+            <h3>Accessories2</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/veil2.jpg" alt="Accessories4">
+            <h3>Accessories3</h3>
+            <p class="Price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/veil3.jpg" alt="Accessories5">
+            <h3>Accessories4</h3>
+            <p class="Price">Price: 70000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/veil4.jpg" alt="Accessories6">
+            <h3>Accessories5</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/veil5.jpg" alt="Accessories7">
+            <h3>Accessories6</h3>
+            <p class="Price">Price: 60000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/veil6.jpg" alt="Accessories8">
+            <h3>Accessories7</h3>
+            <p class="Price">Price: 80000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/veil7.jpg" alt="Accessories9">
+            <h3>Accessories8</h3>
+            <p class="Price">Price: 90000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/veil8.jpg" alt="Accessories10">
+            <h3>Accessories9</h3>
+            <p class="Price">Price: 80000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/hand2.jpg" alt="Accessories12">
+            <h3>Accessories10</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/hand3.jpg" alt="Accessories13">
+            <h3>Accessories11</h3>
+            <p class="Price">Price: 80000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/hand4.jpg" alt="Accessories14">
+            <h3>Accessories12</h3>
+            <p class="Price">Price: 80000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/hand5.jpg" alt="Accessories15">
+            <h3>Accessories13</h3>
+            <p class="Price">Price: 80000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/hand6.jpg" alt="Accessories16">
+            <h3>Accessories14</h3>
+            <p class="Price">Price: 70000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/hand7.jpg" alt="Accessories17">
+            <h3>Accessories15</h3>
+            <p class="Price">Price: 90000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/hand8.jpg" alt="Accessories18">
+            <h3>Accessories16</h3>
+            <p class="Price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/hand9.jpg" alt="Accessories19">
+            <h3>Accessories17</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/hand10.jpg" alt="Accessories20">
+            <h3>Accessories18</h3>
+            <p class="Price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+
+        <div class="item">
+            <img src="./Modern Fashion Store_files/hand1.jpg" alt="Accessories21">
+            <h3>Accessories19</h3>
+            <p class="Price">Price: 60000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower2.jpg" alt="Accessories22">
+            <h3>Accessories20</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower3.jpg" alt="Accessories23">
+            <h3>Accessories21</h3>
+            <p class="Price">Price: 50000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower4.jpg" alt="Accessories24">
+            <h3>Accessories22</h3>
+            <p class="Price">Price: 50000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower5.jpg" alt="Accessories25">
+            <h3>Accessories23</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower6.jpg" alt="Accessories26">
+            <h3>Accessories24</h3>
+            <p class="Price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower7.jpg" alt="Accessories26">
+            <h3>Accessories25</h3>
+            <p class="Price">Price: 20000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower8.jpg" alt="Accessories27">
+            <h3>Accessories26</h3>
+            <p class="Price">Price: 2500MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower9.jpg" alt="Accessories28">
+            <h3>Accessories27</h3>
+            <p class="Price">Price: 50000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower10.jpg" alt="Accessories28">
+            <h3>Accessories28</h3>
+            <p class="Price">Price: 30000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower1.jpg" alt="Accessories29">
+            <h3>Accessories29</h3>
+            <p class="Price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+        <div class="item">
+            <img src="./Modern Fashion Store_files/flower11.jpg" alt="Accessories30">
+            <h3>Accessories30</h3>
+            <p class="Price">Price: 40000MMK</p>
+            <button>Add to cart</button>
+        </div>
+    </div>
+
+    <!-- Summary Paper -->
+    <div class="summary-paper" id="summaryPaper">
+        <h2>Your Selected Items</h2>
+        <div class="summary-list" id="summaryList"><div class="summary-item"><span>Clothing Item 8</span>
+                <span>300,000 MMK <button style="margin-left:10px;background:none;border:none;color:#d72660;cursor:pointer;font-size:1em;" title="Remove" onclick="removeFromCart(&#39;Clothing Item 8&#39;,300000)">×</button></span></div><div class="summary-item"><span>Jwerly2</span>
+                <span>340,000 MMK <button style="margin-left:10px;background:none;border:none;color:#d72660;cursor:pointer;font-size:1em;" title="Remove" onclick="removeFromCart(&#39;Jwerly2&#39;,340000)">×</button></span></div><div class="summary-item"><span>jwerly9</span>
+                <span>630,000 MMK <button style="margin-left:10px;background:none;border:none;color:#d72660;cursor:pointer;font-size:1em;" title="Remove" onclick="removeFromCart(&#39;jwerly9&#39;,630000)">×</button></span></div><div class="summary-item"><span>Jwerly20</span>
+                <span>400,000 MMK <button style="margin-left:10px;background:none;border:none;color:#d72660;cursor:pointer;font-size:1em;" title="Remove" onclick="removeFromCart(&#39;Jwerly20&#39;,400000)">×</button></span></div><div class="summary-item"><span>Makeup &amp; Hair</span>
+                <span>2,000,000 MMK <button style="margin-left:10px;background:none;border:none;color:#d72660;cursor:pointer;font-size:1em;" title="Remove" onclick="removeFromCart(&#39;Makeup &amp; Hair&#39;,2000000)">×</button></span></div><div class="summary-item"><span>Accessories28</span>
+                <span>40,000 MMK <button style="margin-left:10px;background:none;border:none;color:#d72660;cursor:pointer;font-size:1em;" title="Remove" onclick="removeFromCart(&#39;Accessories28&#39;,40000)">×</button></span></div></div>
+        <div class="summary-total" id="summaryTotal">Total: 3,710,000 MMK</div>
+        <button id="goBooking" style="width:100%;margin-top:18px;padding:12px 0;font-size:1.1rem;background:var(--primary);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;">Go
+            to
+            Booking</button>
+    </div>
+
+    <script>
+      // Dropdown
+        document.getElementById("menuBtn").addEventListener("click", function () {
+            const menu = document.getElementById("dropdownMenu");
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+        });
+        window.addEventListener("click", function (e) {
+            if (!e.target.closest(".dropdown")) {
+                document.getElementById("dropdownMenu").style.display = "none";
+            }
+        });
+
+        // Auth gate (for both nav links + feature buttons)
+        function attachAuthGuards() {
+            document.querySelectorAll(".auth-required").forEach(link => {
+                link.addEventListener("click", function (e) {
+                    if (!localStorage.getItem("loggedIn")) {
+                        e.preventDefault();
+                        localStorage.setItem("redirectAfterLogin", this.getAttribute("href"));
+                        window.location.href = "login.html";
+                    }
+                });
+            });
+        }
+        attachAuthGuards();
+        // --- Cart Logic ---
+        function getPriceFromText(text) {
+            let m = text.match(/(\d+)/);
+            return m ? parseInt(m[1], 10) : 0;
+        }
+
+        function getAllCartButtons() {
+            return Array.from(document.querySelectorAll('.item button, .item-box button'));
+        }
+
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem('paperCart');
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCart(items) {
+            localStorage.setItem('paperCart', JSON.stringify(items));
+        }
+
+        // Only allow one item per product
+        function addToCart(name, price) {
+            let cart = loadCart();
+            let found = cart.find(it => it.name === name && it.price === price);
+            if (found) {
+                // Already in cart, do nothing
+                return;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            saveCart(cart);
+            renderSummary();
+        }
+
+        function removeFromCart(name, price) {
+            let cart = loadCart();
+            cart = cart.filter(it => !(it.name === name && it.price === price));
+            saveCart(cart);
+            renderSummary();
+        }
+
+        function renderSummary() {
+            let cart = loadCart();
+            const summaryList = document.getElementById('summaryList');
+            const summaryTotal = document.getElementById('summaryTotal');
+            summaryList.innerHTML = '';
+            let total = 0;
+            if (cart.length === 0) {
+                summaryList.innerHTML = '<div style="color:#888;text-align:center;">No items selected yet.</div>';
+                summaryTotal.textContent = '';
+                return;
+            }
+            cart.forEach(it => {
+                let row = document.createElement('div');
+                row.className = 'summary-item';
+                row.innerHTML = `<span>${it.name}</span>
+                <span>${it.price.toLocaleString()} MMK <button style="margin-left:10px;background:none;border:none;color:#d72660;cursor:pointer;font-size:1em;" title="Remove" onclick="removeFromCart('${it.name}',${it.price})">&times;</button></span>`;
+                summaryList.appendChild(row);
+                total += it.price;
+            });
+            summaryTotal.textContent = `Total: ${total.toLocaleString()} MMK`;
+        }
+
+        // Attach add-to-cart events
+        getAllCartButtons().forEach(btn => {
+            btn.addEventListener('click', function () {
+                // Find name and price from parent
+                let parent = btn.closest('.item, .item-box');
+                let name = parent.querySelector('h3') ? parent.querySelector('h3').textContent : 'Makeup & Hair';
+                let priceText = parent.querySelector('.Price, .price') ? parent.querySelector('.Price, .price').textContent : '';
+                let price = getPriceFromText(priceText);
+                addToCart(name, price);
+            });
+        });
+
+        // Go to Booking button
+        document.getElementById('goBooking').addEventListener('click', function () {
+            window.location.href = 'booking.html';
+        });
+
+        // Initial render
+        renderSummary();
+        window.removeFromCart = removeFromCart;
+
+        // --- Category click scroll ---
+        document.querySelectorAll('.category').forEach((cat, idx) => {
+            cat.addEventListener('click', function () {
+                let sectionId = [
+                    'girl-clothing', // Clothing
+                    'jewelry',       // Jewelry
+                    'shoes',         // Shoes
+                    'flowers',       // Flowers
+                    'makeup',        // Makeup & Hair
+                    'accessories'    // Accessories
+                ][idx];
+                let section = document.getElementById(sectionId);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>

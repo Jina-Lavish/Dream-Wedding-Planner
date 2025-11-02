@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/jpeg" href="sade.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAINT WEDDING SERVICES</title>
+    <style>
+        /* Animation for sticky-caption */
+        @keyframes pulseCaption {
+            0% { background: #fffbe9cc; color: #c0392b; transform: scale(1); }
+            40% { background: #fffbe9cc; color: #bfa133; transform: scale(1.08); }
+            60% { background: #fffbe9cc; color: #c0392b; transform: scale(1.04); }
+            100% { background: #fffbe9cc; color: #c0392b; transform: scale(1); }
+        }
+        .sticky-caption {
+            animation: pulseCaption 2.2s ease-in-out infinite;
+        }
+        /* Floating Book Icon */
+        .book-float-btn {
+            position: fixed;
+            top: 90px;
+            right: 38px;
+            z-index: 999;
+            background: #fffbe9cc;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px #d4af3733;
+            padding: 10px;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .book-float-btn:hover {
+            box-shadow: 0 8px 32px #d4af3733;
+            transform: scale(1.08);
+        }
+        :root {
+            --primary: #d4af37;
+            --primary-dark: #bfa133;
+            --primary-light: #f9e7b3;
+            --ink: #7a5c2e;
+            --card: #fffbe9;
+            --line: #e5c97b;
+            --bg: #fffbe9;
+            --gold-gradient: linear-gradient(135deg, #fffbe9 60%, #f9e7b3 100%);
+        }
+
+        body {
+            background: var(--gold-gradient);
+            font-family:  'Arial', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+        }
+        header {
+            background-color: #fffbe9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 24px #d4af3733;
+        }
+
+        header h1 {
+            font-family:  Georgia, serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: .2px;
+            text-decoration: none;
+        }
+        a {
+        text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: bold;
+            transition: color .3s ease;
+        }
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: relative;
+            margin-left: 10px
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform .2s ease;
+        }
+
+        /* Golden button styles */
+        .btn-primary, .btn-ghost, button {
+            background: linear-gradient(90deg, var(--primary) 60%, var(--primary-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            box-shadow: 0 4px 16px var(--primary-dark);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .btn-primary:hover, .btn-ghost:hover, button:hover {
+            background: linear-gradient(90deg, var(--primary-dark) 60%, var(--primary) 100%);
+            color: #fffbe9;
+            transform: translateY(-2px) scale(1.03);
+        }
+        
+
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: #fff
+        }
+        .honeymoon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            grid-auto-rows: 390px;
+            gap: 2.5rem 2.5rem;
+            max-width: 1200px;
+            margin: 3rem auto 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .honeymoon-card {
+            background: var(--gold-gradient);
+            border-radius: 22px;
+            box-shadow: 0 8px 32px 0 #d4af3733, 0 2px 16px #d4af3733, 0 0.5px 0.5px 0 #fffbe9 inset;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2.1rem 1.1rem 1.1rem 1.1rem;
+            border: 1.2px solid var(--primary);
+            min-height: unset;
+            max-height: unset;
+            height: 100%;
+            max-width: 320px;
+            box-sizing: border-box;
+            overflow: hidden;
+            margin: auto;
+            transition: box-shadow 0.2s, transform 0.2s, border 0.2s, background 0.2s;
+            position: relative;
+            backdrop-filter: blur(1.5px) saturate(1.15);
+        }
+
+        .honeymoon-card:hover {
+            box-shadow: 0 32px 96px 0 #d4af3766, 0 8px 32px #f9e7b3;
+            transform: translateY(-8px) scale(1.03);
+            border-color: var(--primary);
+            background: linear-gradient(120deg, #fffbe9 40%, #ffe9a9 80%, #f9e7b3 100%);
+        }
+
+        .honeymoon-card img {
+            width: 100%;
+            max-width: 180px;
+            aspect-ratio: 1.2/1;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #d4af3733;
+            margin-bottom: 1.1rem;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .honeymoon-title {
+            font-weight: bold;
+            color: var(--primary-dark);
+            font-size: 1.18rem;
+            text-align: center;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1.1px;
+            text-shadow: 0 1px 3px #f9e7b3, 0 1px 0 #fffbe9;
+        }
+
+        .honeymoon-desc {
+            color: var(--ink);
+            font-size: 1.13rem;
+            text-align: left;
+            margin-bottom: 1.3rem;
+            line-height: 1.6;
+            min-height: 3.5em;
+            max-height: 5.5em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .honeymoon-btn {
+            font-size: 1.08rem;
+            padding: 0.7rem 1.5rem;
+            letter-spacing: 1.1px;
+            background: linear-gradient(90deg, var(--primary-light) 0%, var(--primary) 100%);
+            color: var(--ink);
+            border: 1.2px solid var(--primary);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 2px 8px #e5c97b33;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s, color 0.2s;
+            outline: none;
+        }
+
+        .honeymoon-btn:hover {
+            background: linear-gradient(90deg, var(--primary) 0%, #f7e6c4 100%);
+            color: #fffbe9;
+        }
+.sticky-caption {
+        position: fixed;
+        top: 160px;
+        right: 10px;
+        background: #fffbe9cc;
+        color: #c0392b;
+        font-size: 1.08em;
+        font-weight: bold;
+        padding: 6px 30px;
+        border-radius: 18px;
+        box-shadow: 0 2px 8px #d4af3733;
+        z-index: 998;
+        text-align: center;
+        pointer-events: none;
+    }
+        @media (max-width: 900px) {
+            .honeymoon-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem 0;
+                padding: 0 0.5rem;
+            }
+
+            .honeymoon-card {
+                max-width: 95vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Book Icon Button -->
+    <button class="book-float-btn" id="openBookingSummary" title="Go to Booking Page" onclick="window.location.href='booking.html'">
+        <img src="../image/book-icon.svg" alt="Book" width="38" height="38" style="display:block;" />
+    </button>
+    <div class="sticky-caption">See Your Booking here!!</div>
+<div id="selectedHoneymoonBox" style="position:fixed;top:240px;right:38px;z-index:998;background:#fffbe9e6;padding:12px 16px;border-radius:14px;box-shadow:0 2px 8px #d4af3733;min-width:180px;max-width:260px;text-align:left;font-size:1em;display:none;">
+    <div style="font-weight:600;color:#bfa133;margin-bottom:8px;">Selected Honeymoon Package</div>
+    <div id="selectedHoneymoonContent"></div>
+</div>
+    
+  
+    <header>
+        <a href="index.html">
+            <h1>SAINT WEDDING SERVICES</h1>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="auth-required">About</a>
+            <a href="services.html" class="auth-required">Services</a>
+            <a href="packages.html" class="auth-required">Packages</a>
+            <a href="choose.html" class="auth-required">Shop</a>
+            <a href="contact.html" class="auth-required">Contact</a>
+            <div class="dropdown">
+                <button id="menuBtn" title="Account Options" class="menu-btn">
+                    <span id="accountIcon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                            <path d="M20 10.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0-4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 8H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5" />
+                        </svg>
+                    </span>
+                </button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <a href="login.html" id="loginOption">Log In</a>
+                    <a href="index.html" id="signoutOption">Sign Out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div id="accountInfoBar" style="display:none;background:linear-gradient(90deg,#fffbe9 60%,#f9e7b3 100%);color:#bfa133;padding:10px 0 8px 0;text-align:center;font-size:1.13em;font-weight:600;letter-spacing:0.5px;"></div>
+
+    <main>
+        <div style="text-align:center;margin-top:2.5rem;margin-bottom:1.2rem;">
+            <h2 style="font-family:'Georgia',serif;font-size:2.2rem;font-weight:700;color:#bfa133;margin-bottom:0.3rem;">Choose Your Wedding Package</h2>
+            <div style="font-size:1.13rem;color:#bfa133;opacity:0.85;font-family:'Georgia',serif;letter-spacing:0.2px;">(Available Honeymoon Packages)</div>
+            <div style="font-size:1.05rem;color:#ff0000;font-family:'Georgia',serif;margin-top:0.2rem;">Choose Only One Package. We allow you to choose only one package at a time.</div>
+        </div>
+        <div class="honeymoon-grid" id="honeymoonGrid">
+
+
+
+
+
+
+
+        </div>
+    </main>
+    <script>
+// Render selected honeymoon package under sticky caption
+function renderSelectedHoneymoonBox() {
+    const box = document.getElementById('selectedHoneymoonBox');
+    const content = document.getElementById('selectedHoneymoonContent');
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('paperCart') || '[]'); } catch (e) {}
+    const pkg = cart.find(item => item && item.type === 'honeymoon');
+    if (pkg) {
+        box.style.display = '';
+        content.innerHTML = `<span style='color:#684e24;font-weight:500;'>${pkg.name}</span> <span style='color:#bfa133;font-weight:700;'>${pkg.price.toLocaleString()} MMK</span> <button id='removeHoneymoonBtn' style='background:#c0392b;color:#fff;border:none;border-radius:6px;padding:2px 10px;font-size:0.95em;cursor:pointer;margin-left:8px;'>Remove</button>`;
+        document.getElementById('removeHoneymoonBtn').onclick = function() {
+            cart = cart.filter(item => !(item && item.type === 'honeymoon'));
+            localStorage.setItem('paperCart', JSON.stringify(cart));
+            renderSelectedHoneymoonBox();
+            renderHoneymoonPackages && renderHoneymoonPackages();
+        };
+    } else {
+        box.style.display = 'none';
+        content.innerHTML = '';
+    }
+}
+document.addEventListener('DOMContentLoaded', renderSelectedHoneymoonBox);
+window.addEventListener('storage', renderSelectedHoneymoonBox);
+        const honeymoonPackages = [
+            {
+                title: "Maldives Overwater Escape",
+                desc: "Vibe: Ultimate luxury, privacy, and serene tropical beauty.\n\nWhat it is: A classic, dream honeymoon where you stay in a private villa built on stilts over the crystal-clear ocean. Packages often include a stay in a resort known for its stunning overwater bungalows, some with glass floors, private plunge pools, and direct access to the water.\n\nKey Activities: Snorkeling, scuba diving to explore vibrant coral reefs, private beach or in-villa dining, sunset cruises, and rejuvenating spa treatments.\n\nBest for: Couples who want a completely relaxed, secluded, and pampered getaway with a focus on natural beauty and high-end service.",
+                img: "1.jpg",
+                price: 19500000
+            },
+            {
+                title: "Santorini Sunset Romance",
+                desc: `Vibe: Iconic romance, stunning views, and a blend of island charm and luxury.
+
+What it is: A European escape to the iconic Greek island known for its whitewashed villages, blue-domed churches, and breathtaking caldera views. The package centers around experiencing the famous sunsets from your private terrace or a romantic dinner spot in towns like Oia or Fira.
+
+Key Activities: Watching the world-famous sunset, exploring charming cliffside villages, wine tasting at local vineyards, a cruise to the caldera and hot springs, and relaxing on unique black or red sand beaches.
+
+Best for: Couples who love beautiful scenery, a romantic atmosphere, and a mix of cultural exploration and relaxation. 
+`,
+                img: "2.jpg",
+                price: 18200000
+            },
+            {
+                title: "Parisian Royal Retreat",
+                desc: `Vibe: Sophisticated, cultural, and classically romantic.
+
+What it is: A honeymoon in the City of Love, where you stay in a luxurious hotel with all the quintessential Parisian experiences. Packages often include a stay in a five-star hotel with a view, fine dining reservations, and custom-tailored experiences.
+
+Key Activities: Romantic strolls along the Seine, private tours of museums like the Louvre, gourmet dining at a Michelin-starred restaurant, a visit to the Eiffel Tower, and excursions to nearby historic châteaux or the Champagne region.
+
+Best for: Couples who are passionate about art, history, food, and high-end city life. in a 5-star Parisian palace, gourmet dining, Seine river cruise, and a private tour of the Louvre after hours.`,
+                img: "3.jpg",
+                price: 10500000
+            },
+            {
+                title: "Bali Jungle Hideaway",
+                desc: `Vibe: Serenity, spiritual well-being, and lush, natural immersion.
+
+What it is: A retreat into the heart of Bali's spiritual and natural landscape, away from the busy beach resorts. The packages typically feature a stay in a private villa or boutique resort nestled in the jungle near Ubud, surrounded by rice paddies and lush forests.
+
+Key Activities: Morning yoga and meditation, couples' spa treatments with natural Balinese ingredients, exploring ancient temples, visiting a rice terrace, and taking a Balinese cooking class.
+
+Best for: Couples who want a deeply relaxing, restorative, and culturally rich honeymoon that focuses on wellness and nature. Luxury villa in Ubud, surrounded by lush rainforest, with private yoga, floating breakfast, and Balinese spa rituals.`,
+                img: "4.jpg",
+                price: 16700000
+            },
+            {
+                title: "Swiss Alps Chalet Bliss",
+                desc: `Vibe: Cozy, adventurous, and breathtakingly scenic.
+
+What it is: A mountain retreat in a luxurious chalet, offering an escape to the spectacular landscapes of the Swiss Alps. Whether in winter for skiing or summer for hiking, the package provides a perfect balance of outdoor adventure and cozy relaxation.
+
+Key Activities: Skiing or snowboarding (in winter), hiking or paragliding (in summer), enjoying a fondue or raclette dinner, scenic train journeys (like the Glacier Express), and relaxing in a private chalet with a fireplace and stunning mountain views.
+
+Best for: Active and adventurous couples who love the outdoors and want a fairytale-like honeymoon in a picturesque mountain setting. Cozy up in a luxury chalet with panoramic mountain views, private hot tub, and gourmet fondue under the stars.`,
+                img: "5.jpg",
+                price: 19900000
+            },
+            {
+                title: "Dubai Desert Opulence",
+                desc: `Vibe: Modern luxury, high-octane adventure, and exotic Arabian culture.
+
+What it is: A high-end honeymoon that combines the futuristic glamour of Dubai with the traditional beauty of the Arabian desert. The package offers a thrilling mix of city sightseeing and a secluded desert experience.
+
+Key Activities: A luxurious desert safari with dune bashing, a private dinner under the stars, a camel ride, and entertainment like belly dancing. In the city, you'll experience a dinner cruise in Dubai Marina, visit the Burj Khalifa, and explore the iconic Dubai Mall.
+
+Best for: Couples who want a honeymoon that is both incredibly luxurious and packed with unique, thrilling adventures. In a royal desert resort, enjoy camel rides at sunset, private dune dining, and a couples' hammam experience.`,
+                img: "6.jpg",
+                price: 18800000
+            },
+            {
+                title: "Ngapali Beach Serenity",
+                desc: `Vibe: Tranquil, spiritual, and culturally immersive.
+
+What it is: A peaceful escape to Myanmar's Ngapali Beach, staying in a luxury beachfront resort. Enjoy pristine white sands, crystal-clear waters, and stunning sunsets.
+
+Key Activities: Beach relaxation, water sports, local seafood dining, and exploring nearby fishing villages.
+
+Best for: Couples seeking serenity, culture, and a deep connection with nature and tradition.`,
+                img: "7.jpg",
+                price: 7600000
+            },
+            {
+                title: "Bagan",
+                desc: `Vibe: Timeless, artistic, and enchanting.
+
+What it is: A magical honeymoon in Bagan, Myanmar, known for its ancient temples and stunning landscapes. Stay in a luxury resort with views of the iconic pagodas and enjoy hot air balloon rides at sunrise.
+
+Key Activities: Hot air balloon rides, temple explorations, traditional horse cart rides, and sunset views over the plains.
+
+Best for: Couples who love art, history, and the romance of old Asia.`,
+                img: "8.jpg",
+                price: 8300000
+            },
+            {
+                title: "Inle Lake",
+                desc: `Vibe: Wild, rugged, and awe-inspiring.
+
+What it is: An adventurous honeymoon in the stunning landscapes of Inle Lake, Myanmar. Stay in a luxury resort on the lake and explore the unique culture and natural beauty of the region.
+
+Key Activities: Boat tours of the floating gardens, visits to local markets, traditional fishing experiences, and hot air balloon rides over the lake at sunrise.
+
+Best for: Couples who crave adventure, nature, and unforgettable scenery.`,
+                img: "9.jpg",
+                price: 9100000
+            },
+            {
+                title: "Shwedagon Pagoda, Yangon",
+                desc: `Vibe: Vibrant, scenic, and cosmopolitan.
+
+What it is: A stylish honeymoon in Myanmar's Yangon, centered around the iconic Shwedagon Pagoda. Stay in a luxury hotel with views of the pagoda and enjoy the rich culture and cuisine of the city.
+
+Key Activities: Visits to local markets, traditional boat rides on the Yangon River, and exploring the city's colonial architecture.
+
+Best for: Couples who want a mix of adventure, culture, and relaxation by the sea.`,
+                img: "10.jpg",
+                price: 7800000
+            },
+            {
+                title: "U Bein Bridge, Mandalay",
+                desc: `Vibe: Majestic, cozy, and outdoorsy.
+
+What it is: A romantic getaway to the U Bein Bridge in Mandalay, Myanmar. Stay in a charming riverside hotel and enjoy stunning sunset views over the bridge.
+
+Key Activities: Boat rides on the Irrawaddy River, visits to local villages, and exploring ancient temples.
+
+Best for: Couples who love mountains, fresh air, and a fairytale alpine setting.`,
+                img: "11.jpg",
+                price: 8700000
+            },
+            {
+                title: "Mount Popa",
+                desc: `Vibe: Exotic, colorful, and sensory-rich.
+
+What it is: A honeymoon in Myanmar's Mount Popa, staying in a luxury resort with stunning views of the volcano. Explore the unique flora and fauna of the region and enjoy traditional Burmese cuisine.
+
+Key Activities: Hiking to the summit, visiting local monasteries, and experiencing the vibrant culture of the area.
+
+Best for: Couples who want a blend of adventure, culture, and romance in a unique setting.`,
+                img: "12.jpg",
+                price: 7500000
+            }
+        ];
+        function renderHoneymoonPackages() {
+            const grid = document.getElementById('honeymoonGrid');
+                let selected = null;
+                try {
+                        const cart = JSON.parse(localStorage.getItem('paperCart') || '[]');
+                        const found = cart.find(item => item && item.type === 'honeymoon');
+                        if (found) selected = found.name;
+                } catch (e) {}
+                grid.innerHTML = honeymoonPackages.map((pkg, i) => {
+                        const isSelected = selected === pkg.title;
+                        return `
+        <div class="honeymoon-card">
+            <img src="${pkg.img}" alt="${pkg.title}">
+            <div class="honeymoon-title">${pkg.title}</div>
+            <div style="color:#bfa133;font-size:1.13rem;font-family:'Georgia',serif;font-weight:bold;margin-bottom:0.55rem;">${pkg.price.toLocaleString()} MMK</div>
+            <div style="flex:1 1 auto;width:100%"></div>
+            <div style="display:flex;gap:0.5rem;width:100%;justify-content:center;margin-bottom:0.5rem;align-items:flex-end;">
+                <button class="honeymoon-btn" onclick="showDetails(${i})">Details</button>
+                <button class="honeymoon-btn" onclick="selectPackage(${i})" ${isSelected ? 'disabled style=\"background:#d4af37;color:#fff;cursor:default;\"' : ''}>${isSelected ? 'Selected' : 'Select'}</button>
+            </div>
+            <div style="display:flex;justify-content:center;margin-bottom:1.1rem;">
+              </div>
+        </div>
+        `;
+// Cancel honeymoon selection function
+window.cancelHoneymoonSelection = function(title) {
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('paperCart') || '[]'); } catch (e) {}
+    cart = cart.filter(item => !(item && item.type === 'honeymoon' && item.name === title));
+    localStorage.setItem('paperCart', JSON.stringify(cart));
+    renderHoneymoonPackages();
+}
+                }).join('');
+        }
+        function selectPackage(idx) {
+            if (!localStorage.getItem('loggedIn')) {
+                localStorage.setItem('redirectAfterLogin', window.location.pathname + '#honeymoon-' + idx);
+                window.location.href = 'login.html';
+                return;
+            }
+            const pkg = honeymoonPackages[idx];
+            let cart = [];
+            try {
+                cart = JSON.parse(localStorage.getItem('paperCart') || '[]');
+            } catch (e) { }
+            // No previous honeymoon package, proceed as normal
+            cart = cart.filter(item => item && item.type !== 'honeymoon');
+            cart.push({
+                name: pkg.title,
+                price: pkg.price,
+                type: 'honeymoon'
+            });
+            localStorage.setItem('paperCart', JSON.stringify(cart));
+            renderHoneymoonPackages();
+            renderSelectedHoneymoonBox && renderSelectedHoneymoonBox();
+            alert('Selected: ' + pkg.title + ' (' + pkg.price.toLocaleString() + ' MMK)\nThis will appear on the booking page.');
+        }
+        function showDetails(idx) {
+            const pkg = honeymoonPackages[idx];
+            let modal = document.getElementById('detailsModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'detailsModal';
+                modal.style.position = 'fixed';
+                modal.style.top = '0';
+                modal.style.left = '0';
+                modal.style.width = '100vw';
+                modal.style.height = '100vh';
+                modal.style.background = 'rgba(244, 222, 153, 0.85)';
+                modal.style.display = 'flex';
+                modal.style.alignItems = 'center';
+                modal.style.justifyContent = 'center';
+                modal.style.zIndex = '1000';
+                document.body.appendChild(modal);
+            }
+            // Separate and format the four facts as sections
+            let vibe = '', what = '', key = '', best = '';
+            let desc = pkg.desc;
+            desc.replace(/Vibe:(.*?)(?=What it is:|Key activities:|Best for:|$)/is, (m, v) => { vibe = v.trim(); });
+            desc.replace(/What it is:(.*?)(?=Vibe:|Key activities:|Best for:|$)/is, (m, w) => { what = w.trim(); });
+            desc.replace(/Key activities:(.*?)(?=Vibe:|What it is:|Best for:|$)/is, (m, k) => { key = k.trim(); });
+            desc.replace(/Best for:(.*?)(?=Vibe:|What it is:|Key activities:|$)/is, (m, b) => { best = b.trim(); });
+            modal.innerHTML = `
+        <div style="background:linear-gradient(135deg,#fffbe9 70%,#f9e7b3 100%);border-radius:24px;box-shadow:0 8px 32px #d4af3733,0 2px 8px #f9e7b3;padding:2.5rem 2.2rem 2.2rem 2.2rem;max-width:420px;width:95vw;position:relative;display:flex;flex-direction:column;align-items:center;">
+          <button onclick="closeDetails()" style="position:absolute;top:18px;right:22px;background:none;border:none;font-size:2rem;color:#bfa133;cursor:pointer;">&times;</button>
+          <img src="${pkg.img}" alt="${pkg.title}" style="width:100%;max-width:240px;aspect-ratio:1.2/1;border-radius:14px;box-shadow:0 2px 12px #d4af3733;margin-bottom:1.2rem;object-fit:cover;background:#eee;">
+          <div style="font-weight:bold;color:#bfa133;font-size:1.35rem;text-align:center;margin-bottom:1.1rem;letter-spacing:0.7px;">${pkg.title}</div>
+          <div style="color:#7a5c2e;font-size:1.13rem;text-align:left;line-height:1.6;">
+            <div style="margin-bottom:1.1em;"><b>Vibe:</b><br>${vibe}</div>
+            <div style="margin-bottom:1.1em;"><b>What it is:</b><br>${what}</div>
+            <div style="margin-bottom:1.1em;"><b>Key activities:</b><br>${key}</div>
+            <div style="margin-bottom:0.2em;"><b>Best for:</b><br>${best}</div>
+          </div>
+        </div>
+      `;
+            modal.onclick = function (e) { if (e.target === modal) closeDetails(); };
+            modal.style.display = 'flex';
+        }
+        function closeDetails() {
+            const modal = document.getElementById('detailsModal');
+            if (modal) modal.style.display = 'none';
+        }
+        window.selectPackage = selectPackage;
+        window.showDetails = showDetails;
+        window.closeDetails = closeDetails;
+        renderHoneymoonPackages();
+       
+  function saveAndGoToBooking() {
+    // Save logic here (e.g., store data in localStorage or send to server)
+    // Redirect to booking page
+    window.location.href = "booking.html"; // Change to your actual booking URL
+  }
+    </script>
+    <div style="text-align:center;margin-bottom:2.5rem;">
+     <button class="btn-primary" onclick="saveAndGoToBooking()">See Your Booking</button>
+</div>
+
+</body>
+<footer style="background:#69541bc0;color:#fff;padding:38px 0 0 0;margin-top:40px;">
+        <div
+            style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;padding:0 24px 24px 24px;">
+            <div style="min-width:180px;">
+                <div style="font-size:1.3em;font-weight:bold;letter-spacing:1px;">Saint Wedding Services</div>
+                <div style="margin:8px 0 0 0;font-size:1em;color:#bbb;">Crafting Beautiful Moments</div>
+            </div>
+            <div style="display:flex;gap:48px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Quick Links</div>
+                    <div><a href="index.html" style="color:#fff;text-decoration:none;">Home</a></div>
+                    <div><a href="about.html" style="color:#fff;text-decoration:none;">About Us</a></div>
+                    <div><a href="services.html" style="color:#fff;text-decoration:none;">Services</a></div>
+                    <div><a href="packages.html" style="color:#fff;text-decoration:none;">Packages</a></div>
+                    <div><a href="choose.html" style="color:#fff;text-decoration:none;">Shop</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Support</div>
+                    <div><a href="contact.html" style="color:#fff;text-decoration:none;">Contact Us</a></div>
+                    <div><a href="booking.html" style="color:#fff;text-decoration:none;">Book Now</a></div>
+                    <div><a href="login.html" style="color:#fff;text-decoration:none;">Log In</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Resources</div>
+                    <div><a href="https://github.com/" target="_blank"
+                            style="color:#fff;text-decoration:none;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div style="min-width:180px;text-align:right;">
+                <div style="font-weight:700;margin-bottom:8px;">Follow Us</div>
+                <div style="display:flex;gap:14px;justify-content:flex-end;">
+                    <a href="https://t.me/jina_lavish" target="_blank" title="Telegram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M9.04 16.71l-.39 3.49c.56 0 .8-.24 1.09-.53l2.62-2.5 5.44 3.97c1 .55 1.72.26 1.97-.92l3.58-16.79c.33-1.54-.56-2.14-1.53-1.81L1.36 9.3c-1.5.58-1.48 1.41-.26 1.78l4.38 1.37 10.18-6.41c.48-.31.92-.14.56.2" />
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com/Yjinleo" target="_blank" title="Facebook" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M22.675 0h-21.35C.595 0 0 .595 0 1.326v21.348C0 23.405.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.405 24 24 23.405 24 22.674V1.326C24 .595 23.405 0 22.675 0" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Jina-Lavish" target="_blank" title="GitHub" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.304.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" title="Instagram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.981-.982 2.093-1.247 3.374-1.306C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.131 4.659.396 3.678 1.378c-.982.982-1.247 2.093-1.306 3.374C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.612.059 1.281.324 2.392 1.306 3.374.981.982 2.093 1.247 3.374 1.306C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.059 2.392-.324 3.374-1.306.982-.982 1.247-2.093 1.306-3.374.059-1.28.072-1.689.072-7.612 0-5.923-.013-6.332-.072-7.612-.059-1.281-.324-2.392-1.306-3.374-.981-.982-2.093-1.247-3.374-1.306C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr style="border:none;border-top:1px solid #333;margin:32px 0 18px 0;">
+        <div style="text-align:center;color:#bbb;font-size:15px;padding-bottom:18px;">
+            &copy; 2025 Saint Wedding Services. All rights reserved.
+        </div>
+    </footer>
+</html>

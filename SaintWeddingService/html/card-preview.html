@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/jpeg" href="sade.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAINT WEDDING SERVICES</title>
+    <style>
+        /* Floating Book Icon */
+        .book-float-btn {
+            position: fixed;
+            top: 90px;
+            right: 38px;
+            z-index: 999;
+            background: #fffbe9cc;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px #d4af3733;
+            padding: 10px;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .book-float-btn:hover {
+            box-shadow: 0 8px 32px #d4af3733;
+            transform: scale(1.08);
+        }
+        :root {
+            --color-gold: #d4af37;
+            --color-gold-light: #f9e7b3;
+            --color-bg: #fffbe9;
+            --color-text: #7a5c2e;
+            --color-card-shadow: rgba(212, 175, 55, 0.10);
+            --color-card-shadow-hover: rgba(212, 175, 55, 0.18);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+        }
+
+      header {
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+            transition: color .3s ease
+        }
+
+        nav a:hover {
+            color: var(--primary)
+        }
+
+        .dropdown {
+            position: relative;
+            margin-left: 10px
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform .2s ease;
+        }
+
+        /* Golden button styles */
+        .btn-primary, .btn-ghost, button {
+            background: linear-gradient(90deg, var(--primary) 60%, var(--primary-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            box-shadow: 0 4px 16px var(--primary-dark);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .btn-primary:hover, .btn-ghost:hover, button:hover {
+            background: linear-gradient(90deg, var(--primary-dark) 60%, var(--primary) 100%);
+            color: #fffbe9;
+            transform: translateY(-2px) scale(1.03);
+        }
+        
+
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: #fff
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 2.5rem auto;
+            background: #fffbe9;
+            border-radius: 0px;
+            box-shadow: 0 2px 16px var(--color-card-shadow);
+            padding: 2.5rem 2rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #cardImage {
+            background: #fffbe9;
+            border: 2px solid #462a06;
+            border-radius: 0px;
+            box-shadow: 0 2px 12px #b71c1c33;
+            width: 100%;
+            max-width: 320px;
+            min-width: 220px;
+            max-height: 350px;
+            height: auto;
+            margin: auto;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-details {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--color-gold);
+            text-align: center;
+        }
+
+        .btn-row {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+        }
+
+        .service-btn {
+            background: var(--color-gold);
+            color: #fffbe9;
+            border: none;
+            border-radius: 8px;
+            padding: 0.9rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px var(--color-card-shadow);
+            transition: background 0.2s;
+        }
+
+        .service-btn:hover {
+            background: #bfa133;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Book Icon Button -->
+    <a href="booking.html" class="book-float-btn" title="Go to Booking Page">
+        <img src="../image/book-icon.svg" alt="Book" width="38" height="38" style="display:block;" />
+    </a>
+    <header>
+        <h1>SAINT WEDDING SERVICES</h1>
+    </header>
+    <div class="container">
+        <div id="cardImage"></div>
+        <div class="card-details" id="cardDetails"></div>
+        <div style="text-align:center;margin-top:1.2rem;">
+            <button class="service-btn" onclick="downloadCard()">Download Card</button>
+        </div>
+        <div class="btn-row">
+            <button class="service-btn" onclick="addToCartAndGoBooking()">Confirm & Add to Booking</button>
+            <button class="service-btn" style="background:#bfa133;"
+                onclick="window.location.href='services.html'">Back</button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script>
+        // Load card info from localStorage
+        const cardData = JSON.parse(localStorage.getItem('pendingWeddingCard') || 'null');
+        if (!cardData) {
+            document.getElementById('cardImage').innerHTML = '<div style="color:#b71c1c;font-weight:bold;">No card data found. Please create your card again.</div>';
+            document.querySelector('.btn-row').style.display = 'none';
+        } else {
+            document.getElementById('cardImage').innerHTML = `
+                <div style="
+                    width: 100%;
+                    max-width: 370px;
+                    margin: 0 auto;
+                    background: linear-gradient(135deg, #fffbe9 60%, #f9e7b3 100%);
+                    border: 3.5px solid #d4af37;
+                    border-radius: 18px;
+                    box-shadow: 0 4px 24px #d4af3733, 0 2px 8px #d4af371a;
+                    padding: 2.2rem 1.2rem 2.2rem 1.2rem;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    box-sizing: border-box;
+                ">
+                    <div style="width:100%;display:flex;justify-content:center;gap:10px;margin-bottom:0.7rem;">
+                        <span style="font-size:1.7rem;color:#d4af37;">&#10084;&#65039;</span>
+                        <span style="font-size:1.7rem;color:#d4af37;">&#11088;</span>
+                        <span style="font-size:1.7rem;color:#d4af37;">&#10084;&#65039;</span>
+                    </div>
+                    <div style="
+                        width: 100%;
+                        text-align: center;
+                        color: #d4af37;
+                        font-family: 'Georgia', serif;
+                        background: rgba(255, 251, 233, 0.92);
+                        border-radius: 12px;
+                        padding: 1.2rem 0.2rem;
+                        margin: 0;
+                        box-shadow: 0 2px 12px #d4af371a;
+                        box-sizing: border-box;
+                    ">
+                        <div style="font-size:1.45rem;font-weight:bold;letter-spacing:1.5px;display:flex;align-items:center;justify-content:center;gap:8px;">
+                            <span style='color:#d4af37;'>&#11088;</span>
+                            ${cardData.bride} &amp; ${cardData.groom}
+                            <span style='color:#d4af37;'>&#11088;</span>
+                        </div>
+                        <div style="font-size:1.08rem;margin-top:0.5rem;color:#bfa133;">${cardData.date}</div>
+                        <div style="font-size:1.05rem;margin-top:1.1rem;color:#d4af37;display:flex;align-items:center;justify-content:center;gap:6px;">
+                            <span style='color:#d4af37;'>&#10084;&#65039;</span>
+                            ${cardData.invitation}
+                            <span style='color:#d4af37;'>&#10084;&#65039;</span>
+                        </div>
+                    </div>
+                    <div style="width:100%;display:flex;justify-content:center;gap:10px;margin-top:0.7rem;">
+                        <span style="font-size:1.7rem;color:#d4af37;">&#11088;</span>
+                        <span style="font-size:1.7rem;color:#d4af37;">&#10084;&#65039;</span>
+                        <span style="font-size:1.7rem;color:#d4af37;">&#11088;</span>
+                    </div>
+                </div>
+            `;
+            document.getElementById('cardDetails').innerHTML = `
+                Quantity: <b style="color:#d4af37;">${cardData.qty}</b> &nbsp;|&nbsp; Total: <b style="color:#d4af37;">${(cardData.qty * 3000).toLocaleString()} MMK</b>`;
+        }
+        function downloadCard() {
+            const card = document.getElementById('cardImage');
+            html2canvas(card).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'wedding-card.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+
+        function addToCartAndGoBooking() {
+            if (!localStorage.getItem('loggedIn')) {
+                localStorage.setItem('redirectAfterLogin', window.location.pathname.split('/').pop() + '#addCard');
+                window.location.href = 'login.html';
+                return;
+            }
+            if (!cardData) return;
+            const cardItem = {
+                type: 'weddingCard',
+                name: `Wedding Card: ${cardData.bride} & ${cardData.groom}`,
+                bride: cardData.bride,
+                groom: cardData.groom,
+                date: cardData.date,
+                qty: cardData.qty,
+                price: cardData.qty * 3000,
+                pricePerCard: 3000
+            };
+            let cart = [];
+            try {
+                cart = JSON.parse(localStorage.getItem('paperCart') || '[]');
+            } catch (e) { cart = []; }
+            cart = cart.filter(it => it.type !== 'weddingCard');
+            cart.push(cardItem);
+            localStorage.setItem('paperCart', JSON.stringify(cart));
+            localStorage.removeItem('pendingWeddingCard');
+            window.location.href = 'services.html';
+        }
+    </script>
+</body>
+  <footer style="background:#181818c0;color:#fff;padding:38px 0 0 0;margin-top:40px;">
+        <div
+            style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;padding:0 24px 24px 24px;">
+            <div style="min-width:180px;">
+                <div style="font-size:1.3em;font-weight:bold;letter-spacing:1px;">Saint Wedding Services</div>
+                <div style="margin:8px 0 0 0;font-size:1em;color:#bbb;">Crafting Beautiful Moments</div>
+            </div>
+            <div style="display:flex;gap:48px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Quick Links</div>
+                    <div><a href="index.html" style="color:#fff;text-decoration:none;">Home</a></div>
+                    <div><a href="about.html" style="color:#fff;text-decoration:none;">About Us</a></div>
+                    <div><a href="services.html" style="color:#fff;text-decoration:none;">Services</a></div>
+                    <div><a href="packages.html" style="color:#fff;text-decoration:none;">Packages</a></div>
+                    <div><a href="choose.html" style="color:#fff;text-decoration:none;">Shop</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Support</div>
+                    <div><a href="contact.html" style="color:#fff;text-decoration:none;">Contact Us</a></div>
+                    <div><a href="booking.html" style="color:#fff;text-decoration:none;">Book Now</a></div>
+                    <div><a href="login.html" style="color:#fff;text-decoration:none;">Log In</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Resources</div>
+                    <div><a href="https://github.com/" target="_blank"
+                            style="color:#fff;text-decoration:none;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div style="min-width:180px;text-align:right;">
+                <div style="font-weight:700;margin-bottom:8px;">Follow Us</div>
+                <div style="display:flex;gap:14px;justify-content:flex-end;">
+                    <a href="https://t.me/jina_lavish" target="_blank" title="Telegram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M9.04 16.71l-.39 3.49c.56 0 .8-.24 1.09-.53l2.62-2.5 5.44 3.97c1 .55 1.72.26 1.97-.92l3.58-16.79c.33-1.54-.56-2.14-1.53-1.81L1.36 9.3c-1.5.58-1.48 1.41-.26 1.78l4.38 1.37 10.18-6.41c.48-.31.92-.14.56.2" />
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com/Yjinleo" target="_blank" title="Facebook" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M22.675 0h-21.35C.595 0 0 .595 0 1.326v21.348C0 23.405.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.405 24 24 23.405 24 22.674V1.326C24 .595 23.405 0 22.675 0" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Jina-Lavish" target="_blank" title="GitHub" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.304.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" title="Instagram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.981-.982 2.093-1.247 3.374-1.306C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.131 4.659.396 3.678 1.378c-.982.982-1.247 2.093-1.306 3.374C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.612.059 1.281.324 2.392 1.306 3.374.981.982 2.093 1.247 3.374 1.306C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.059 2.392-.324 3.374-1.306.982-.982 1.247-2.093 1.306-3.374.059-1.28.072-1.689.072-7.612 0-5.923-.013-6.332-.072-7.612-.059-1.281-.324-2.392-1.306-3.374-.981-.982-2.093-1.247-3.374-1.306C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr style="border:none;border-top:1px solid #333;margin:32px 0 18px 0;">
+        <div style="text-align:center;color:#bbb;font-size:15px;padding-bottom:18px;">
+            &copy; 2025 Saint Wedding Services. All rights reserved.
+        </div>
+    </footer>
+</html>

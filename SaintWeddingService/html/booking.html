@@ -1,0 +1,884 @@
+
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/jpeg" href="sade.jpg">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SAINT WEDDING SERVICES</title>
+    <style>
+        header {
+            background-color: #fffbe9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 24px #d4af3733;
+        }
+
+        header h1 {
+            font-family:  Georgia, serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: .2px;
+            text-decoration: none !important;
+        }
+        header a h1, header > a > h1 {
+            text-decoration: none !important;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text, #7a5c2e);
+            font-weight: bold;
+            transition: color .3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary, #d4af37);
+        }
+
+        .dropdown {
+            position: relative;
+            margin-left: 10px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform .2s ease;
+        }
+
+        .menu-btn svg {
+            fill: var(--primary, #d4af37);
+            transition: fill .3s ease;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark, #bfa133);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line, #e5c97b);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary, #d4af37);
+            color: #fff;
+        }
+        :root {
+            --color-gold: #d4af37;
+            --color-gold-light: #f9e7b3;
+            --color-gold-dark: #bfa133;
+            --color-bg: #fffbe9;
+            --color-card-bg: #fffbe9;
+            --color-card-border: #e5c97b;
+            --color-card-shadow: rgba(212,175,55,0.10);
+            --color-card-shadow-hover: rgba(212,175,55,0.18);
+            --color-title: #d4af37;
+            --color-desc: #7a5c2e;
+            --color-btn-bg: #d4af37;
+            --color-btn-bg-hover: #bfa133;
+            --color-btn-shadow: rgba(212,175,55,0.13);
+            --color-btn-shadow-hover: rgba(212,175,55,0.18);
+            --color-modal-bg: rgba(212,175,55,0.13);
+            --color-modal-content-bg: #fffbe9;
+            --color-modal-shadow: rgba(212,175,55,0.22);
+            --color-close: #d4af37;
+            --radius: 18px;
+            --shadow: 0 12px 40px #d4af3733;
+            --paper-width: 760px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family:  Roboto, Arial, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-desc);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .card {
+            background: var(--color-card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 2.5px solid var(--color-card-border);
+            padding: 2.5rem 2.2rem 2.7rem 2.2rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--color-gold);
+            font-family: 'Georgia', serif;
+            margin: 0 0 18px;
+            font-size: 2.8rem;
+            letter-spacing: 2.5px;
+            text-shadow: 0 2px 8px #f9e7b3, 0 1px 0 #fffbe9;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 440px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 1rem 0.8rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--color-card-border);
+            border-radius: 10px;
+            background: #fffbe9;
+            color: var(--color-desc);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .phone-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .country-select {
+            width: 160px;
+            padding: 10px 12px;
+            border-radius: 10px;
+        }
+
+        .phone-input {
+            flex: 1;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .paper {
+            background: #fff;
+            border-radius: 16px;
+            padding: 0;
+            border: 1px solid #eee;
+            min-height: 420px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .paper-header {
+            padding: 18px 22px;
+            background: linear-gradient(180deg, #fff, #fff);
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .paper h3 {
+            margin: 0;
+            color: var(--text);
+            font-size: 18px;
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            padding: 18px 0 0 0;
+        }
+
+        .nav-btns button {
+            border: 1px solid #eee;
+            background: #fff;
+            color: var(--text);
+            padding: 12px 28px;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background .2s, color .2s, box-shadow .2s;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-btns button:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 10px 22px rgba(215, 38, 96, 0.18);
+        }
+
+        .items {
+            border-top: 1px dashed #eee;
+            margin-top: 8px;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #fafafa;
+            align-items: center;
+        }
+
+        .item-row .name {
+            font-weight: 700;
+            color: #222;
+        }
+
+        .item-row .price {
+            color: var(--muted);
+            font-weight: 800;
+            text-align: right;
+            min-width: 76px;
+        }
+
+        .remove-btn {
+            border: 1px solid #ffe7ef;
+            background: #fff;
+            color: var(--accent);
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text);
+            background: #fff5f8;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: var(--accent);
+            font-weight: 800;
+            padding: 26px 8px;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(215, 38, 96, 0.14);
+        }
+
+        .submit-btn:disabled {
+            background: #ddd;
+            color: #777;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .note {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        @media (max-width:980px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .paper {
+                min-height: 420px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Book Icon Button removed -->
+    <header>
+       <a href="index.html" style="text-decoration: none; color: #d4af37; font-family: 'Georgia', 'serif'; font-size: 24px; font-weight: bold;"  >SAINT WEDDING SERVICES</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="auth-required">About</a>
+            <a href="services.html" class="auth-required">Services</a>
+            <a href="packages.html" class="auth-required">Packages</a>
+            <a href="choose.html" class="auth-required">Shop</a>
+            <a href="contact.html" class="auth-required">Contact</a>
+            <div class="dropdown">
+                <button id="menuBtn" title="Account Options" class="menu-btn">
+                    <span id="accountIcon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                            <path d="M20 10.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0-4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 8H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5" />
+                        </svg>
+                    </span>
+                </button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <a href="login.html" id="loginOption">Log In</a>
+                    <a href="index.html" id="signoutOption">Sign Out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div id="accountInfoBar" style="display:none;background:linear-gradient(90deg,#fffbe9 60%,#f9e7b3 100%);color:#bfa133;padding:10px 0 8px 0;text-align:center;font-size:1.45em;font-weight:600;letter-spacing:1.2px;"></div>
+    <!-- nav bar removed as requested -->
+        <div class="wrap">
+                <div class="card">
+                        <!-- ...existing code... -->
+            <div class="grid">
+                <!-- Left: Form -->
+                <div>
+                    <form id="bookingForm" novalidate>
+                        <div>
+                            <label for="fullName">Full Name</label>
+                            <input id="fullName" class="input" placeholder="Enter your full name" required>
+                            <small id="nameError" style="color:#c0392b; display:none;"></small>
+                        </div>
+                        <div style="margin-top:14px;">
+                            <label for="email">Email Address</label>
+                            <input id="email" class="input" placeholder="e.g. abc1234@example.com" required>
+                            <small id="emailError" style="color:#c0392b; display:none;"></small>
+                        </div>
+                        <div style="margin-top:14px;">
+                            <label for="phone">Phone Number</label>
+                            <div class="phone-row">
+                                <select id="countryCode" class="country-select">
+                                    <option value="+95" selected>🇲🇲 +95 Myanmar</option>
+                                    <option value="+1">🇺🇸 +1 USA</option>
+                                    <option value="+44">🇬🇧 +44 UK</option>
+                                    <option value="+61">🇦🇺 +61 Australia</option>
+                                    <option value="+81">🇯🇵 +81 Japan</option>
+                                    <option value="+66">🇹🇭 +66 Thailand</option>
+                                </select>
+                                <input id="phoneInput" class="input phone-input"
+                                    placeholder="Enter digits only (e.g. 9xxxxxxx)" required>
+                            </div>
+                            <small id="phoneError" style="color:#c0392b; display:none;"></small>
+                        </div>
+                        <div style="margin-top:14px;">
+                            <label for="eventDate">Event Date</label>
+                            <input id="eventDate" type="date" class="input" required>
+                        </div>
+                        <div style="margin-top:14px;">
+                            <label for="eventType">Event Type</label>
+                            <select id="eventType" class="input" required>
+                                <option value="">-- Select --</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="engagement">Engagement</option>
+                                <option value="birthday">Birthday</option>
+                                <option value="corporate">Corporate Event</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div style="margin-top:14px;">
+                            <label for="details">Additional Details</label>
+                            <textarea id="details" class="input" placeholder="Tell us more about your dream event..."
+                                required></textarea>
+                            <small id="detailsError" style="color:#c0392b; display:none;"></small>
+                        </div>
+                        <div class="note">We will contact you within 24 hours to confirm your booking.</div>
+                        <div style="margin-top:18px;">
+                            <button id="submitBtn" class="submit-btn" type="submit" disabled>Submit Booking</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- Right: Paper with navigation buttons + Cart -->
+                <div>
+                    <div class="paper" id="paper" aria-live="polite">
+                        <div class="paper-header">
+                            <h3>Selected Services & Packages</h3>
+                        </div>
+                        <!-- Navigation Buttons -->
+                        <div class="nav-btns">
+                            <button onclick="window.location.href='services.html'">Services</button>
+                            <button onclick="window.location.href='packages.html'">Packages</button>
+                            <button onclick="window.location.href='choose.html'">Shop</button>
+                        </div>
+                        <!-- Cart List -->
+                        <div id="itemsWrap" class="items"></div>
+        <div style="display:flex;justify-content:center;margin:10px 0 0 0;">
+            <button id="removeAllBtn" class="remove-btn" style="padding:8px 22px;font-size:1.08em;display:none;">Remove All</button>
+        </div>
+                        <div id="totalWrap" class="total-row" style="display:none;">
+                            <div>Total</div>
+                            <div id="totalAmount">0 MMK</div>
+                        </div>
+                        <div class="muted" style="padding:10px 12px 16px 12px;">Add items from the catalog above. Your
+                            selections will be saved automatically.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Cart logic only (no catalog/grid-cards)
+        (function () {
+            const fullName = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const countryCode = document.getElementById('countryCode');
+            const phoneInput = document.getElementById('phoneInput');
+            const eventDate = document.getElementById('eventDate');
+            const eventType = document.getElementById('eventType');
+            const details = document.getElementById('details');
+            const submitBtn = document.getElementById('submitBtn');
+            const itemsWrap = document.getElementById('itemsWrap');
+            const totalWrap = document.getElementById('totalWrap');
+            const totalAmount = document.getElementById('totalAmount');
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const phoneError = document.getElementById('phoneError');
+            const detailsError = document.getElementById('detailsError');
+
+            // Update country select options
+            countryCode.innerHTML = `
+        <option value="+95" selected>🇲🇲 +95 Myanmar</option>
+        <option value="+66">🇹🇭 +66 Thailand</option>
+        <option value="+86">🇨🇳 +86 China</option>
+        <option value="+1">🇺🇸 +1 USA</option>
+    `;
+
+            // Restrict event type
+            eventType.innerHTML = `
+        <option value="">-- Select --</option>
+        <option value="wedding">Wedding</option>
+        <option value="engagement">Engagement</option>
+    `;
+
+            // Restrict event date (disable today and next 7 days)
+            function setMinDate() {
+                const today = new Date();
+                today.setDate(today.getDate() + 7);
+                const minDate = today.toISOString().split('T')[0];
+                eventDate.min = minDate;
+            }
+            setMinDate();
+
+            // Load cart from localStorage
+            function loadCart() {
+                try {
+                    const raw = localStorage.getItem('paperCart');
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) { return []; }
+            }
+            function saveCart(items) {
+                localStorage.setItem('paperCart', JSON.stringify(items));
+            }
+            let cartItems = loadCart();
+            function formatPrice(p) {
+                if (typeof p === 'number') return p.toLocaleString() + ' MMK';
+                const n = Number(p);
+                if (!isNaN(n)) return n.toLocaleString() + ' MMK';
+                return String(p);
+            }
+                        async function renderItems() {
+                itemsWrap.innerHTML = '';
+                let total = 0;
+                cartItems = loadCart();
+                let weddingSelections = null;
+                try {
+                    weddingSelections = JSON.parse(localStorage.getItem('weddingSelections') || 'null');
+                } catch (e) { weddingSelections = null; }
+                if (weddingSelections && Array.isArray(weddingSelections.chosen) && weddingSelections.chosen.length > 0) {
+                    let foodTotal = 0;
+                    weddingSelections.chosen.forEach(item => {
+                        foodTotal += Number(item.total) || 0;
+                    });
+                    let html = `<div class="item-row" style="flex-direction:column;align-items:flex-start;gap:0.5em;background:#fffbe9;border-radius:10px;margin-bottom:10px;">
+                        <div style="font-weight:700;color:#bfa133;font-size:1.1em;">Food</div>`;
+                    html += `<div style='display:flex;align-items:center;gap:12px;margin:6px 0;'>
+                        <span style='font-weight:600;'>Total for all selected food x ${weddingSelections.guestAmt} guests</span>
+                        <span style='color:#bfa133;font-weight:700;font-size:1.15em;'><b>${foodTotal.toLocaleString()} MMK</b></span>
+                    </div>`;
+                    html += `<button class='remove-btn' style='margin-top:8px;' onclick='localStorage.removeItem("weddingSelections");location.reload()'>Remove</button>`;
+                    html += `</div>`;
+                    itemsWrap.innerHTML += html;
+                    total += foodTotal;
+                } else {
+                    itemsWrap.innerHTML += `<div class="item-row" style="background:#fffbe9;border-radius:10px;margin-bottom:10px;padding:10px 0;text-align:center;color:#bfa133;">No food selection found. Please select food and guest amount in the previous step.</div>`;
+                }
+                // Show or hide Remove All button
+                const removeAllBtn = document.getElementById('removeAllBtn');
+                if (removeAllBtn) {
+                    if ((cartItems && cartItems.length > 0) || (weddingSelections && Array.isArray(weddingSelections.chosen) && weddingSelections.chosen.length > 0)) {
+                        removeAllBtn.style.display = 'inline-block';
+                    } else {
+                        removeAllBtn.style.display = 'none';
+                    }
+                }
+        // Remove All button logic
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-fill fullName and email from localStorage if available
+            try {
+                const storedName = localStorage.getItem('userName');
+                const storedEmail = localStorage.getItem('userEmail');
+                if (storedName && fullName) fullName.value = storedName;
+                if (storedEmail && email) email.value = storedEmail;
+            } catch (e) {}
+            const removeAllBtn = document.getElementById('removeAllBtn');
+            if (removeAllBtn) {
+                removeAllBtn.addEventListener('click', function() {
+                    localStorage.removeItem('paperCart');
+                    localStorage.removeItem('weddingSelections');
+                    location.reload();
+                });
+            }
+        });
+                                // Show cart items
+                                if (!cartItems || cartItems.length === 0) {
+                                        if (!foodGuest) {
+                                                itemsWrap.innerHTML = '<div class="empty-msg">No items yet. Choose from Services / Packages / Shop above.</div>';
+                                                totalWrap.style.display = 'none';
+                                                totalAmount.textContent = formatPrice(0);
+                                                return;
+                                        }
+                                }
+                                    cartItems.forEach((it, idx) => {
+                                        const row = document.createElement('div');
+                                        row.className = 'item-row';
+                                        // Special rendering for wedding card
+                                        if (it.type === 'weddingCard') {
+                                            row.innerHTML = `
+                                                <div style=\"display:flex;align-items:center;gap:12px;width:100%;\">
+                                                    <div class=\"name\">Wedding Card</div>
+                                                    <div style=\"font-size:0.98rem;\">${it.qty} x 3000 MMK</div>
+                                                    <div class=\"price\">${it.price.toLocaleString()} MMK</div>
+                                                    <button class=\"remove-btn\" style=\"margin-left:auto;\">Remove</button>
+                                                </div>
+                                            `;
+                                            // Attach event listener to the remove button
+                                            const removeBtn = row.querySelector('.remove-btn');
+                                            removeBtn.addEventListener('click', () => {
+                                                let updatedCart = loadCart();
+                                                updatedCart.splice(idx, 1);
+                                                saveCart(updatedCart);
+                                                renderItems();
+                                                updateSubmitState();
+                                            });
+                                            itemsWrap.appendChild(row);
+                                        } else {
+                                            // Default rendering for other items
+                                            const nameDiv = document.createElement('div');
+                                            nameDiv.className = 'name';
+                                            nameDiv.textContent = it.name || ('Item ' + (idx + 1));
+                                            const priceDiv = document.createElement('div');
+                                            priceDiv.className = 'price';
+                                            const priceNum = (typeof it.price === 'number') ? it.price : Number(it.price || 0);
+                                            priceDiv.textContent = formatPrice(priceNum);
+                                            const remove = document.createElement('button');
+                                            remove.className = 'remove-btn';
+                                            remove.textContent = 'Remove';
+                                            remove.addEventListener('click', () => {
+                                                let updatedCart = loadCart();
+                                                updatedCart.splice(idx, 1);
+                                                saveCart(updatedCart);
+                                                renderItems();
+                                                updateSubmitState();
+                                            });
+                                            row.appendChild(nameDiv);
+                                            row.appendChild(priceDiv);
+                                            row.appendChild(remove);
+                                            itemsWrap.appendChild(row);
+                                        }
+                                    });
+                                    // Recalculate total after rendering all items (food + cart)
+                                    let newTotal = total; // Start with food total if present
+                                    if (cartItems && cartItems.length > 0) {
+                                        cartItems.forEach((it) => {
+                                            if (it.type === 'weddingCard') {
+                                                newTotal += isNaN(it.price) ? 0 : it.price;
+                                            } else {
+                                                const priceNum = (typeof it.price === 'number') ? it.price : Number(it.price || 0);
+                                                newTotal += isNaN(priceNum) ? 0 : priceNum;
+                                            }
+                                        });
+                                    }
+                                    // Only show total if there are any items (food or cart)
+                                    const hasFood = weddingSelections && Array.isArray(weddingSelections.chosen) && weddingSelections.chosen.length > 0;
+                                    const hasCart = cartItems && cartItems.length > 0;
+                                    if (newTotal > 0 && (hasFood || hasCart)) {
+                                        totalAmount.textContent = formatPrice(newTotal);
+                                        totalWrap.style.display = 'flex';
+                                    } else {
+                                        totalAmount.textContent = formatPrice(0);
+                                        totalWrap.style.display = 'none';
+                                    }
+                        }
+
+            // Validation functions
+            function nameIsValid() {
+                const v = fullName.value.trim();
+                if (!v) { nameError.textContent = 'Name is required.'; nameError.style.display = 'block'; return false; }
+                if (!/^[A-Z]/.test(v)) { nameError.textContent = 'Name must start with a capital letter.'; nameError.style.display = 'block'; return false; }
+                if (/\d/.test(v)) { nameError.textContent = 'Name cannot contain numbers.'; nameError.style.display = 'block'; return false; }
+                if (v.length < 2) { nameError.textContent = 'Please enter a valid name.'; nameError.style.display = 'block'; return false; }
+                nameError.style.display = 'none'; return true;
+            }
+            function emailIsValid() {
+                const v = email.value.trim();
+                if (!v) { emailError.textContent = 'Email is required.'; emailError.style.display = 'block'; return false; }
+                if (v !== v.toLowerCase()) { emailError.textContent = 'Email must NOT contain uppercase letters.'; emailError.style.display = 'block'; return false; }
+                if (!/[a-z]/.test(v)) { emailError.textContent = 'Email must contain at least one lowercase letter (a-z).'; emailError.style.display = 'block'; return false; }
+                const digits = (v.match(/\d/g) || []).length;
+                if (digits < 4) { emailError.textContent = 'Email must contain at least 4 digits.'; emailError.style.display = 'block'; return false; }
+                // Gmail only
+                const gmailPattern = /^[a-z0-9._%+-]+@gmail\.com$/;
+                if (!gmailPattern.test(v)) { emailError.textContent = 'Please enter a valid Gmail address.'; emailError.style.display = 'block'; return false; }
+                emailError.style.display = 'none'; return true;
+            }
+            function phoneIsValid() {
+                const v = phoneInput.value.trim();
+                const cc = countryCode.value;
+                if (!v) { phoneError.textContent = 'Phone number is required.'; phoneError.style.display = 'block'; return false; }
+                if (!/^\d+$/.test(v)) { phoneError.textContent = 'Phone must contain digits only (no letters or symbols).'; phoneError.style.display = 'block'; return false; }
+                if (v.length < 6 || v.length > 15) { phoneError.textContent = 'Phone must be between 6 and 15 digits.'; phoneError.style.display = 'block'; return false; }
+                // Only allow selected countries
+                if (!['+95', '+66', '+86', '+1'].includes(cc)) {
+                    phoneError.textContent = 'Only Myanmar, Thailand, China, US are allowed.'; phoneError.style.display = 'block'; return false;
+                }
+                phoneError.style.display = 'none'; return true;
+            }
+            function detailsIsValid() {
+                const v = details.value.trim();
+                if (!v || v.length < 5) { detailsError.textContent = 'Please provide additional details (min 5 characters).'; detailsError.style.display = 'block'; return false; }
+                detailsError.style.display = 'none'; return true;
+            }
+            function selectionsAreValid() {
+                return Array.isArray(cartItems) && cartItems.length > 0;
+            }
+            function eventDateIsValid() {
+                const v = eventDate.value;
+                if (!v) return false;
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const minDate = new Date();
+                minDate.setDate(today.getDate() + 7);
+                minDate.setHours(0, 0, 0, 0);
+                const selected = new Date(v);
+                selected.setHours(0, 0, 0, 0);
+                if (selected <= today) return false;
+                if (selected < minDate) return false;
+                return true;
+            }
+            function eventTypeIsValid() {
+                return ['wedding', 'engagement'].includes(eventType.value);
+            }
+            function updateSubmitState() {
+                const ok = nameIsValid() && emailIsValid() && phoneIsValid() && detailsIsValid() && selectionsAreValid() && eventTypeIsValid() && eventDateIsValid();
+                submitBtn.disabled = !ok;
+            }
+
+            // Use blur event for validation
+            fullName.addEventListener('blur', nameIsValid);
+            email.addEventListener('blur', emailIsValid);
+            phoneInput.addEventListener('blur', phoneIsValid);
+            details.addEventListener('blur', detailsIsValid);
+            eventType.addEventListener('blur', eventTypeIsValid);
+            eventDate.addEventListener('blur', eventDateIsValid);
+
+            [fullName, email, phoneInput, details, eventType, eventDate].forEach(el => {
+                el.addEventListener('input', updateSubmitState);
+                el.addEventListener('change', updateSubmitState);
+            });
+
+            updateSubmitState();
+            renderItems();
+
+            document.getElementById('bookingForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!nameIsValid() || !emailIsValid() || !phoneIsValid() || !detailsIsValid() || !selectionsAreValid() || !eventTypeIsValid() || !eventDateIsValid()) {
+                    alert('Please complete the form and add at least one item before submitting.');
+                    updateSubmitState();
+                    return;
+                }
+                const cc = countryCode.value || '';
+                const bookingObj = {
+                    name: fullName.value.trim(),
+                    email: email.value.trim(),
+                    phone: cc + ' ' + phoneInput.value.trim(),
+                    eventDate: eventDate.value,
+                    eventType: eventType.value,
+                    details: details.value.trim(),
+                    items: cartItems.slice(),
+                    total: cartItems.reduce((s, it) => s + (Number(it.price) || 0), 0),
+                    createdAt: new Date().toISOString()
+                };
+                const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+                bookings.push(bookingObj);
+                localStorage.setItem('bookings', JSON.stringify(bookings));
+                localStorage.removeItem('selectedServices');
+                localStorage.removeItem('selectedPackages');
+                localStorage.removeItem('paperCart');
+                alert('Booking finished ✅\nWe will contact you within 24 hours to confirm your booking.');
+                window.location.href = 'index.html';
+            });
+        })();
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+  <footer style="background:#181818c0;color:#fff;padding:38px 0 0 0;margin-top:40px;">
+        <div
+            style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;padding:0 24px 24px 24px;">
+            <div style="min-width:180px;">
+                <div style="font-size:1.3em;font-weight:bold;letter-spacing:1px;">Saint Wedding Services</div>
+                <div style="margin:8px 0 0 0;font-size:1em;color:#bbb;">Crafting Beautiful Moments</div>
+            </div>
+            <div style="display:flex;gap:48px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Quick Links</div>
+                    <div><a href="index.html" style="color:#fff;text-decoration:none;">Home</a></div>
+                    <div><a href="about.html" style="color:#fff;text-decoration:none;">About Us</a></div>
+                    <div><a href="services.html" style="color:#fff;text-decoration:none;">Services</a></div>
+                    <div><a href="packages.html" style="color:#fff;text-decoration:none;">Packages</a></div>
+                    <div><a href="choose.html" style="color:#fff;text-decoration:none;">Shop</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Support</div>
+                    <div><a href="contact.html" style="color:#fff;text-decoration:none;">Contact Us</a></div>
+                    <div><a href="booking.html" style="color:#fff;text-decoration:none;">Book Now</a></div>
+                    <div><a href="login.html" style="color:#fff;text-decoration:none;">Log In</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Resources</div>
+                    <div><a href="https://github.com/" target="_blank"
+                            style="color:#fff;text-decoration:none;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div style="min-width:180px;text-align:right;">
+                <div style="font-weight:700;margin-bottom:8px;">Follow Us</div>
+                <div style="display:flex;gap:14px;justify-content:flex-end;">
+                    <a href="https://t.me/jina_lavish" target="_blank" title="Telegram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M9.04 16.71l-.39 3.49c.56 0 .8-.24 1.09-.53l2.62-2.5 5.44 3.97c1 .55 1.72.26 1.97-.92l3.58-16.79c.33-1.54-.56-2.14-1.53-1.81L1.36 9.3c-1.5.58-1.48 1.41-.26 1.78l4.38 1.37 10.18-6.41c.48-.31.92-.14.56.2" />
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com/Yjinleo" target="_blank" title="Facebook" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M22.675 0h-21.35C.595 0 0 .595 0 1.326v21.348C0 23.405.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.405 24 24 23.405 24 22.674V1.326C24 .595 23.405 0 22.675 0" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Jina-Lavish" target="_blank" title="GitHub" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.304.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" title="Instagram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.981-.982 2.093-1.247 3.374-1.306C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.131 4.659.396 3.678 1.378c-.982.982-1.247 2.093-1.306 3.374C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.612.059 1.281.324 2.392 1.306 3.374.981.982 2.093 1.247 3.374 1.306C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.059 2.392-.324 3.374-1.306.982-.982 1.247-2.093 1.306-3.374.059-1.28.072-1.689.072-7.612 0-5.923-.013-6.332-.072-7.612-.059-1.281-.324-2.392-1.306-3.374-.981-.982-2.093-1.247-3.374-1.306C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr style="border:none;border-top:1px solid #333;margin:32px 0 18px 0;">
+        <div style="text-align:center;color:#bbb;font-size:15px;padding-bottom:18px;">
+            &copy; 2025 Saint Wedding Services. All rights reserved.
+        </div>
+    </footer>
+</html>

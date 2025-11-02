@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/jpeg" href="sade.jpg">
+    <meta charset="UTF-8" />
+    <title>SAINT WEDDING SERVICES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        :root {
+            --primary: #d4af37;
+            --primary-dark: #bfa133;
+            --ink: #7a5c2e;
+            --text: #7a5c2e;
+            --card: #fffbe9;
+            --line: #e5c97b;
+            --bg: #fffbe9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            text-decoration: none;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fffbe9 60%, #f9e7b3 100%);
+            color: var(--ink);
+            margin: 0;
+        }
+        header {
+            background-color: #fffbe9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 24px #d4af3733;
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+            transition: color .3s ease
+        }
+
+        nav a:hover {
+            color: var(--primary)
+        }
+
+        .dropdown {
+            position: relative;
+            margin-left: 10px
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform .2s ease;
+        }
+
+        /* Golden button styles */
+        .btn-primary, .btn-ghost, button {
+            background: linear-gradient(90deg, var(--primary) 60%, var(--primary-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            box-shadow: 0 4px 16px var(--primary-dark);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .btn-primary:hover, .btn-ghost:hover, button:hover {
+            background: linear-gradient(90deg, var(--primary-dark) 60%, var(--primary) 100%);
+            color: #fffbe9;
+            transform: translateY(-2px) scale(1.03);
+        }
+        
+
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: #fff
+        }
+        .contact-wrap {
+            max-width: 700px;
+            margin: 48px auto 32px auto;
+            background: var(--card);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px #d4af3733;
+            padding: 40px 32px 32px 32px;
+            border: 2px solid var(--primary);
+        }
+
+        .contact-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .contact-desc {
+            text-align: center;
+            color: var(--text);
+            font-size: 1.1em;
+            margin-bottom: 32px;
+        }
+
+        form {
+            display: grid;
+            gap: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            font-size: 1em;
+            background: #fbfbfb;
+            color: var(--ink);
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(90deg, var(--primary) 60%, var(--primary-dark) 100%);
+            color: #fffbe9;
+            border: none;
+            padding: 14px 0;
+            border-radius: 18px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #d4af3733;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(90deg, var(--primary-dark) 60%, var(--primary) 100%);
+            box-shadow: 0 8px 24px #d4af3733;
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        .contact-info {
+            margin-top: 36px;
+            text-align: center;
+            color: var(--text);
+            font-size: 1em;
+        }
+
+        .contact-info a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .success-msg {
+            text-align: center;
+            color: var(--primary);
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 0;
+        }
+
+        footer {
+            background-color: #fffbe9;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid var(--line);
+            font-size: 14px;
+            color: #bfa133;
+            margin-top: 40px;
+            box-shadow: 0 -2px 16px #d4af3733;
+        }
+
+        @media (max-width:700px) {
+            .contact-wrap {
+                padding: 18px 4vw 18px 4vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html">
+            <h1>SAINT WEDDING SERVICES</h1>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="auth-required">About</a>
+            <a href="services.html">Services</a>
+            <a href="packages.html">Packages</a>
+            <a href="choose.html">Shop</a>
+            <a href="contact.html">Contact</a>
+            <div class="dropdown">
+                <button id="menuBtn" title="Account Options" class="menu-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                        <path
+                            d="M20 10.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0-4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 8H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5" />
+                    </svg>
+                </button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <a href="login.html" id="loginOption">Log In</a>
+                    <a href="#" id="signoutOption">Sign Out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+    <script>
+    // Auto-fill name and email from localStorage if logged in
+    document.addEventListener('DOMContentLoaded', function() {
+        if (localStorage.getItem('loggedIn') === 'true') {
+            var name = localStorage.getItem('userName') || '';
+            var email = localStorage.getItem('userEmail') || '';
+            if (name) document.getElementById('name').value = name;
+            if (email) document.getElementById('email').value = email;
+        }
+    });
+    </script>
+        <div class="contact-wrap">
+            <div class="contact-title">Contact Us</div>
+            <div class="contact-desc">
+                We'd love to hear from you! Whether you have questions, want to book a consultation, or just say hello,
+                fill out the form below and our team will get back to you soon.
+            </div>
+            <form id="contactForm" autocomplete="off" novalidate>
+                <div>
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" maxlength="40" placeholder="Enter your name">
+                    <div id="nameError" style="color:#d72660;display:none;font-size:13px;margin-top:4px;"></div>
+                </div>
+                <div>
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" maxlength="60" placeholder="Enter your email">
+                    <div id="emailError" style="color:#d72660;display:none;font-size:13px;margin-top:4px;"></div>
+                </div>
+                <div>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" maxlength="500" placeholder="Type your message"></textarea>
+                    <div id="msgError" style="color:#d72660;display:none;font-size:13px;margin-top:4px;"></div>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+            </form>
+            <div id="successMsg" class="success-msg" style="display:none;">Thank you! Your message has been sent.</div>
+            <div class="contact-info">
+                <div>Or reach us directly:</div>
+                <div style="margin-top:8px;">
+                    <a href="tel:+959797911801">📞 +95 9797911801</a> &nbsp;|&nbsp;
+                    <a href="mailto:info@dreamwedding.com">✉️ info@dreamwedding.com</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Dropdown
+        document.getElementById("menuBtn").addEventListener("click", function () {
+            const menu = document.getElementById("dropdownMenu");
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+        });
+        window.addEventListener("click", function (e) {
+            if (!e.target.closest(".dropdown")) {
+                document.getElementById("dropdownMenu").style.display = "none";
+            }
+        });
+
+        // Auth gate (for both nav links + feature buttons)
+        function attachAuthGuards() {
+            document.querySelectorAll(".auth-required").forEach(link => {
+                link.addEventListener("click", function (e) {
+                    if (!localStorage.getItem("loggedIn")) {
+                        e.preventDefault();
+                        localStorage.setItem("redirectAfterLogin", this.getAttribute("href"));
+                        window.location.href = "login.html";
+                    }
+                });
+            });
+        }
+        attachAuthGuards();
+
+        // Contact form validation
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const msgInput = document.getElementById('message');
+        const submitBtn = document.getElementById('submitBtn');
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const msgError = document.getElementById('msgError');
+
+        // Auto-fill name and email if signed in
+        if (localStorage.getItem('loggedIn') === 'true') {
+            const storedName = localStorage.getItem('userName') || '';
+            const storedEmail = localStorage.getItem('userEmail') || '';
+            if (storedName) nameInput.value = storedName;
+            if (storedEmail) emailInput.value = storedEmail;
+        }
+
+        function nameIsValid() {
+            const v = nameInput.value.trim();
+            if (!v) { nameError.textContent = 'Name is required.'; nameError.style.display = 'block'; return false; }
+            if (v.length < 2) { nameError.textContent = 'Please enter a valid name.'; nameError.style.display = 'block'; return false; }
+            nameError.style.display = 'none'; return true;
+        }
+        function emailIsValid() {
+            const v = emailInput.value.trim();
+            if (!v) { emailError.textContent = 'Email is required.'; emailError.style.display = 'block'; return false; }
+            // Simple email pattern
+            const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!pattern.test(v)) { emailError.textContent = 'Please enter a valid email address.'; emailError.style.display = 'block'; return false; }
+            emailError.style.display = 'none'; return true;
+        }
+        function msgIsValid() {
+            const v = msgInput.value.trim();
+            if (!v || v.length < 5) { msgError.textContent = 'Message must be at least 5 characters.'; msgError.style.display = 'block'; return false; }
+            msgError.style.display = 'none'; return true;
+        }
+        function updateSubmitState() {
+            submitBtn.disabled = !(nameIsValid() && emailIsValid() && msgIsValid());
+        }
+
+        nameInput.addEventListener('blur', nameIsValid);
+        emailInput.addEventListener('blur', emailIsValid);
+        msgInput.addEventListener('blur', msgIsValid);
+
+        [nameInput, emailInput, msgInput].forEach(el => {
+            el.addEventListener('input', updateSubmitState);
+            el.addEventListener('change', updateSubmitState);
+        });
+
+        updateSubmitState();
+
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!nameIsValid() || !emailIsValid() || !msgIsValid()) {
+                updateSubmitState();
+                return;
+            }
+            alert('Thank you! Your message has been sent.');
+            window.location.href = 'index.html';
+        });
+
+        // Sign out logic
+        document.getElementById("signoutOption").addEventListener("click", function (e) {
+            e.preventDefault();
+            localStorage.removeItem("loggedIn");
+            localStorage.removeItem("redirectAfterLogin");
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+  <footer style="background:#181818c0;color:#fff;padding:38px 0 0 0;margin-top:40px;">
+        <div
+            style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;padding:0 24px 24px 24px;">
+            <div style="min-width:180px;">
+                <div style="font-size:1.3em;font-weight:bold;letter-spacing:1px;">Saint Wedding Services</div>
+                <div style="margin:8px 0 0 0;font-size:1em;color:#bbb;">Crafting Beautiful Moments</div>
+            </div>
+            <div style="display:flex;gap:48px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Quick Links</div>
+                    <div><a href="index.html" style="color:#fff;text-decoration:none;">Home</a></div>
+                    <div><a href="about.html" style="color:#fff;text-decoration:none;">About Us</a></div>
+                    <div><a href="services.html" style="color:#fff;text-decoration:none;">Services</a></div>
+                    <div><a href="packages.html" style="color:#fff;text-decoration:none;">Packages</a></div>
+                    <div><a href="choose.html" style="color:#fff;text-decoration:none;">Shop</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Support</div>
+                    <div><a href="contact.html" style="color:#fff;text-decoration:none;">Contact Us</a></div>
+                    <div><a href="booking.html" style="color:#fff;text-decoration:none;">Book Now</a></div>
+                    <div><a href="login.html" style="color:#fff;text-decoration:none;">Log In</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Resources</div>
+                    <div><a href="https://github.com/" target="_blank"
+                            style="color:#fff;text-decoration:none;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div style="min-width:180px;text-align:right;">
+                <div style="font-weight:700;margin-bottom:8px;">Follow Us</div>
+                <div style="display:flex;gap:14px;justify-content:flex-end;">
+                    <a href="https://t.me/jina_lavish" target="_blank" title="Telegram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M9.04 16.71l-.39 3.49c.56 0 .8-.24 1.09-.53l2.62-2.5 5.44 3.97c1 .55 1.72.26 1.97-.92l3.58-16.79c.33-1.54-.56-2.14-1.53-1.81L1.36 9.3c-1.5.58-1.48 1.41-.26 1.78l4.38 1.37 10.18-6.41c.48-.31.92-.14.56.2" />
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com/Yjinleo" target="_blank" title="Facebook" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M22.675 0h-21.35C.595 0 0 .595 0 1.326v21.348C0 23.405.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.405 24 24 23.405 24 22.674V1.326C24 .595 23.405 0 22.675 0" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Jina-Lavish" target="_blank" title="GitHub" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.304.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" title="Instagram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.981-.982 2.093-1.247 3.374-1.306C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.131 4.659.396 3.678 1.378c-.982.982-1.247 2.093-1.306 3.374C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.612.059 1.281.324 2.392 1.306 3.374.981.982 2.093 1.247 3.374 1.306C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.059 2.392-.324 3.374-1.306.982-.982 1.247-2.093 1.306-3.374.059-1.28.072-1.689.072-7.612 0-5.923-.013-6.332-.072-7.612-.059-1.281-.324-2.392-1.306-3.374-.981-.982-2.093-1.247-3.374-1.306C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr style="border:none;border-top:1px solid #333;margin:32px 0 18px 0;">
+        <div style="text-align:center;color:#bbb;font-size:15px;padding-bottom:18px;">
+            &copy; 2025 saint wedding services. All rights reserved.
+        </div>
+    </footer>
+</html>

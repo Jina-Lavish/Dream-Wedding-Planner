@@ -1,0 +1,1283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/jpeg" href="sade.jpg">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAINT WEDDING SERVICES</title>
+    <style>
+        /* Floating Book Icon */
+        .book-float-btn {
+            position: fixed;
+            top: 90px;
+            right: 38px;
+            z-index: 999;
+            background: #fffbe9cc;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px #d4af3733;
+            padding: 10px;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .book-float-btn:hover {
+            box-shadow: 0 8px 32px #d4af3733;
+            transform: scale(1.08);
+        }
+        :root {
+            --bg: #fffbe9;
+            --card: #fffbe9;
+            --primary: #d4af37;
+            --primary-dark: #bfa133;
+            --text: #7a5c2e;
+            --line: #e5c97b;
+            --shadow: 0 8px 32px rgba(212,175,55,0.13);
+        }
+
+        * {
+            text-decoration: none;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", Arial, sans-serif;
+            background: var(--bg);
+            color:  var(--text);
+            line-height: 1.6;
+        }
+
+         header {
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 50px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+            transition: color .3s ease
+        }
+
+        nav a:hover {
+            color: var(--primary)
+        }
+
+        .dropdown {
+            position: relative;
+            margin-left: 10px
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform .2s ease;
+        }
+        /* Elegant Card Grid */
+        .grid {
+            display: grid;
+            gap: 32px;
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 32px 2vw 0 2vw;
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 24px 18px 22px 18px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-7px) scale(1.03);
+            box-shadow: 0 16px 40px rgba(215, 38, 96, 0.16);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 14px;
+            background: #eee;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 12px rgba(215, 38, 96, 0.07);
+        }
+
+        .card h3 {
+            margin: 10px 0 6px;
+            font-size: 1.25em;
+            color: var(--primary-dark);
+            font-family: "Georgia", serif;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: var(--primary);
+            margin-top: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 32px;
+            background: linear-gradient(90deg, var(--primary) 60%, var(--primary-dark) 100%);
+            color: #fffbe9;
+            border-radius: 18px;
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+            font-size: 1.13rem;
+            letter-spacing: 1.2px;
+            border: 1.5px solid var(--primary);
+            box-shadow: 0 4px 16px var(--primary);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: var(--primary);
+            box-shadow: 0 8px 32px var(--primary-dark);
+            transform: scale(1.07);
+        }
+        .btn-primary, .btn-ghost, button {
+            background: linear-gradient(90deg, var(--primary) 60%, var(--primary-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            box-shadow: 0 4px 16px var(--primary-dark);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .btn-primary:hover, .btn-ghost:hover, button:hover {
+            background: linear-gradient(90deg, var(--primary-dark) 60%, var(--primary) 100%);
+            color: #fffbe9;
+            transform: translateY(-2px) scale(1.03);
+        }
+        
+
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: #fff
+        }
+
+        /* Painter Profile */
+        .painter-card {
+            text-align: center;
+            padding-top: 18px;
+        }
+
+        .painter-card img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            margin: 0 auto 12px;
+            display: block;
+            box-shadow: 0 2px 12px rgba(215, 38, 96, 0.1);
+        }
+
+        .painter-preview {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            justify-content: center;
+        }
+
+        .painter-preview img {
+            width: 54px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #eee;
+            transition: transform 0.3s;
+            cursor: pointer;
+            box-shadow: 0 1px 6px rgba(215, 38, 96, 0.09);
+        }
+
+        .painter-preview img:hover {
+            transform: scale(1.13);
+            box-shadow: 0 4px 16px rgba(215, 38, 96, 0.18);
+        }
+
+        /* Modal for preview */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 8px 32px rgba(215, 38, 96, 0.18);
+            max-width: 90vw;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-content img {
+            max-width: 420px;
+            max-height: 60vh;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(215, 38, 96, 0.13);
+        }
+
+        .modal-close {
+            margin-top: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 22px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(215, 38, 96, 0.13);
+        }
+
+        /* Decoration Styles */
+        .decor-card {
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: box-shadow 0.3s, transform 0.3s;
+            position: relative;
+        }
+
+        .decor-card img {
+            width: 200%;
+            height: 200px;
+            margin-top: 30px;
+            object-fit: cover;
+            border-radius: 14px 14px 0 0;
+            background: #eee;
+            transition: transform 0.4s;
+        }
+
+        .decor-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .decor-title {
+            font-size: 1.1em;
+            color: var(--primary-dark);
+            margin: 14px 0 4px 0;
+            font-family: "Georgia", serif;
+        }
+
+        .decor-amount {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .decor-btn {
+            margin-bottom: 18px;
+        }
+
+        /* Cart/Paper Section */
+        .paper {
+            max-width: 700px;
+            margin: 60px auto 40px auto;
+            background: var(--card);
+            border-radius: 28px;
+            box-shadow: 0 8px 40px rgba(215, 38, 96, 0.13),
+                0 1.5px 8px rgba(0, 0, 0, 0.04);
+            padding: 38px 32px 32px 32px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .paper-header {
+            padding-bottom: 18px;
+            border-bottom: 1px solid #f1f1f1;
+            margin-bottom: 18px;
+        }
+
+        .paper h3 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.3em;
+            font-family: "Georgia", serif;
+        }
+
+        .items {
+            margin-top: 18px;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #fafafa;
+            align-items: center;
+        }
+
+        .item-row .name {
+            font-weight: 700;
+            color: #222;
+        }
+
+        .item-row .price {
+            color: var(--primary-dark);
+            font-weight: 800;
+            text-align: right;
+            min-width: 76px;
+        }
+
+        .remove-btn {
+            border: 1px solid #ffe7ef;
+            background: #fff;
+            color: var(--primary);
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--primary-dark);
+            background: #fff5f8;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .muted {
+            color: #555;
+            font-size: 13px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Add these styles for carousel and time package */
+        .carousel-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            margin-bottom: 0;
+        }
+
+        .carousel-arrow {
+            background: none;
+            border: none;
+            border-radius: 50%;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            margin: 0 6px;
+            transition: background 0.2s;
+        }
+
+        .carousel-arrow:hover svg circle {
+            fill: #c57702;
+            opacity: 0.18;
+        }
+
+        .carousel-arrow:active svg path {
+            stroke: #a8671d;
+        }
+
+        .decor-img {
+            width: 260px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 14px;
+            background: #eee;
+            box-shadow: 0 2px 12px rgba(215, 38, 96, 0.07);
+            transition: transform 0.4s;
+        }
+
+        .time-card {
+            background: linear-gradient(135deg, #fff 70%, #f8f8f8 100%);
+            box-shadow: 0 8px 32px rgba(215, 38, 96, 0.1);
+            border-radius: 24px;
+            padding: 32px 18px 28px 18px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .time-card:hover {
+            transform: translateY(-7px) scale(1.04);
+            box-shadow: 0 16px 40px rgba(215, 38, 96, 0.16);
+        }
+
+        .time-img-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .time-img-wrap img {
+            width: 260px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 2px 12px rgba(215, 38, 96, 0.07);
+            background: #eee;
+            transition: transform 0.3s;
+        }
+
+        .time-card h3 {
+            color: var(--primary-dark);
+            font-family: "Georgia", serif;
+            font-size: 1.3em;
+            margin: 10px 0 6px 0;
+        }
+
+        .container{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            background-color: #e5c97b;
+            width: 100%;
+        }
+        .sticky-caption {
+        position: fixed;
+        top: 160px;
+        right: 10px;
+        background: #fffbe9cc;
+        color: #c0392b;
+        font-size: 1.08em;
+        font-weight: bold;
+        padding: 6px 30px;
+        border-radius: 18px;
+        box-shadow: 0 2px 8px #d4af3733;
+        z-index: 998;
+        text-align: center;
+        pointer-events: none;
+    }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Book Icon Button -->
+    <a href="booking.html" class="book-float-btn" title="Go to Booking Page">
+        <img src="../image/book-icon.svg" alt="Book" width="38" height="38" style="display:block;" />
+    </a>
+     <div class="sticky-caption">See Your Booking here!!</div>
+    <!-- Header -->
+    <header>
+        <a href="index.html">
+            <h1>SAINT WEDDING SERVICES</h1>
+        </a>
+       <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="auth-required">About</a>
+            <a href="services.html" class="auth-required">Services</a>
+            <a href="packages.html" class="auth-required">Packages</a>
+            <a href="choose.html" class="auth-required">Shop</a>
+            <a href="contact.html" class="auth-required">Contact</a>
+            <div class="dropdown">
+                <button id="menuBtn" title="Account Options" class="menu-btn">
+                    <span id="accountIcon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                            <path d="M20 10.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0-4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 8H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5" />
+                        </svg>
+                    </span>
+                </button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <a href="login.html" id="loginOption">Log In</a>
+                    <a href="index.html" id="signoutOption">Sign Out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+<div id="accountInfoBar" style="display:none;background:linear-gradient(90deg,#fffbe9 60%,#f9e7b3 100%);color:#bfa133;padding:10px 0 8px 0;text-align:center;font-size:1.13em;font-weight:600;letter-spacing:0.5px;"></div>
+
+    <!--
+    <nav class="container">
+        <div>
+            <h1>Package</h1>
+        </div>
+
+        <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html" class="auth-required">Services</a>
+        <a href="packages.html" class="auth-required">Packages</a>
+        <a href="choose.html" class="auth-required">Shop</a>
+        <a href="contact.html">Contact</a>
+        </div>
+    </nav>-->
+
+    <!-- Time Packages -->
+    <section>
+    <h2>Choose Your Time Package</h2>
+        <div class="grid">
+            <div class="card time-card">
+                <div class="time-img-wrap">
+                    <img src="../image/package/morning.jpg" alt="Morning" />
+                </div>
+                <h3>Morning Package</h3>
+                <p>Fresh & peaceful morning vibes for your special day.</p>
+                <p class="price">1,050,000MMK</p>
+                <button class="btn" data-name="Morning Package" data-price="500">
+                    Add to Cart
+                </button>
+            </div>
+            <div class="card time-card">
+                <div class="time-img-wrap">
+                    <img src="../image/package/evening.jpg" alt="Afternoon" />
+                </div>
+                <h3>Afternoon Package</h3>
+                <p>Celebrate with the warmth of the golden sun.</p>
+                <p class="price">1,470,000MMK</p>
+                <button class="btn" data-name="Afternoon Package" data-price="700">
+                    Add to Cart
+                </button>
+            </div>
+            <div class="card time-card">
+                <div class="time-img-wrap">
+                    <img src="../image/package/dinner.jpg" alt="Dinner" />
+                </div>
+                <h3>Dinner Package</h3>
+                <p>Romantic evening with stars and candlelights.</p>
+                <p class="price">2,100,000MMK</p>
+                <button class="btn" data-name="Dinner Package" data-price="1000">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Painter Section -->
+    <section>
+        <h2>Meet Our Painters</h2>
+        <div class="grid">
+            <div class="card painter-card">
+                <img src="../image/package/painter1.jpg" alt="Painter 1" style="width: 140px; height: 140px" />
+                <h3>Jina Lavish</h3>
+                <p>Age: 32 | Experience: 10 years</p>
+                <div class="painter-preview">
+                    <img src="../image/package/p1-1.jpg" alt="Preview 1" style="width: 80px; height: 80px" />
+                    <img src="../image/package/p1-2.jpg" alt="Preview 2" style="width: 80px; height: 80px" />
+                    <img src="../image/package/p1-3.jpg" alt="Preview 3" style="width: 80px; height: 80px" />
+                </div>
+                <p class="price">1,350,000MMK</p>
+                <button class="btn" data-name="Painter: Jina Lavish" data-price="300">
+                    Add to Cart
+                </button>
+            </div>
+            <div class="card painter-card">
+                <img src="../image/package/painter2.jpg" alt="Painter 2" style="width: 140px; height: 140px" />
+                <h3>Soe Meow</h3>
+                <p>Age: 29 | Experience: 8 years</p>
+                <div class="painter-preview">
+                    <img src="../image/package/p2-1.jpg" alt="Preview 1" style="width: 80px; height: 80px" />
+                    <img src="../image/package/p2-2.jpg" alt="Preview 2" style="width: 80px; height: 80px" />
+                    <img src="../image/package/p2-3.jpg" alt="Preview 3" style="width: 80px; height: 80px" />
+                </div>
+                <p class="price">1,260,000MMK</p>
+                <button class="btn" data-name="Painter: Soe Meow" data-price="350">
+                    Add to Cart
+                </button>
+            </div>
+            <div class="card painter-card">
+                <img src="../image/package/painter3.jpg" alt="Painter 3" style="width: 140px; height: 140px" />
+                <h3>Lyor</h3>
+                <p>Age: 35 | Experience: 12 years</p>
+                <div class="painter-preview">
+                    <img src="../image/package/p3-1.jpg" alt="Preview 1" style="width: 80px; height: 80px" />
+                    <img src="../image/package/p3-2.jpg" alt="Preview 2" style="width: 80px; height: 80px" />
+                    <img src="../image/package/p3-3.jpg" alt="Preview 3" style="width: 80px; height: 80px" />
+                </div>
+                <p class="price">1,470,000MMK</p>
+                <button class="btn" data-name="Painter: Lyor" data-price="400">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Decoration Section with Carousel -->
+    <section>
+        <h2>Decoration Styles</h2>
+        <div class="grid">
+            <div class="decor-card" data-images="[
+          '../image/decor/elegant1.jpg',
+          '../image/decor/elegant2.jpg',
+          '../image/decor/elegant3.jpg',
+          '../image/decor/elegant4.jpg',
+          '../image/decor/elegant5.jpg',
+          '../image/decor/elegant6.jpg'
+          ]">
+                <div class="carousel-wrap">
+                    <button class="carousel-arrow left" aria-label="Previous">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M15 6l-6 6 6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <!-- 6 images, only the first is visible by default -->
+                    <img class="decor-img" src="../image/package/e1.jpg" alt="Elegant" style="display: block" />
+                    <img class="decor-img" src="../image/package/e2.jpg" alt="Elegant" style="display: none" />
+                    <img class="decor-img" src="../image/package/e3.jpg" alt="Elegant" style="display: none" />
+                    <img class="decor-img" src="../image/package/e4.jpg" alt="Elegant" style="display: none" />
+                    <img class="decor-img" src="../image/package/e5.jpg" alt="Elegant" style="display: none" />
+                    <img class="decor-img" src="../image/package/e6.jpg" alt="Elegant" style="display: none" />
+                    <button class="carousel-arrow right" aria-label="Next">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M9 6l6 6-6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="decor-title">Elegant</div>
+                <div class="decor-amount">1,890,000MMK</div>
+                <button class="btn decor-btn" data-name="Decoration: Elegant" data-price="1,890,000">
+                    Add to Cart
+                </button>
+            </div>
+            <div class="decor-card" data-images="[
+          '../image/decor/elegant1.jpg',
+          '../image/decor/elegant2.jpg',
+          '../image/decor/elegant3.jpg',
+          '../image/decor/elegant4.jpg',
+          '../image/decor/elegant5.jpg',
+          '../image/decor/elegant6.jpg'
+          ]">
+                <div class="carousel-wrap">
+                    <button class="carousel-arrow left" aria-label="Previous">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M15 6l-6 6 6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <!-- 6 images, only the first is visible by default -->
+                    <img class="decor-img" src="../image/package/f1.jpg" alt="Floral" style="display: block" />
+                    <img class="decor-img" src="../image/package/f2.jpg" alt="Floral" style="display: none" />
+                    <img class="decor-img" src="../image/package/f3.jpg" alt="Floral" style="display: none" />
+                    <img class="decor-img" src="../image/package/f4.jpg" alt="Floral" style="display: none" />
+                    <img class="decor-img" src="../image/package/f5.jpg" alt="Floral" style="display: none" />
+                    <img class="decor-img" src="../image/package/f6.jpg" alt="Floral" style="display: none" />
+                    <button class="carousel-arrow right" aria-label="Next">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M9 6l6 6-6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="decor-title">Floral</div>
+                <div class="decor-amount">1,890,000MMK</div>
+                <button class="btn decor-btn" data-name="Decoration: Floral" data-price="1,890,000">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="decor-card" 
+            data-images='["../image/decor/elegant1.jpg",
+          "../image/decor/elegant2.jpg","../image/decor/elegant3.jpg",
+          "../image/decor/elegant4.jpg",
+          "../image/decor/elegant5.jpg",
+          "../image/decor/elegant6.jpg"]'>
+                <div class="carousel-wrap">
+                    <button class="carousel-arrow left" aria-label="Previous">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M15 6l-6 6 6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <!-- 6 images, only the first is visible by default -->
+                    <img class="decor-img" src="../image/package/c1.jpg" alt="Classic" style="display: block" />
+                    <img class="decor-img" src="../image/package/c2.jpg" alt="Classic" style="display: none" />
+                    <img class="decor-img" src="../image/package/c3.jpg" alt="Classic" style="display: none" />
+                    <img class="decor-img" src="../image/package/c4.jpg" alt="Classic" style="display: none" />
+                    <img class="decor-img" src="../image/package/c5.jpg" alt="Classic" style="display: none" />
+                    <img class="decor-img" src="../image/package/c6.jpg" alt="Classic" style="display: none" />
+                    <button class="carousel-arrow right" aria-label="Next">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M9 6l6 6-6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="decor-title">Classic</div>
+                <div class="decor-amount">1,890,000MMK</div>
+                <button class="btn decor-btn" data-name="Decoration: Classic" data-price="1,890,000">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="decor-card" data-images='["../image/decor/elegant1.jpg",
+          "../image/decor/elegant2.jpg",
+          "../image/decor/elegant3.jpg
+          image/decor/elegant4.jpg",
+          "../image/decor/elegant5.jpg",
+          "../image/decor/elegant6.jpg"]'>
+                <div class="carousel-wrap">
+                    <button class="carousel-arrow left" aria-label="Previous">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M15 6l-6 6 6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <!-- 6 images, only the first is visible by default -->
+                    <img class="decor-img" src="../image/package/m1.jpg" alt="Modern" style="display: block" />
+                    <img class="decor-img" src="../image/package/m2.jpg" alt="Modern" style="display: none" />
+                    <img class="decor-img" src="../image/package/m3.jpg" alt="Modern" style="display: none" />
+                    <img class="decor-img" src="../image/package/m4.jpg" alt="Modern" style="display: none" />
+                    <img class="decor-img" src="../image/package/m5.jpg" alt="Modern" style="display: none" />
+                    <img class="decor-img" src="../image/package/m6.jpg" alt="Modern" style="display: none" />
+                    <button class="carousel-arrow right" aria-label="Next">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M9 6l6 6-6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="decor-title">Modern</div>
+                <div class="decor-amount">1,890,000MMK</div>
+                <button class="btn decor-btn" data-name="Decoration: Modern" data-price="1,890,000">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="decor-card"
+             data-images="['../image/decor/elegant1.jpg',
+          '../image/decor/elegant2.jpg',
+          '../image/decor/elegant3.jpg',
+          '../image/decor/elegant4.jpg',
+          '../image/decor/elegant5.jpg',
+          '../image/decor/elegant6.jpg']">
+                <div class="carousel-wrap">
+                    <button class="carousel-arrow left" aria-label="Previous">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M15 6l-6 6 6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <!-- 6 images, only the first is visible by default -->
+                    <img class="decor-img" src="../image/package/mt1.jpg" alt="Mountain" style="display: block" />
+                    <img class="decor-img" src="../image/package/mt2.jpg" alt="Mountain" style="display: none" />
+                    <img class="decor-img" src="../image/package/mt3.jpg" alt="Mountain" style="display: none" />
+                    <img class="decor-img" src="../image/package/mt4.jpg" alt="Mountain" style="display: none" />
+                    <img class="decor-img" src="../image/package/mt5.jpg" alt="Mountain" style="display: none" />
+                    <img class="decor-img" src="../image/package/mt6.jpg" alt="Mountain" style="display: none" />
+                    <button class="carousel-arrow right" aria-label="Next">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M9 6l6 6-6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="decor-title">Mountain</div>
+                <div class="decor-amount">1,890,000MMK</div>
+                <button class="btn decor-btn" data-name="Decoration: Mountain" data-price="600">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="decor-card" data-images='["../image/decor/elegant1.jpg",
+          "../image/decor/elegant2.jpg",
+          "../image/decor/elegant3.jpg",
+          "../image/decor/elegant4.jpg",
+          "../image/decor/elegant5.jpg",
+          "../image/decor/elegant6.jpg"]'>
+                <div class="carousel-wrap">
+                    <button class="carousel-arrow left" aria-label="Previous">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M15 6l-6 6 6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <!-- 6 images, only the first is visible by default -->
+                    <img class="decor-img" src="../image/package/g1.jpg" alt="Garden
+                    " style="display: block" />
+                    <img class="decor-img" src="../image/package/g2.jpg" alt="Garden
+                    " style="display: none" />
+                    <img class="decor-img" src="../image/package/g3.jpg" alt="Garden
+                    " style="display: none" />
+                    <img class="decor-img" src="../image/package/g4.jpg" alt="Garden
+                    " style="display: none" />
+                    <img class="decor-img" src="../image/package/g5.jpg" alt="Garden
+                    " style="display: none" />
+                    <img class="decor-img" src="../image/package/g6.jpg" alt="Garden
+                    " style="display: none" />
+                    <button class="carousel-arrow right" aria-label="Next">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M9 6l6 6-6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="decor-title">Garden</div>
+                <div class="decor-amount">1,890,000MMK</div>
+                <button class="btn decor-btn" data-name="Decoration: Garden" data-price="1,890,000">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="decor-card" data-images='["../image/decor/elegant1.jpg",
+          "../image/decor/elegant2.jpg",
+          "../image/decor/elegant3.jpg",
+          "../image/decor/elegant4.jpg",
+          "../image/decor/elegant5.jpg",
+          "../image/decor/elegant6.jpg"]'>
+                <div class="carousel-wrap">
+                    <button class="carousel-arrow left" aria-label="Previous">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M15 6l-6 6 6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <!-- 6 images, only the first is visible by default -->
+                    <img class="decor-img" src="../image/package/b1.jpg" alt="Beach" style="display: block" />
+                    <img class="decor-img" src="../image/package/b2.jpg" alt="Beach" style="display: none" />
+                    <img class="decor-img" src="../image/package/b3.jpg" alt="Beach" style="display: none" />
+                    <img class="decor-img" src="../image/package/b4.jpg" alt="Beach" style="display: none" />
+                    <img class="decor-img" src="../image/package/b5.jpg" alt="Beach" style="display: none" />
+                    <img class="decor-img" src="../image/package/b6.jpg" alt="Beach" style="display: none" />
+                    <button class="carousel-arrow right" aria-label="Next">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M9 6l6 6-6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="decor-title">Beach</div>
+                <div class="decor-amount">1,890,000MMK</div>
+                <button class="btn decor-btn" data-name="Decoration: Beach" data-price="1,890,000">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="decor-card" data-images='["../image/decor/elegant1.jpg",
+          "../image/decor/elegant2.jpg",
+          "../image/decor/elegant3.jpg",
+          "../image/decor/elegant4.jpg",
+          "../image/decor/elegant5.jpg",
+          "../image/decor/elegant6.jpg"]'>
+                <div class="carousel-wrap">
+                    <button class="carousel-arrow left" aria-label="Previous">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M15 6l-6 6 6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <!-- 6 images, only the first is visible by default -->
+                    <img class="decor-img" src="../image/package/fe1.jpg" alt="Forest" style="display: block" />
+                    <img class="decor-img" src="../image/package/fe2.jpg" alt="Forest" style="display: none" />
+                    <img class="decor-img" src="../image/package/fe3.jpg" alt="Forest" style="display: none" />
+                    <img class="decor-img" src="../image/package/fe4.jpg" alt="Forest" style="display: none" />
+                    <img class="decor-img" src="../image/package/fe5.jpg" alt="Forest" style="display: none" />
+                    <img class="decor-img" src="../image/package/fe6.jpg" alt="Forest" style="display: none" />
+                    <button class="carousel-arrow right" aria-label="Next">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M9 6l6 6-6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="decor-title">Forest</div>
+                <div class="decor-amount">1,890,000MMK</div>
+                <button class="btn decor-btn" data-name="Decoration: Forest" data-price="1,890,000">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="decor-card" data-images='["../image/decor/elegant1.jpg",
+          "../image/decor/elegant2.jpg",
+          "../image/decor/elegant3.jpg",
+          "../image/decor/elegant4.jpg",
+          "../image/decor/elegant5.jpg",
+          "../image/decor/elegant6.jpg"]'>
+                <div class="carousel-wrap">
+                    <button class="carousel-arrow left" aria-label="Previous">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M15 6l-6 6 6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <!-- 6 images, only the first is visible by default -->
+                    <img class="decor-img" src="../image/package/h1.jpg" alt="Hotel" style="display: none" />
+                    <img class="decor-img" src="../image/package/h2.jpg" alt="Hotel" style="display: none" />
+                    <img class="decor-img" src="../image/package/h3.jpg" alt="Hotel" style="display: none" />
+                    <img class="decor-img" src="../image/package/h4.jpg" alt="Hotel" style="display: block" />
+                    <img class="decor-img" src="../image/package/h5.jpg" alt="Hotel" style="display: none" />
+                    <img class="decor-img" src="../image/package/h6.jpg" alt="Hotel" style="display: none" />
+                    <button class="carousel-arrow right" aria-label="Next">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="12" fill="#d72660" opacity="0.12" />
+                            <path d="M9 6l6 6-6 6" stroke="#d72660" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="decor-title">Hotel</div>
+                <div class="decor-amount">1,890,000MMK</div>
+                <button class="btn decor-btn" data-name="Decoration: Hotel" data-price="1,890,000">
+                    Add to Cart
+                </button>
+            </div>
+
+            <!-- Add more decor-card blocks as needed, with 5 images per card -->
+        </div>
+    </section>
+
+    <!-- Elegant Cart/Paper Section -->
+    <div class="paper" id="paper">
+        <div class="paper-header">
+            <h3>Your Selected Packages</h3>
+        </div>
+        <div id="itemsWrap" class="items"></div>
+        <div id="totalWrap" class="total-row" style="display: none">
+            <div>Total</div>
+            <div id="totalAmount">MMK</div>
+            <div class="muted" style="padding: 10px 12px 16px 12px">
+                Add items from the packages above. Your selections will be saved
+                automatically.
+            </div>
+        </div>
+
+            <div style="text-align:center; margin: 24px 0 0 0;">
+                <a href="booking.html" class="btn" style="
+                    background: linear-gradient(90deg, #ffe082 60%, #bfa133 100%);
+                    color: #6d4c00;
+                    font-weight: bold;
+                    border: none;
+                    border-radius: 8px;
+                    padding: 12px 32px;
+                    font-size: 1.1em;
+                    box-shadow: 0 2px 8px rgba(191,161,51,0.10);
+                    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+                    cursor: pointer;
+                    text-decoration: none;
+                    display: inline-block;
+                "
+                >Go to booking page</a>
+            </div>
+
+        <!-- Modal for painter preview -->
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <img id="modalImg" src="#" alt="Preview" />
+                <button class="modal-close" id="modalClose">Close</button>
+            </div>
+        </div>
+
+        <script>
+            // Cart logic
+            function loadCart() {
+                try {
+                    const raw = localStorage.getItem("paperCart");
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+            function saveCart(items) {
+                localStorage.setItem("paperCart", JSON.stringify(items));
+            }
+            let cartItems = loadCart();
+
+            function formatPrice(p) {
+                if (typeof p === "number") return p.toLocaleString() + " MMK";
+                const n = Number(p);
+                if (!isNaN(n)) return n.toLocaleString() + " MMK";
+                return String(p);
+            }
+            function renderItems() {
+                const itemsWrap = document.getElementById("itemsWrap");
+                const totalWrap = document.getElementById("totalWrap");
+                const totalAmount = document.getElementById("totalAmount");
+                itemsWrap.innerHTML = "";
+                if (!cartItems || cartItems.length === 0) {
+                    itemsWrap.innerHTML =
+                        '<div class="muted">No items yet. Add from above.</div>';
+                    totalWrap.style.display = "none";
+                    return;
+                }
+                let total = 0;
+                cartItems.forEach((it, idx) => {
+                    const row = document.createElement("div");
+                    row.className = "item-row";
+                    const nameDiv = document.createElement("div");
+                    nameDiv.className = "name";
+                    nameDiv.textContent = it.name || "Item " + (idx + 1);
+                    const priceDiv = document.createElement("div");
+                    priceDiv.className = "price";
+                    const priceNum =
+                        typeof it.price === "number" ? it.price : Number(it.price || 0);
+                    priceDiv.textContent = formatPrice(priceNum);
+                    const remove = document.createElement("button");
+                    remove.className = "remove-btn";
+                    remove.textContent = "Remove";
+                    remove.addEventListener("click", () => {
+                        cartItems.splice(idx, 1);
+                        saveCart(cartItems);
+                        renderItems();
+                    });
+                    row.appendChild(nameDiv);
+                    row.appendChild(priceDiv);
+                    row.appendChild(remove);
+                    itemsWrap.appendChild(row);
+                    total += isNaN(priceNum) ? 0 : priceNum;
+                });
+                totalAmount.textContent = formatPrice(total);
+                totalWrap.style.display = "flex";
+            }
+            renderItems();
+
+            // Custom alert box
+            // showAlert removed
+
+            // Add to Cart logic
+            document.querySelectorAll(".btn").forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    // Check if user is logged in
+                    const loggedIn = localStorage.getItem("loggedIn");
+                    if (!loggedIn) {
+                        // Redirect to login page with redirectAfterLogin
+                        window.location.href = "login.html?redirectAfterLogin=packages.html";
+                        return;
+                    }
+                    const name = this.getAttribute("data-name");
+                    // Get price from the price text (shown under the image)
+                    let priceText = this.parentElement.querySelector('.price, .decor-amount');
+                    if (!priceText) priceText = this.parentElement.querySelector('.decor-amount');
+                    const price = parseInt((priceText ? priceText.textContent : this.getAttribute('data-price')).replace(/[^\d]/g, ""), 10);
+
+                    // Determine type by name prefix
+                    let type = '';
+                    let rowSelector = '';
+                    if (name.includes('Package')) { type = 'time'; rowSelector = '.time-card .btn'; }
+                    else if (name.includes('Painter')) { type = 'painter'; rowSelector = '.painter-card .btn'; }
+                    else if (name.includes('Decoration')) { type = 'decoration'; rowSelector = '.decor-card .btn'; }
+                    else { type = 'other'; rowSelector = ''; }
+
+                    // Only allow one per type
+                    let prevIdx = cartItems.findIndex(it => it.type === type);
+                    if (prevIdx !== -1) {
+                        if (!confirm('You have already selected a ' + type + ' package. Selecting this will replace your previous choice. Continue?')) return;
+                        cartItems.splice(prevIdx, 1);
+                    }
+                    cartItems.push({ type, name, price });
+                    saveCart(cartItems);
+                    renderItems();
+                    // Show 'Added to Cart' feedback and Cancel button
+                    this.style.display = 'inline-block';
+                    this.textContent = 'Added to Cart';
+                    this.disabled = true;
+                    // Disable other buttons in the same row
+                    if (rowSelector) {
+                        document.querySelectorAll(rowSelector).forEach(b => {
+                            if (b !== this) {
+                                b.disabled = true;
+                            }
+                        });
+                    }
+                    let cancelBtn = this.parentElement.querySelector('.cancel-btn');
+                    if (!cancelBtn) {
+                        cancelBtn = document.createElement('button');
+                        cancelBtn.className = 'cancel-btn';
+                        cancelBtn.textContent = 'Cancel';
+                        cancelBtn.style.cssText = 'margin-left:10px;padding:0.5em 1.2em;background:#d72660;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;vertical-align:middle;';
+                        this.parentElement.appendChild(cancelBtn);
+                    }
+                    cancelBtn.style.display = 'inline-block';
+                    cancelBtn.onclick = () => {
+                        // Remove from cart
+                        let idx = cartItems.findIndex(it => it.type === type);
+                        if (idx !== -1) {
+                            cartItems.splice(idx, 1);
+                            saveCart(cartItems);
+                            renderItems();
+                        }
+                        this.textContent = 'Add to Cart';
+                        this.disabled = false;
+                        // Re-enable other buttons in the same row
+                        if (rowSelector) {
+                            document.querySelectorAll(rowSelector).forEach(b => {
+                                b.disabled = false;
+                            });
+                        }
+                        cancelBtn.style.display = 'none';
+                    };
+                });
+            });
+
+            // Painter preview modal
+            document.querySelectorAll(".painter-preview img").forEach((img) => {
+                img.addEventListener("click", function () {
+                    const modal = document.getElementById("modal");
+                    const modalImg = document.getElementById("modalImg");
+                    modalImg.src = this.src;
+                    modal.style.display = "flex";
+                });
+            });
+            document.getElementById("modalClose").onclick = function () {
+                document.getElementById("modal").style.display = "none";
+                document.getElementById("modalImg").src = "";
+            };
+            document.getElementById("modal").onclick = function (e) {
+                if (e.target === this) {
+                    this.style.display = "none";
+                    document.getElementById("modalImg").src = "";
+                }
+            };
+
+            // Carousel logic for decoration cards
+            document.querySelectorAll(".decor-card").forEach(function (card) {
+                const imgs = card.querySelectorAll(".decor-img");
+                let idx = 0;
+                function showImg(i) {
+                    imgs.forEach(
+                        (img, j) => (img.style.display = j === i ? "block" : "none")
+                    );
+                }
+                showImg(idx);
+                card.querySelector(".carousel-arrow.left").onclick = function (e) {
+                    e.stopPropagation();
+                    idx = (idx - 1 + imgs.length) % imgs.length;
+                    showImg(idx);
+                };
+                card.querySelector(".carousel-arrow.right").onclick = function (e) {
+                    e.stopPropagation();
+                    idx = (idx + 1) % imgs.length;
+                    showImg(idx);
+                };
+            });
+        </script>
+</body>
+</html>

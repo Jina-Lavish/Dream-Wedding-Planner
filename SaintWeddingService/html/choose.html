@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/jpeg" href="sade.jpg">
+    <meta charset="UTF-8" />
+    <title>SAINT WEDDING SERVICES</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Booking Summary Modal */
+        .booking-modal-bg {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.18);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .booking-modal-bg.active {
+            display: flex;
+        }
+        .booking-modal {
+            background: #fffbe9;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px #d4af3733;
+            padding: 2.2rem 2.5rem 1.5rem 2.5rem;
+            min-width: 340px;
+            max-width: 95vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .booking-modal h2 {
+            color: #d4af37;
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        .booking-modal .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 1.5rem;
+            color: #bfa133;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .booking-summary-list {
+            margin-bottom: 1.2rem;
+        }
+        .booking-summary-list li {
+            margin-bottom: 0.7rem;
+            font-size: 1.08rem;
+            color: #7a5c2e;
+        }
+        .booking-summary-total {
+            font-weight: bold;
+            color: #d4af37;
+            font-size: 1.15rem;
+            text-align: right;
+            margin-top: 1.2rem;
+        }
+        /* Floating Book Icon */
+        .book-float-btn {
+            position: fixed;
+            top: 90px;
+            right: 38px;
+            z-index: 999;
+            background: #fffbe9cc;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px #d4af3733;
+            padding: 10px;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .book-float-btn:hover {
+            box-shadow: 0 8px 32px #d4af3733;
+            transform: scale(1.08);
+        }
+        :root {
+            --primary: #d4af37;
+            --primary-dark: #bfa133;
+            --bg: #fffbe9;
+            --card: #fff8e1;
+            --line: #e0c97f;
+            --text-dark: #7a5c2e;
+            --text-light: #bfa133;
+            --shadow: 0 8px 20px rgba(212, 175, 55, 0.10);
+        }
+
+        * {
+            text-decoration: none;
+            list-style-type: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-dark);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+header {
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 13px
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+            transition: color .3s ease
+        }
+
+        nav a:hover {
+            color: var(--primary)
+        }
+
+        .dropdown {
+            position: relative;
+            margin-left: 10px
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform .2s ease;
+        }
+
+        /* Golden button styles */
+        .btn-primary, .btn-ghost, button {
+            background: linear-gradient(90deg, var(--primary) 60%, var(--primary-dark) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            box-shadow: 0 4px 16px var(--primary-dark);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .btn-primary:hover, .btn-ghost:hover, button:hover {
+            background: linear-gradient(90deg, var(--primary-dark) 60%, var(--primary) 100%);
+            color: #fffbe9;
+            transform: translateY(-2px) scale(1.03);
+        }
+        
+
+        .menu-btn svg {
+            fill: var(--primary);
+            transition: fill .3s ease
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1)
+        }
+
+        .menu-btn:hover svg {
+            fill: var(--primary-dark)
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 35px;
+            background-color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            min-width: 160px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            z-index: 60;
+            overflow: hidden
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 14px;
+            color: #333;
+            text-decoration: none;
+            transition: .25s
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: #fff
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 48px auto 0 auto;
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 44px 32px 38px 32px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            color: var(--primary-dark);
+            margin-bottom: 38px;
+            letter-spacing: 0.5px;
+        }
+
+        .choose-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 0;
+        }
+
+        .choose-card {
+            background: var(--card);
+            color: var(--primary-dark);
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(212, 175, 55, 0.09);
+            width: 240px;
+            padding: 38px 18px 28px 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform .18s, box-shadow .18s, border-color .18s;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .choose-card.selected {
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.18);
+            transform: scale(1.04);
+            border: 2px solid var(--primary);
+            background: linear-gradient(135deg, #fff8e1 80%, #fffbe9 100%);
+        }
+
+        .choose-card svg {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 18px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            /* Gold accent for SVGs */
+            filter: drop-shadow(0 0 2px #d4af37);
+        }
+
+        .choose-card h2 {
+            font-size: 1.18rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            color: var(--primary-dark);
+            text-shadow: 0 1px 6px #fffbe9;
+        }
+
+        .choose-card p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        .choose-card:focus {
+            outline: 2px solid var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px 0 16px 0;
+            background: var(--card);
+            border-top: 1px solid var(--line);
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin-top: auto;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 24px 8px 18px 8px;
+            }
+
+            .choose-row {
+                flex-direction: column;
+                gap: 24px;
+                align-items: center;
+            }
+
+            .choose-card {
+                width: 90vw;
+                max-width: 320px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 18px 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        .sticky-caption {
+        position: fixed;
+        top: 160px;
+        right: 10px;
+        background: #fffbe9cc;
+        color: #c0392b;
+        font-size: 1.08em;
+        font-weight: bold;
+        padding: 6px 30px;
+        border-radius: 18px;
+        box-shadow: 0 2px 8px #d4af3733;
+        z-index: 998;
+        text-align: center;
+        pointer-events: none;
+    }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Book Icon Button -->
+    <button class="book-float-btn" id="openBookingSummary" title="Show Booking Summary">
+        <img src="../image/book-icon.svg" alt="Book" width="38" height="38" style="display:block;" />
+    </button>
+     <div class="sticky-caption">See Your Booking here!!</div>
+    <!-- Booking Summary Modal -->
+    <div class="booking-modal-bg" id="bookingModalBg">
+        <div class="booking-modal">
+            <button class="close-btn" id="closeBookingModal" title="Close">&times;</button>
+            <h2>Your Booking Summary</h2>
+            <ul class="booking-summary-list" id="bookingSummaryList"></ul>
+            <div class="booking-summary-total" id="bookingSummaryTotal"></div>
+        </div>
+    </div>
+    <header>
+        <a href="index.html">
+            <h1>SAINT WEDDING SERVICES</h1>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="auth-required">About</a>
+            <a href="services.html">Services</a>
+            <a href="packages.html">Packages</a>
+            <a href="choose.html">Shop</a>
+            <a href="contact.html">Contact</a>
+            <div class="dropdown">
+                <button id="menuBtn" title="Account Options" class="menu-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                        <path
+                            d="M20 10.75H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0-4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 8H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5m0 4H4a.75.75 0 0 1 0-1.5h16a.75.75 0 0 1 0 1.5" />
+                    </svg>
+                </button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <a href="login.html" id="loginOption">Log In</a>
+                    <a href="#" id="signoutOption">Sign Out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="section-title">Select your preferred accessories style</div>
+        <div class="choose-row">
+            <div class="choose-card" id="eastCard" tabindex="0">
+                <svg viewBox="0 0 70 70" fill="none">
+                    <circle cx="35" cy="35" r="33" fill="#fff" stroke="#e63973" stroke-width="4" />
+                    <path d="M35 20 L45 35 L35 50 L25 35 Z"  fill="#e63973" />
+                    <circle cx="35" cy="35" r="7" fill="#b32b5a" />
+                </svg>
+                <h2>Eastern Accessories</h2>
+                <p>Traditional jewelry, hairpieces, and attire for an authentic Eastern wedding look.</p>
+            </div>
+            <div class="choose-card" id="westCard" tabindex="0">
+                <svg viewBox="0 0 70 70" fill="none">
+                    <circle cx="35" cy="35" r="33" fill="#fff" stroke="#e63973" stroke-width="4" />
+                    <rect x="22" y="22" width="26" height="26" rx="8" fill="#e63973" />
+                    <circle cx="35" cy="35" r="7" fill="#fff" stroke="#b32b5a" stroke-width="2" />
+                </svg>
+                <h2>Western Accessories</h2>
+                <p>Elegant bridal jewelry, veils, and luxury accessories for a classic Western style.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Dream Wedding Planner. All rights reserved.
+    </footer>
+
+    <script>
+
+        // Booking Summary Modal Logic
+        const openBookingSummary = document.getElementById('openBookingSummary');
+        const bookingModalBg = document.getElementById('bookingModalBg');
+        const closeBookingModal = document.getElementById('closeBookingModal');
+        const bookingSummaryList = document.getElementById('bookingSummaryList');
+        const bookingSummaryTotal = document.getElementById('bookingSummaryTotal');
+
+        openBookingSummary.addEventListener('click', function() {
+            renderBookingSummary();
+            bookingModalBg.classList.add('active');
+        });
+        closeBookingModal.addEventListener('click', function() {
+            bookingModalBg.classList.remove('active');
+        });
+        bookingModalBg.addEventListener('click', function(e) {
+            if (e.target === bookingModalBg) bookingModalBg.classList.remove('active');
+        });
+
+        function renderBookingSummary() {
+            // Example: get selections from localStorage
+            let summary = [];
+            let total = 0;
+
+            // Example: Package
+            const selectedPackage = localStorage.getItem('selectedPackage');
+            if (selectedPackage) {
+                const pkg = JSON.parse(selectedPackage);
+                summary.push(`Package: <b>${pkg.name}</b> - $${pkg.price}`);
+                total += Number(pkg.price);
+            }
+            // Example: Honeymoon
+            const honeymoon = localStorage.getItem('honeymoon');
+            if (honeymoon) {
+                const h = JSON.parse(honeymoon);
+                summary.push(`Honeymoon: <b>${h.name}</b> - $${h.price}`);
+                total += Number(h.price);
+            }
+            // Example: Photographer
+            const photographer = localStorage.getItem('photographer');
+            if (photographer) {
+                const p = JSON.parse(photographer);
+                summary.push(`Photographer: <b>${p.name}</b> - $${p.price}`);
+                total += Number(p.price);
+            }
+            // Example: Shop Cart
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart.length > 0) {
+                cart.forEach(item => {
+                    summary.push(`Shop: <b>${item.name}</b> x${item.qty} - $${item.price * item.qty}`);
+                    total += Number(item.price) * Number(item.qty);
+                });
+            }
+            // Example: Accessories Style
+            const accessoriesStyle = localStorage.getItem('accessoriesStyle');
+            if (accessoriesStyle) {
+                summary.push(`Accessories Style: <b>${accessoriesStyle.charAt(0).toUpperCase() + accessoriesStyle.slice(1)}</b>`);
+            }
+            // Example: Food & Guest
+            const foodGuest = localStorage.getItem('foodGuest');
+            if (foodGuest) {
+                const fg = JSON.parse(foodGuest);
+                summary.push(`Food & Guest: <b>${fg.menu}</b> - $${fg.price}`);
+                total += Number(fg.price);
+            }
+
+            if (summary.length === 0) {
+                bookingSummaryList.innerHTML = '<li>No selections yet.</li>';
+                bookingSummaryTotal.textContent = '';
+            } else {
+                bookingSummaryList.innerHTML = summary.map(s => `<li>${s}</li>`).join('');
+                bookingSummaryTotal.textContent = 'Total: $' + total;
+            }
+        }
+        // Dropdown toggle
+        document.getElementById("menuBtn").addEventListener("click", function () {
+            const menu = document.getElementById("dropdownMenu");
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+        });
+
+        window.addEventListener("click", function (e) {
+            if (!e.target.closest(".dropdown")) {
+                document.getElementById("dropdownMenu").style.display = "none";
+            }
+        });
+
+        // Auth guard for protected links
+        function attachAuthGuards() {
+            document.querySelectorAll(".auth-required").forEach(link => {
+                link.addEventListener("click", function (e) {
+                    if (!localStorage.getItem("loggedIn")) {
+                        e.preventDefault();
+                        localStorage.setItem("redirectAfterLogin", this.getAttribute("href"));
+                        window.location.href = "login.html";
+                    }
+                });
+            });
+        }
+        attachAuthGuards();
+
+        // Selection logic
+        const eastCard = document.getElementById('eastCard');
+        const westCard = document.getElementById('westCard');
+
+        function selectCard(card) {
+            eastCard.classList.remove('selected');
+            westCard.classList.remove('selected');
+            card.classList.add('selected');
+            setTimeout(() => {
+                if (card.id === 'eastCard') {
+                    localStorage.setItem('accessoriesStyle', 'eastern');
+                    window.location.href = 'shop.html';
+                } else {
+                    localStorage.setItem('accessoriesStyle', 'western');
+                    window.location.href = 'wshop.html';
+                }
+            }, 250);
+        }
+
+        eastCard.addEventListener('click', () => selectCard(eastCard));
+        westCard.addEventListener('click', () => selectCard(westCard));
+        eastCard.addEventListener('keydown', e => { if (e.key === 'Enter') selectCard(eastCard); });
+        westCard.addEventListener('keydown', e => { if (e.key === 'Enter') selectCard(westCard); });
+    </script>
+</body>
+  <footer style="background:#181818c0;color:#fff;padding:38px 0 0 0;margin-top:40px;">
+        <div
+            style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;padding:0 24px 24px 24px;">
+            <div style="min-width:180px;">
+                <div style="font-size:1.3em;font-weight:bold;letter-spacing:1px;">Saint Wedding Services</div>
+                <div style="margin:8px 0 0 0;font-size:1em;color:#bbb;">Crafting Beautiful Moments</div>
+            </div>
+            <div style="display:flex;gap:48px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Quick Links</div>
+                    <div><a href="index.html" style="color:#fff;text-decoration:none;">Home</a></div>
+                    <div><a href="about.html" style="color:#fff;text-decoration:none;">About Us</a></div>
+                    <div><a href="services.html" style="color:#fff;text-decoration:none;">Services</a></div>
+                    <div><a href="packages.html" style="color:#fff;text-decoration:none;">Packages</a></div>
+                    <div><a href="choose.html" style="color:#fff;text-decoration:none;">Shop</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Support</div>
+                    <div><a href="contact.html" style="color:#fff;text-decoration:none;">Contact Us</a></div>
+                    <div><a href="booking.html" style="color:#fff;text-decoration:none;">Book Now</a></div>
+                    <div><a href="login.html" style="color:#fff;text-decoration:none;">Log In</a></div>
+                </div>
+                <div>
+                    <div style="font-weight:700;margin-bottom:8px;">Resources</div>
+                    <div><a href="https://github.com/" target="_blank"
+                            style="color:#fff;text-decoration:none;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div style="min-width:180px;text-align:right;">
+                <div style="font-weight:700;margin-bottom:8px;">Follow Us</div>
+                <div style="display:flex;gap:14px;justify-content:flex-end;">
+                    <a href="https://t.me/jina_lavish" target="_blank" title="Telegram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M9.04 16.71l-.39 3.49c.56 0 .8-.24 1.09-.53l2.62-2.5 5.44 3.97c1 .55 1.72.26 1.97-.92l3.58-16.79c.33-1.54-.56-2.14-1.53-1.81L1.36 9.3c-1.5.58-1.48 1.41-.26 1.78l4.38 1.37 10.18-6.41c.48-.31.92-.14.56.2" />
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com/Yjinleo" target="_blank" title="Facebook" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M22.675 0h-21.35C.595 0 0 .595 0 1.326v21.348C0 23.405.595 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.405 24 24 23.405 24 22.674V1.326C24 .595 23.405 0 22.675 0" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Jina-Lavish" target="_blank" title="GitHub" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.304.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 013.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.624-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" title="Instagram" style="color:#fff;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path fill="#fff"
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.981-.982 2.093-1.247 3.374-1.306C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.131 4.659.396 3.678 1.378c-.982.982-1.247 2.093-1.306 3.374C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.612.059 1.281.324 2.392 1.306 3.374.981.982 2.093 1.247 3.374 1.306C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.059 2.392-.324 3.374-1.306.982-.982 1.247-2.093 1.306-3.374.059-1.28.072-1.689.072-7.612 0-5.923-.013-6.332-.072-7.612-.059-1.281-.324-2.392-1.306-3.374-.981-.982-2.093-1.247-3.374-1.306C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr style="border:none;border-top:1px solid #333;margin:32px 0 18px 0;">
+        <div style="text-align:center;color:#bbb;font-size:15px;padding-bottom:18px;">
+            &copy; 2025 Saint Wedding Services. All rights reserved.
+        </div>
+    </footer>
+</html>
